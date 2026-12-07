@@ -1,0 +1,25 @@
+# Параметры прогона. Меняются без правки кода.
+model: sonnet
+timeout_s: 300
+workers: 4
+
+# Порог критерия 5: «порядка $300M». Оценка ниже порога = критерий не выполнен.
+min_valuation_usd: 300000000
+
+sources:
+  yc:
+    batches: 4          # сколько последних партий YC брать
+    sample: 34          # сколько кандидатов в прогон
+  techcrunch:
+    sample: 12
+
+# Веса факторов «3 месяца до первой оплаты» (сумма = 1).
+weights:
+  time_to_mvp: 0.25
+  channel: 0.25
+  sales_cycle: 0.20
+  payment_friction: 0.15
+  regulatory: 0.15
+
+# Нечёткое совпадение archetype_key для слияния одинаковых моделей (0–100).
+dedup_threshold: 88
