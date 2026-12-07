@@ -43,6 +43,19 @@ def candidates(limit: int = 10) -> None:
 
 
 @app.command()
+def recheck() -> None:
+    """Перепроверить ссылки-источники критерия 5 кодом, без вызовов модели."""
+    import httpx
+
+    cfg = config.load()
+    st = store.load()
+    with httpx.Client() as http:
+        changed = pipeline.recheck_sources(cfg, st, http, log=typer.echo)
+    store.save(st)
+    typer.echo(f"Изменилось карточек: {changed}. Страница: {render.render(st, cfg)}")
+
+
+@app.command()
 def reset() -> None:
     """Очистить data/radar.json (начать заново)."""
     store.save(Store())

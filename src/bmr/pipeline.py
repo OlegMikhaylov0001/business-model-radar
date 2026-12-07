@@ -25,8 +25,14 @@ def now() -> str:
 
 def needs_retry(r: Record) -> bool:
     """Processing errors and models whose criterion 5 was never checked get another go."""
-    never_checked = r.status == "unverified" and 5 in r.unclear_on and r.evidence is None
-    return r.status == "error" or never_checked
+    return r.status == "error" or awaits_c5(r)
+
+
+def awaits_c5(r: Record) -> bool:
+    """Passed criteria 1–4, criterion 5 never checked (stopped by the cost limit or killed)."""
+    if r.screen is None or r.evidence is not None or r.status != "unverified":
+        return False
+    return r.unclear_on == [5] and decide.screen_outcome(r.screen) == ([], [])
 
 
 def collect(cfg: Config, st: Store, http: httpx.Client, seed: str, log: Log) -> list[Candidate]:
@@ -82,7 +88,12 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
     log(f"Кандидатов: {len(cands)}")
 
     to_screen: list[Candidate] = []
+    pending: list[Record] = []
     for c in cands:
+        prev = st.records.get(c.id)
+        if prev is not None and awaits_c5(prev):
+            pending.append(prev)  # passed 1–4 earlier: straight to pass 2, no second pass 1
+            continue
         hit = prefilter.check(c)
         if hit is None:
             to_screen.append(c)
@@ -91,14 +102,15 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
         else:
             st.records[c.id] = _record(c, status="rejected", rejected_by=[hit.criterion],
                                        decided_by="rule", note=hit.note)
-    log(f"Отсеяно правилами: {len(cands) - len(to_screen)}, на проход 1: {len(to_screen)}")
+    ruled = len(cands) - len(to_screen) - len(pending)
+    log(f"Отсеяно правилами: {ruled}, на проход 1: {len(to_screen)}, "
+        f"ждут прохода 2: {len(pending)}")
     save(st)
 
     def spend(cost: float) -> None:
         info.cost_usd = round(info.cost_usd + cost, 4)
 
     # Pass 1: criteria 1–4, card fields, factors. No tools.
-    pending: list[Record] = []
     with ThreadPoolExecutor(cfg.workers) as pool:
         for batch in _batches(to_screen, cfg.workers):
             if info.cost_usd >= max_cost:
@@ -110,6 +122,8 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
             for c, res in zip(batch, results, strict=True):
                 spend(res.cost_usd)
                 rec = _screened(c, res)
+                if prev_rec := st.records.get(c.id):  # a retry: keep what was already paid
+                    rec.cost_usd = round(rec.cost_usd + prev_rec.cost_usd, 4)
                 st.records[c.id] = rec
                 if rec.status == "passed":  # passed 1–4; on disk as unverified until pass 2
                     rec.status, rec.unclear_on = "unverified", [5]
@@ -120,8 +134,11 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
 
     # Dedup before the expensive pass: one model, one check.
     pending_ids = {r.candidate.id for r in pending}
+    # Only models that passed 1–4 can stand for others: a model unclear on 1–4 never reaches
+    # criterion 5, and its duplicates would never be checked.
     known = {r.screen.archetype_key.lower(): rid for rid, r in st.records.items()
-             if r.screen and r.status in ("passed", "unverified") and rid not in pending_ids}
+             if r.screen and rid not in pending_ids
+             and (r.status == "passed" or (r.status == "unverified" and r.unclear_on == [5]))}
     unique: list[Record] = []
     for rec in pending:
         assert rec.screen
@@ -184,13 +201,35 @@ def _verified(rec: Record, res: llm.LLMResult, http: httpx.Client, min_usd: floa
         rec.note = "критерий 5 не проверен: ошибка модели"
         return
     assert isinstance(res.data, Evidence)
-    ev = res.data
-    rec.evidence = ev
+    rec.evidence = res.data
+    apply_c5(rec, http, min_usd)
+
+
+def apply_c5(rec: Record, http: httpx.Client, min_usd: float) -> None:
+    """Check the source in code and set the final criterion-5 verdict and status."""
+    assert rec.evidence is not None
+    ev = rec.evidence
     rec.link = linkcheck.check(ev.source_url, ev.analog_company, http)
     rec.c5 = decide.criterion5(ev, rec.link, min_usd)
     if rec.c5.verdict == "pass":
-        rec.status, rec.unclear_on = "passed", []
+        rec.status, rec.rejected_by, rec.unclear_on = "passed", [], []
     elif rec.c5.verdict == "fail":
         rec.status, rec.rejected_by, rec.unclear_on = "rejected", [5], []
     else:
-        rec.status, rec.unclear_on = "unverified", [5]
+        rec.status, rec.rejected_by, rec.unclear_on = "unverified", [], [5]
+
+
+def recheck_sources(cfg: Config, st: Store, http: httpx.Client, log: Log) -> int:
+    """Re-run the code-side source check for every record with evidence. No model calls."""
+    changed = 0
+    for rec in st.records.values():
+        if rec.evidence is None or rec.status == "duplicate":
+            continue
+        before = (rec.status, rec.c5.confidence if rec.c5 else None)
+        apply_c5(rec, http, cfg.min_valuation_usd)
+        if (rec.status, rec.c5.confidence if rec.c5 else None) != before:
+            changed += 1
+            note = rec.link.note if rec.link else ""
+            log(f"  {rec.candidate.name[:60]}: {before[0]} → {rec.status} ({note})")
+    rank.assign(list(st.records.values()), cfg.weights)
+    return changed

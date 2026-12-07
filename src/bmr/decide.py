@@ -35,11 +35,13 @@ def criterion5(ev: Evidence, link: LinkCheck, min_usd: float) -> CriterionCheck:
     if not link.reachable and not link.blocked:
         return CriterionCheck(verdict="unclear", confidence="low",
                               reason=f"Источник не открылся: {link.note}. {ev.reason}")
+    if link.reachable and link.mentions_company is False:
+        # The page opened and does not name the analog: it does not support the claim.
+        return CriterionCheck(verdict="unclear", confidence="low",
+                              reason=f"Источник не подтверждает: {link.note}. {ev.reason}")
     conf = ev.confidence
     if link.blocked:
         conf = cap(conf, "medium")
-    if link.reachable and link.mentions_company is False:
-        conf = cap(conf, "low")
     if not (link.page_date or ev.source_date):
         conf = cap(conf, "low")
     return CriterionCheck(verdict="pass", confidence=conf, reason=ev.reason)

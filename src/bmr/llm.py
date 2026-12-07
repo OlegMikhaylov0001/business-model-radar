@@ -90,9 +90,11 @@ def ask(*, system_prompt: str, user_message: str, answer: type[BaseModel], model
         try:
             envelope = json.loads(done.stdout)
         except json.JSONDecodeError:
-            return LLMResult(None, cost, f"exit {done.returncode}: output is not JSON")
+            last_error = f"exit {done.returncode}: output is not JSON"
+            continue  # a garbled envelope is often a one-off
         if not isinstance(envelope, dict):
-            return LLMResult(None, cost, "output is not a JSON object")
+            last_error = "output is not a JSON object"
+            continue
         cost += _cost(envelope.get("total_cost_usd"))
         if envelope.get("is_error"):
             reason = str(envelope.get("terminal_reason") or envelope.get("subtype") or "error")

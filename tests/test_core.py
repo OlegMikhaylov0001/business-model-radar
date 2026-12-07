@@ -1,3 +1,4 @@
+import ipaddress
 import json
 import subprocess
 
@@ -5,7 +6,7 @@ import httpx
 import pytest
 import respx
 
-from bmr import config, decide, llm, pipeline, prefilter, rank, render
+from bmr import config, decide, linkcheck, llm, pipeline, prefilter, rank, render
 from bmr.models import (
     Candidate,
     CriterionCheck,
@@ -79,9 +80,52 @@ def test_c5_blocked_site_caps_confidence():
     assert (c.verdict, c.confidence) == ("pass", "medium")
 
 
-def test_c5_company_not_on_page_is_low_confidence():
+def test_c5_page_without_the_company_does_not_pass():
     c = decide.criterion5(evidence(), link(mentions_company=False), 3e8)
-    assert (c.verdict, c.confidence) == ("pass", "low")
+    assert (c.verdict, c.confidence) == ("unclear", "low")
+
+
+# --- link check: hostile URLs never raise and never reach internal hosts ------------------
+
+def public(host, port):
+    """Like DNS for a public site; IP literals resolve to themselves, as getaddrinfo does."""
+    try:
+        return [str(ipaddress.ip_address(host))]
+    except ValueError:
+        return ["93.184.216.34"]
+
+
+def test_invalid_url_does_not_raise():
+    with httpx.Client() as http:
+        got = linkcheck.check("http://[::1", "Acme", http, resolve=public)
+    assert not got.reachable and not got.blocked
+
+
+@pytest.mark.parametrize("url", [
+    "http://127.0.0.1/admin", "http://169.254.169.254/latest", "http://10.0.0.5/",
+    "https://user:pw@example.com/", "https://example.com:8080/", "ftp://example.com/",
+])
+def test_internal_or_odd_urls_are_not_fetched(url):
+    with respx.mock(assert_all_called=False) as mock, httpx.Client() as http:
+        route = mock.route().respond(200)
+        got = linkcheck.check(url, "Acme", http)
+    assert not route.called and "не проверялась" in got.note
+
+
+def test_redirect_to_internal_host_is_refused():
+    def resolve(host, port):
+        return ["127.0.0.1"] if host == "internal.test" else ["93.184.216.34"]
+
+    with respx.mock() as mock, httpx.Client() as http:
+        mock.get("https://news.example/a").respond(302, headers={"location": "http://internal.test/x"})
+        got = linkcheck.check("https://news.example/a", "Acme", http, resolve=resolve)
+    assert not got.reachable and "внутренний адрес" in got.note
+
+
+def test_name_variants_split_compound_names():
+    v = linkcheck.name_variants("Papergames (Infold Games) — Love and Deepspace")
+    assert {"papergames", "infold games", "love and deepspace"} <= set(v)
+    assert "cursor" in linkcheck.name_variants("Cognition (Devin); также Cursor (Anysphere) ~$50B")
 
 
 def test_screen_outcome_splits_fail_and_unclear():
@@ -185,6 +229,12 @@ def test_safe_url_blocks_javascript():
 
 # --- end to end with fakes ---------------------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def no_dns(monkeypatch):
+    """Tests never resolve real hostnames; every host counts as public."""
+    monkeypatch.setattr(linkcheck, "_resolve", public)
+
+
 @pytest.fixture
 def mocked_web():
     yc_data = [
@@ -251,6 +301,48 @@ def test_unfinished_records_are_retried_first(mocked_web):
         assert pending == []  # max_cost=0 stops pass 1 before any record exists
         st.records["yc:good"] = pipeline._record(
             st.records["yc:ins"].candidate.model_copy(update={"id": "yc:good"}),
-            status="unverified", unclear_on=[5])
+            status="unverified", unclear_on=[5], screen=screen())
         got = pipeline.collect(CFG, st, http, seed="x", log=lambda _: None)
     assert got[0].id == "yc:good" and sum(c.id == "yc:good" for c in got) == 1
+
+
+def test_record_waiting_for_c5_skips_pass_1(mocked_web):
+    st = Store()
+    cand_good = yc.to_candidate({"slug": "good", "name": "Good", "batch": "Fall 2026",
+                                 "url": "https://yc/good"})
+    st.records["yc:good"] = pipeline._record(cand_good, status="unverified", unclear_on=[5],
+                                             screen=screen("ai-sdr-outbound"), cost_usd=0.01)
+    calls = []
+
+    def ask(*, answer, **kw):
+        calls.append((answer, kw["user_message"]))
+        return fake_ask(answer=answer, **kw)
+
+    with httpx.Client() as http:
+        pipeline.run(CFG, st, http=http, ask=ask, limit=1, max_cost=5,
+                     log=lambda _: None, save=lambda _: None)
+    assert [a for a, _ in calls] == [Evidence]
+    assert st.records["yc:good"].status == "passed"
+
+
+def test_model_unclear_on_1_to_4_is_not_a_dedup_base(mocked_web):
+    st = Store()
+    old = cand(id="yc:old", name="Old")
+    st.records["yc:old"] = pipeline._record(old, status="unverified", unclear_on=[2],
+                                            screen=screen("ai-sdr-outbound"))
+    with httpx.Client() as http:
+        pipeline.run(CFG, st, http=http, ask=fake_ask, limit=None, max_cost=5,
+                     log=lambda _: None, save=lambda _: None)
+    assert "passed" in {st.records[i].status for i in ("yc:good", "yc:twin")}
+
+
+def test_ask_retries_garbled_output_once():
+    outputs = iter(["not json", json.dumps({"is_error": False, "total_cost_usd": 0.02,
+                                            "structured_output": screen().model_dump()})])
+
+    def runner(cmd, **kw):
+        return subprocess.CompletedProcess(cmd, 0, next(outputs), "")
+
+    res = llm.ask(system_prompt="s", user_message="u", answer=Screen, model="m", tools=[],
+                  timeout_s=1, runner=runner)
+    assert res.error is None and res.data is not None
