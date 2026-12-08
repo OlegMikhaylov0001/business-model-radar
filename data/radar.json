@@ -1,5 +1,90 @@
 {
  "records": {
+  "tc:0e886037d149": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": null,
+    "id": "tc:0e886037d149",
+    "locations": null,
+    "name": "Colossal Biosciences unveils 2 new dire wolf cubs as part of its de-extinction project",
+    "source": "techcrunch",
+    "source_date": "2026-12-01",
+    "source_label": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/12/01/colossal-biosciences-unveils-two-new-dire-wolf-cubs-as-part-of-its-de-extinction-project/",
+    "summary": "Colossal Biosciences unveils 2 new dire wolf cubs as part of its de-extinction project. These two new wolves come from a different donor cell line than Romulus, Remus, and Khaleesi, the three wolves Colossal genetically engineered to life a few years ago.",
+    "website": null
+   },
+   "cost_usd": 0.043425000000000005,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "текст не про конкретную модель",
+   "processed_at": "2026-12-08T06:47:28Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "biotech-de-extinction-research",
+    "c1": {
+     "confidence": "high",
+     "reason": "Текст — новость, а не описание бизнес-модели, оценивать нечего.",
+     "verdict": "unclear"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Модель выручки в тексте не описана.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Текст не про финансовые риски, модели выручки нет.",
+     "verdict": "unclear"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Бизнес-модель не описана, оценить нельзя.",
+     "verdict": "unclear"
+    },
+    "cis_focused": false,
+    "customer": "Из текста не ясно; вероятно, инвесторы и грантодатели.",
+    "example_company": "Colossal Biosciences",
+    "factors": {
+     "channel": {
+      "score": 1,
+      "why": "Нет понятных платящих клиентов и дешёвого канала к ним."
+     },
+     "payment_friction": {
+      "score": 1,
+      "why": "Платят крупные инвесторы, а не пользователи продукта."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Работа с живыми животными и генной инженерией требует разрешений и этических одобрений."
+     },
+     "sales_cycle": {
+      "score": 1,
+      "why": "Продажи — это привлечение венчурного капитала и грантов, цикл долгий."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны лаборатории и годы научных разработок."
+     }
+    },
+    "failure_point": "Копировать нельзя: нужны лаборатории, учёные, животные и десятки миллионов долларов, а модели выручки в тексте нет.",
+    "is_business_model": false,
+    "market": "США, биотехнологии и генная инженерия.",
+    "model_name": "Биотех-проект по возрождению вымерших видов (генная инженерия)",
+    "revenue": "В тексте выручка не описана; новость о рождении двух новых щенков «ужасного волка», финансирование, судя по всему, венчурное.",
+    "revenue_format": "other",
+    "segment": "B2B"
+   },
+   "status": "not_a_model",
+   "unclear_on": []
+  },
   "tc:3739a9c9c210": {
    "also_examples": [],
    "c5": {
@@ -46,7 +131,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:04:29Z",
-   "rank": 4,
+   "rank": 7,
    "rank_why": "Сильнее всего: цикл сделки (4/5) — Самостоятельная покупка картой возможна, enterprise-продажи нужны только для крупных клиентов. Слабее всего: канал к первым клиентам (3/5) — Разработчиков можно найти через сообщества и Product Hunt, но конкуренция за внимание огромная.",
    "rejected_by": [],
    "screen": {
@@ -105,6 +190,94 @@
     "segment": "B2B"
    },
    "status": "passed",
+   "unclear_on": []
+  },
+  "tc:4554733ce433": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": null,
+    "id": "tc:4554733ce433",
+    "locations": null,
+    "name": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+    "source": "techcrunch",
+    "source_date": "2026-12-01",
+    "source_label": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+    "summary": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome. The startup offers a connected breath-testing device and app that provide users with at-home insights into how their gut responds to food, along with a clinical device used by healthcare professionals across the U.S.",
+    "website": null
+   },
+   "cost_usd": 0.063288,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:47:14Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1,
+    2
+   ],
+   "screen": {
+    "archetype_key": "consumer-health-breath-test-device-app",
+    "c1": {
+     "confidence": "high",
+     "reason": "Модель строится на физическом устройстве, а клиническая версия требует медицинского регулирования.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Основная выручка идёт от разовой продажи устройства, регулярная подписка в тексте не упомянута.",
+     "verdict": "fail"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска, а также хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не государственный сервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Потребители с проблемами ЖКТ и медицинские специалисты",
+    "example_company": "FoodMarble",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Потребителей приходится привлекать платной рекламой, а врачей — через связи в отрасли."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Чек среднего размера, и платит сам пользователь, но клиники закупают по бюджету."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Это медицинские данные и диагностическое устройство, нужны регуляторные одобрения."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Потребитель может купить картой, но клиники покупают долго и требуют валидации."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны разработка устройства с датчиком и клиническая валидация, это больше полугода."
+     }
+    },
+    "failure_point": "Нужно разработать и произвести физическое устройство с датчиком. Клиническое использование требует валидации и регуляторных одобрений. Новичок не уложится в бюджет и сроки, а врачи без клинических данных не станут доверять прибору.",
+    "is_business_model": true,
+    "market": "США/ЕС, цифровое здоровье, диагностика кишечника",
+    "model_name": "Домашний дыхательный тестер для кишечника с приложением для потребителей и клиническое устройство для врачей",
+    "revenue": "Потребитель разово покупает устройство (возможно, платит и за приложение). Клиники и врачи покупают клиническое устройство. Подписка в тексте не упомянута.",
+    "revenue_format": "one_time",
+    "segment": "B2C"
+   },
+   "status": "rejected",
    "unclear_on": []
   },
   "tc:4b0e4bb5bd06": {
@@ -327,7 +500,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:04:29Z",
-   "rank": 5,
+   "rank": 9,
    "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Разработчиков можно достать через GitHub, маркетплейсы приложений, сообщества и холодный outreach. Слабее всего: регуляторика и доверие (3/5) — Лицензий нет, но клиенты ждут SOC 2 и доверия к работе с исходным кодом.",
    "rejected_by": [],
    "screen": {
@@ -519,7 +692,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:04:25Z",
-   "rank": 11,
+   "rank": 15,
    "rank_why": "Сильнее всего: цикл сделки (4/5) — Малый чек, платит сам пользователь картой, но нужно доверие к управлению рекламным бюджетом. Слабее всего: регуляторика и доверие (3/5) — Регулирования нет, но есть жёсткие правила Google Ads и риск блокировки аккаунтов за спам.",
    "rejected_by": [],
    "screen": {
@@ -626,7 +799,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:04:06Z",
-   "rank": 9,
+   "rank": 13,
    "rank_why": "Сильнее всего: цикл сделки (4/5) — Self-serve с оплатой картой возможен, enterprise-сделки идут дольше. Слабее всего: время до MVP (2/5) — Надёжный инференс с автомасштабированием требует серьёзной инженерии; за 3 месяца реально лишь тонкая обёртка над чужими облаками.",
    "rejected_by": [],
    "screen": {
@@ -1073,7 +1246,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:03:35Z",
-   "rank": 7,
+   "rank": 11,
    "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Преподавателей, редакторов и издателей можно найти холодным outreach и в сообществах. Слабее всего: время до MVP (2/5) — Для конкурентной точности нужны собственная модель и датасеты, а обёртка над чужими API даст слабое качество.",
    "rejected_by": [],
    "screen": {
@@ -1134,6 +1307,91 @@
    "status": "passed",
    "unclear_on": []
   },
+  "tc:ed7669a97ff7": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": null,
+    "id": "tc:ed7669a97ff7",
+    "locations": null,
+    "name": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
+    "source": "techcrunch",
+    "source_date": "2026-12-01",
+    "source_label": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+    "summary": "India leads Soket’s $27M round after VCs balked at its AI model ambitions. Soket AI is already in talks to raise more than $200 million as it aims to develop a trillion-parameter AI model in 2027.",
+    "website": null
+   },
+   "cost_usd": 0.048249799999999995,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "текст не про конкретную модель",
+   "processed_at": "2026-12-08T06:47:29Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "foundation-model-development-sovereign-ai-india",
+    "c1": {
+     "confidence": "low",
+     "reason": "Текст — новость о раунде, а не описание бизнес-модели, поэтому оценить нельзя.",
+     "verdict": "unclear"
+    },
+    "c2": {
+     "confidence": "low",
+     "reason": "Способ монетизации в тексте не описан.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "low",
+     "reason": "Данных о кредитном, страховом риске или хранении денег в тексте нет.",
+     "verdict": "unclear"
+    },
+    "c4": {
+     "confidence": "low",
+     "reason": "Из текста не ясно, кто заказчик, в том числе возможна ли государственная роль.",
+     "verdict": "unclear"
+    },
+    "cis_focused": false,
+    "customer": "Из текста не ясно, кто платит.",
+    "example_company": "Soket AI",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Покупатели — крупные компании и организации, дешёвого канала к первым клиентам нет."
+     },
+     "payment_friction": {
+      "score": 2,
+      "why": "Чеки крупные, платит организация, а не конечный пользователь."
+     },
+     "regulatory": {
+      "score": 3,
+      "why": "Прямого регуляторного барьера нет, но возможны требования к данным и суверенности у корпоративных и госклиентов."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Продажи крупным заказчикам требуют пилотов и согласований."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Обучение собственной фундаментальной модели требует огромных вычислений и данных, за 3 месяца и $5k это невозможно."
+     }
+    },
+    "failure_point": "Обучение собственной крупной модели требует сотен миллионов долларов на вычисления и данные. Команда из 2 человек этого не потянет, а конкуренция с OpenAI, Google и другими непосильна.",
+    "is_business_model": false,
+    "market": "Индия, разработка фундаментальных ИИ-моделей.",
+    "model_name": "Разработка собственной фундаментальной LLM (суверенная модель для Индии)",
+    "revenue": "Из текста модель выручки не ясна: это новость о раунде $27M и планах обучить модель на триллион параметров.",
+    "revenue_format": "other",
+    "segment": "B2B"
+   },
+   "status": "not_a_model",
+   "unclear_on": []
+  },
   "tc:f336363ab7e2": {
    "also_examples": [],
    "c5": {
@@ -1180,7 +1438,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:02:03Z",
-   "rank": 3,
+   "rank": 5,
    "rank_why": "Сильнее всего: цикл сделки (5/5) — Self-serve: оплата картой в день регистрации. Слабее всего: канал к первым клиентам (2/5) — Есть Product Hunt, X и сообщества, но рынок перенасыщен, и без узкой ниши продукт не заметят.",
    "rejected_by": [],
    "screen": {
@@ -1240,6 +1498,445 @@
    },
    "status": "passed",
    "unclear_on": []
+  },
+  "tc:fd055cebe8a1": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": null,
+    "id": "tc:fd055cebe8a1",
+    "locations": null,
+    "name": "Pure raises $12.5 million to build a modern market for precious metals",
+    "source": "techcrunch",
+    "source_date": "2026-12-01",
+    "source_label": "TechCrunch",
+    "source_url": "https://techcrunch.com/2026/12/01/pure-raises-13-million-to-build-a-modern-market-for-precious-metals/",
+    "summary": "Pure raises $12.5 million to build a modern market for precious metals. Pure aims to be an online marketplace for precious metals, similar to what already exists for stocks and prediction markets.",
+    "website": null
+   },
+   "cost_usd": 0.051083,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:47:09Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1,
+    3,
+    4
+   ],
+   "screen": {
+    "archetype_key": "online-precious-metals-trading-marketplace",
+    "c1": {
+     "confidence": "high",
+     "reason": "Торговля драгметаллами требует физического хранения и поставки, а также брокерских или дилерских разрешений до первой сделки.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Комиссия со сделок повторяется, если пользователи торгуют регулярно.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "medium",
+     "reason": "Площадка, по-видимому, держит клиентские средства и металл на хранении, а расчёты по сделкам создают риск контрагента.",
+     "verdict": "fail"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это торговля активами (драгметаллами) по аналогии с фондовым рынком, то есть трейдинг.",
+     "verdict": "fail"
+    },
+    "cis_focused": false,
+    "customer": "Инвесторы и трейдеры, покупающие и продающие драгоценные металлы",
+    "example_company": "Pure",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Инвесторы в металлы достижимы через сообщества, но без доверия и бренда конверсия низкая."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Платит сам пользователь, но чеки крупные и требуют высокого доверия."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Финансовое регулирование, KYC/AML и лицензии нужны до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Нужны партнёры-хранители и регуляторные согласования до запуска."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны торговый движок, хранение, расчёты и KYC, MVP за 3 месяца нереален."
+     }
+    },
+    "failure_point": "Нужны лицензии, хранение металла и ликвидность с двух сторон. Новичок не наберёт доверие и объём без капитала и регуляторных разрешений.",
+    "is_business_model": true,
+    "market": "США, финансовые рынки, торговля драгоценными металлами",
+    "model_name": "Онлайн-маркетплейс торговли драгоценными металлами, комиссия со сделок",
+    "revenue": "Вероятно, комиссия или спред с каждой сделки покупки/продажи драгметаллов; платят инвесторы и трейдеры по мере сделок.",
+    "revenue_format": "transaction_commission",
+    "segment": "B2C"
+   },
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:aerogen-systems": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials",
+    "id": "yc:aerogen-systems",
+    "locations": "Ann Arbor, MI, USA",
+    "name": "Aerogen Systems",
+    "source": "yc",
+    "source_date": "2026-08-16",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/aerogen-systems",
+    "summary": "Modernizing Chip Manufacturing Infrastructure We are building the future of chip manufacturing.\r\n\r\nChips are more advanced than ever, and the features inside them keep getting smaller. But the cleanroom infrastructure supporting their manufacture has not scaled at the same pace. Intel, TSMC, Samsung, and others spend billions building and operating massive cleanrooms, only to isolate their most advanced wafers from the surrounding facility as much as possible.\r\n\r\nWe think that architecture is backwards. Instead of making the entire building cleaner, why not make the machinery itself as clean as possible?\r\n\r\nTalos is our proprietary tool-integrated purification system. It sits directly inside semiconductor equipment and continuously destroys airborne molecular contaminants before they reach the wafer. Instead of fighting contamination by constantly flooding tools with ultra-high-purity nitrogen, Talos keeps the environment inside the machine 10–100x cleaner, without the massive purge-gas bill.\r\n\r\nTalos is powerful on its own, but it is also the foundation for a much bigger vision: the Cleanpipe.\r\n\r\nThe Aerogen Systems Cleanpipe is an ultra-clean interconnect infrastructure that protects wafers as they move from machine to machine across the fab. Rather than relying on a billion-dollar cleanroom to protect every cubic foot of factory space, Cleanpipe creates a controlled environment only where cleanliness actually matters: around the wafer.\r\n\r\nTalos cleans the tools. Cleanpipe connects them. Eventually, we delete the cleanroom and build more advanced chips, at greater scale, with radically less infrastructure. With cleanpipes connecting tools, chip fabs can exist anywhere.",
+    "website": "https://www.aerogensystems.com/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:altair-health": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "medium",
+    "reason": "Commure (бывшая Athelas) с AI-RCM и операционной платформой для клиник, в том числе независимых, привлекла $70M при оценке $7B, но совпадение с моделью «процент от собранной выручки» неполное.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "Healthcare -> Healthcare Services",
+    "id": "yc:altair-health",
+    "locations": "Austin, TX, USA",
+    "name": "Altair Health",
+    "source": "yc",
+    "source_date": "2026-10-14",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/altair-health",
+    "summary": "Building the largest network of AI-native clinics Altair turns independent practices into AI-native clinics: doctors see patients, Altair OS runs the rest, and we get paid 20% of every dollar each clinic brings in.\r\n\r\nWe started where most clinics lose: getting paid by insurers. We launched our billing engine in September at 5% of what we collect and went from $0 to $750K ARR in two months.\r\nOur first clinic recovered $60K in two weeks and went from collecting 85% to 98% within a month.\r\n\r\nOur AI-native EHR goes live in Q1 2027 and brings the front desk and clinical workflows with it. \r\n",
+    "website": "https://www.altair-health.com"
+   },
+   "cost_usd": 0.1543,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Commure",
+    "confidence": "medium",
+    "reason": "Commure (бывшая Athelas) с AI-RCM и операционной платформой для клиник, в том числе независимых, привлекла $70M при оценке $7B, но совпадение с моделью «процент от собранной выручки» неполное.",
+    "same_model": "Commure (Athelas) продаёт AI-платформу RCM и операций клиник, в том числе независимым практикам, но клиентов-health systems у неё тоже много, а ставка в виде процента от собранной выручки в источнике не указана.",
+    "source_date": "2026-05-19",
+    "source_title": "Commure raises $70 million at $7 billion valuation",
+    "source_url": "https://finance.yahoo.com/sectors/healthcare/articles/commure-raises-70-million-7-160052961.html",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 7000000000.0,
+    "verdict": "pass"
+   },
+   "index": 31.2,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2026-05-19",
+    "page_date": "2026-05-19",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:49:18Z",
+   "rank": 24,
+   "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Список клиник открыт и доступен для холодного outreach. Но врачи плохо отвечают на холодные письма. Слабее всего: регуляторика и доверие (1/5) — Нужны HIPAA-комплаенс и BAA ещё до работы с первой клиникой, потому что идёт работа с медицинскими данными пациентов.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-revenue-cycle-management-independent-clinics",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Биллинг-услуга работает онлайн и своей лицензии не требует, нужны только HIPAA-соглашения. Но если дойти до модели «клиника целиком» с 20% выручки, может понадобиться структура MSO.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Процент от собранной выручки клиники платится регулярно, каждый месяц.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "medium",
+     "reason": "Компания обрабатывает платежи страховых, но кредитный и страховой риск не берёт. Нужно проверить, что деньги клиники не оседают у неё на счетах.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг, а клиенты — частные клиники, не государство.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Независимые медицинские клиники и частные практики",
+    "example_company": "Altair Health",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Список клиник открыт и доступен для холодного outreach. Но врачи плохо отвечают на холодные письма."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Платёж от результата без предоплаты снижает барьер, но платит владелец клиники, и суммы заметные."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Нужны HIPAA-комплаенс и BAA ещё до работы с первой клиникой, потому что идёт работа с медицинскими данными пациентов."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Владельцу клиники нужно доверить данные пациентов и выручку, поэтому решение занимает недели. Оплата с результата (success fee) немного ускоряет сделку."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Для MVP нужны интеграции с EHR и клиринговыми центрами, знание кодирования и правил страховых. Вручную с LLM-помощью можно запустить пилот, но быстро не получится."
+     }
+    },
+    "failure_point": "Доверие и комплаенс: доступ к PHI (HIPAA), интеграции с EHR и клиринговыми центрами, длинные продажи врачам. Конкуренция с устоявшимися RCM-компаниями и аутсорсингом. Модель 20% от выручки требует глубокого внедрения, а не просто софта.",
+    "is_business_model": true,
+    "market": "США, здравоохранение, управление циклом выручки (RCM) и операции клиник",
+    "model_name": "AI-биллинг (RCM) и операционная система для независимых клиник, процент от собранной выручки",
+    "revenue": "Клиника ежемесячно платит 5% от денег, собранных со страховых за биллинг. Позже компания планирует брать 20% всей выручки клиники за полный стек: EHR, регистратура, клинические процессы.",
+    "revenue_format": "transaction_commission",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:antimattr": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Consumer -> Consumer Electronics",
+    "id": "yc:antimattr",
+    "locations": "San Francisco, CA, USA; Remote",
+    "name": "antimattr",
+    "source": "yc",
+    "source_date": "2026-08-16",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/antimattr",
+    "summary": "voice-first hardware interface for human-agent interaction antimattr is building the hardware interface for human–agent interaction: an AI wearable system made up of a smart ring and voice-isolating earbuds.\r\n\r\nVoice is the fastest way to instruct an AI agent, but most people won’t use it in public because it’s noisy and unreliable. We think voice AI adoption is held back by hardware, not by model quality.\r\n\r\nThe earbuds use our proprietary voice isolation to capture your voice clearly anywhere, whether that’s a loud pub, a factory floor or a busy street. That means clear calls and dictation/transcription you can trust.\r\n\r\nThe ring is a discreet way to control your agents. Tap to capture a thought, trigger a workflow, or record/summarise a conversation into a searchable personal memory.",
+    "website": "https://www.antimattr.one/project-mnemosyne"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "электроника — физический продукт, не онлайн (правило по категории каталога: Consumer -> Consumer Electronics)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:archangel-health": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Healthcare",
+    "id": "yc:archangel-health",
+    "locations": "San Francisco, CA, USA",
+    "name": "Archangel Health",
+    "source": "yc",
+    "source_date": "2026-09-29",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/archangel-health",
+    "summary": "Infra to make AI safe enough to practice medicine Archangel Health builds the infrastructure to post-train and evaluate medical AI: RL environments inside real de-identified EHRs, physician-verified training data, and benchmarks that test clinical reasoning on hard cases. Frontier labs and medical AI companies use it today, and we're now moving toward post-training open-source models for health systems on their own data and their own physicians' judgment",
+    "website": "https://www.archangelhealth.ai/"
+   },
+   "cost_usd": 0.1218254,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:49:18Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": {
+    "archetype_key": "medical-ai-post-training-data-evaluation-infrastructure",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Реальные EHR требуют соглашений с клиниками и HIPAA-compliance ещё до первой продажи, а врачи-верификаторы нужны для данных.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "low",
+     "reason": "Из текста не ясно, подписка это или разовые датасеты и проекты по дообучению.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Не трейдинг и не госсервис, заказчики частные.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "AI-лаборатории, компании медицинского AI, health-системы",
+    "example_company": "Archangel Health",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Покупателей мало (несколько AI-лабораторий и health-систем), и к ним нужен личный доступ."
+     },
+     "payment_friction": {
+      "score": 1,
+      "why": "Крупные контракты, платит бюджет организации."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Медицинские данные, HIPAA и de-identification нужны до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 1,
+      "why": "Enterprise-продажи с security review и пилотами."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны де-идентифицированные EHR, врачи-верификаторы и RL-среды, это месяцы работы и партнёрств."
+     }
+    },
+    "failure_point": "Нет доступа к де-идентифицированным EHR и сети врачей-верификаторов: без партнёрств с клиниками и HIPAA-compliance данных нет. Покупателей мало, продажи длинные, а дорогая экспертная разметка съедает маржу.",
+    "is_business_model": true,
+    "market": "США, здравоохранение, AI-инфраструктура",
+    "model_name": "Инфраструктура пост-обучения и оценки медицинского AI: данные от врачей, RL-среды, бенчмарки",
+    "revenue": "AI-лаборатории и компании медицинского AI платят за датасеты, RL-среды и бенчмарки; health-системы, вероятно, платят за дообучение моделей на своих данных. Условия оплаты в тексте не указаны, скорее всего контракты и проектные оплаты.",
+    "revenue_format": "other",
+    "segment": "B2B"
+   },
+   "status": "rejected",
+   "unclear_on": [
+    2
+   ]
+  },
+  "yc:audun": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Fintech",
+    "id": "yc:audun",
+    "locations": "Oslo, Oslo, Norway",
+    "name": "Audun",
+    "source": "yc",
+    "source_date": "2026-08-07",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/audun",
+    "summary": "AI-native debt collection company Audun automates debt collection.",
+    "website": "https://audun.co"
+   },
+   "cost_usd": 0.06594240000000001,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:49:18Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-debt-collection-automation-creditors",
+    "c1": {
+     "confidence": "low",
+     "reason": "В Норвегии и ЕС взыскание обычно требует лицензии коллекторского агентства, но из текста не ясно, работает ли компания как агентство или как софт для кредиторов.",
+     "verdict": "unclear"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Просрочка у кредиторов возникает постоянно, поэтому комиссия или подписка повторяются.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "low",
+     "reason": "Как агентство за комиссию кредитного риска нет, но деньги должников могут проходить через счета агентства, а выкуп портфелей добавил бы кредитный риск; из текста не ясно.",
+     "verdict": "unclear"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, клиенты — частные кредиторы.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Кредиторы: компании, выдающие счета или кредиты, с просроченной дебиторской задолженностью.",
+    "example_company": "Audun",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Кредиторов с просрочкой можно искать холодным outreach, но решения принимают финансовые директора, и они осторожны."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Комиссия платится из возвращённых денег, поэтому у клиента нет большого входного чека."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Взыскание долгов регулируется лицензиями, защитой потребителей и персональных данных в ЕС и США."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Доступ к данным должников требует юридических проверок, DPA и пилота."
+     },
+     "time_to_mvp": {
+      "score": 3,
+      "why": "Агент на LLM для писем и звонков собирается быстро, но интеграции с учётными системами кредиторов и платёжными ссылками занимают время."
+     }
+    },
+    "failure_point": "Регуляторика и доверие: взыскание в большинстве стран ЕС требует лицензии агентства, а кредиторы неохотно отдают данные должников новичку без репутации. Плюс риск жалоб на агрессивные AI-контакты с должниками.",
+    "is_business_model": true,
+    "market": "Норвегия и Европа, финтех, взыскание долгов.",
+    "model_name": "AI-автоматизация взыскания просроченной задолженности для кредиторов, комиссия или подписка",
+    "revenue": "Кредиторы с просроченными счетами платят комиссию с взысканной суммы или подписку за автоматизированное взыскание, ежемесячно по мере поступления просрочки.",
+    "revenue_format": "transaction_commission",
+    "segment": "B2B"
+   },
+   "status": "unverified",
+   "unclear_on": [
+    1,
+    3
+   ]
   },
   "yc:aviern": {
    "also_examples": [],
@@ -1305,6 +2002,113 @@
    ],
    "screen": null,
    "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:bernard": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "medium",
+    "reason": "Podium с AI-сотрудниками для сервисных компаний (в том числе home services) была оценена в $3 млрд в раунде Series D, но источнику больше 3 лет, а Podium работает шире, чем только ремонт техники.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "B2B -> Operations",
+    "id": "yc:bernard",
+    "locations": "New York City, NY, USA",
+    "name": "Bernard",
+    "source": "yc",
+    "source_date": "2026-08-13",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/bernard",
+    "summary": "AI employees that run home appliance repair companies Bernard builds AI employees for home and commercial appliance servicers. They work across phone, text, email, warranty feeds, and existing systems to manage customer communication, scheduling, and dispatch, carrying each job through diagnosis, parts preparation, technician handoff, and follow-up. At the center is Pre-ID, which combines the exact appliance and its symptoms with repair history, similar completed visits, manufacturer guidance, and parts data to produce a diagnosis, ranked parts, and follow-up questions. Technicians arrive prepared with the right parts, helping servicers complete more repairs on the first visit.\r\n\r\nWe’re building the world’s most efficient appliance servicers, creating happier customers and a more connected appliance ecosystem.\r\n\r\nLearn more at https://bernardhq.com/",
+    "website": "https://bernardhq.com/"
+   },
+   "cost_usd": 0.1829,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Podium",
+    "confidence": "medium",
+    "reason": "Podium с AI-сотрудниками для сервисных компаний (в том числе home services) была оценена в $3 млрд в раунде Series D, но источнику больше 3 лет, а Podium работает шире, чем только ремонт техники.",
+    "same_model": "Podium продаёт по подписке «AI-сотрудников» (Jerry/Larry) для сервисных компаний, которые отвечают клиентам, записывают заявки на диспетчерскую доску и ведут расписание.",
+    "source_date": "2021-11-15",
+    "source_title": "Utah's Podium raises pre-IPO round, boosting its valuation to $3 billion",
+    "source_url": "https://techcrunch.com/2021/11/15/utahs-podium-raises-pre-ipo-round-boosting-its-valuation-to-3-billion",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 3000000000.0,
+    "verdict": "pass"
+   },
+   "index": 63.7,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2021-11-15",
+    "page_date": "2021-11-15",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:09Z",
+   "rank": 6,
+   "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Сервисные компании есть в открытых каталогах и на Google Maps, поэтому холодный outreach по ним возможен. Слабее всего: цикл сделки (3/5) — Малые владельцы решают быстро, но им нужны пилот и подключение к текущим системам и телефонии.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-dispatch-agent-appliance-repair-servicers",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это ПО, которое работает полностью онлайн. Лицензия не нужна, а сам ремонт выполняют клиенты.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Сервисные компании постоянно обрабатывают заявки, поэтому оплата идёт подпиской или по использованию.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитный и страховой риск не берутся, чужие деньги не хранятся.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, заказчики частные компании.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Компании по ремонту бытовой и коммерческой техники",
+    "example_company": "Bernard",
+    "factors": {
+     "channel": {
+      "score": 4,
+      "why": "Сервисные компании есть в открытых каталогах и на Google Maps, поэтому холодный outreach по ним возможен."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Чек небольшой, и платит владелец бизнеса, который сам пользуется продуктом."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Серьёзных регуляторных барьеров нет, есть только вопросы записи звонков и согласия на неё."
+     },
+     "sales_cycle": {
+      "score": 3,
+      "why": "Малые владельцы решают быстро, но им нужны пилот и подключение к текущим системам и телефонии."
+     },
+     "time_to_mvp": {
+      "score": 3,
+      "why": "Голосовой и текстовый агент для заявок и планирования собирается быстро, но диагностика и интеграции с диспетчерскими системами требуют больше времени."
+     }
+    },
+    "failure_point": "Интеграции с существующими системами диспетчеризации и фидами гарантий, а также качество диагностики без данных производителей и истории ремонтов. Небольшие сервисные компании консервативны, и их трудно довести до оплаты.",
+    "is_business_model": true,
+    "market": "США, сервис и ремонт бытовой и коммерческой техники",
+    "model_name": "AI-сотрудники для сервисных компаний по ремонту бытовой техники, подписка",
+    "revenue": "Сервисные компании по ремонту техники регулярно платят за AI, который общается с клиентами, планирует и распределяет заявки и диагностирует поломки. Точная схема цены в тексте не указана, вероятно подписка или оплата за заявку.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
    "unclear_on": []
   },
   "yc:blinka": {
@@ -1427,6 +2231,128 @@
    "status": "rejected",
    "unclear_on": []
   },
+  "yc:canos": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Healthcare -> Diagnostics",
+    "id": "yc:canos",
+    "locations": "Oxford, England, United Kingdom",
+    "name": "Canos",
+    "source": "yc",
+    "source_date": "2026-10-24",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/canos",
+    "summary": "AI-powered blood test to detect cancer in dogs (and cats soon). There are 3 times more dog cancer patients than human cancer patients diagnosed in the US every year. Canos is bringing a human-grade liquid biopsy platform for dogs, starting with a single blood draw. Cancer changes how DNA breaks apart and the methylation patterns. We sequence the fragments in a routine blood draw and use AI to spot those changes across the genome. A suspicious result can prompt a vet to order imaging. Early detections save lives and reduce cancer treatment costs. After diagnosis, repeat draws show whether the cancer signal is rising or falling between scans.\r\n\r\nOur AI-empowered bioinformatics model reached 91% sensitivity at 95% specificity. We’re two Oxford scientists who previously built an AI pathology system at ZYTCA that reached over 10,000 veterinary clinics in China.\r\n\r\nWe estimate a $4 billion annual US screening opportunity at one $200 test a year for 20 million dogs in higher-income households. By following the same dogs through diagnosis and treatment, we’re building a dataset to learn which changes in blood predict relapse in cancers that dogs and people share.\r\n\r\nOur mission is to make pet cancer curable.",
+    "website": "https://www.canos.ai"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "диагностика — лаборатория и лицензия (правило по категории каталога: Healthcare -> Diagnostics)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:confetti": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Consumer",
+    "id": "yc:confetti",
+    "locations": "San Francisco, CA, USA",
+    "name": "Confetti",
+    "source": "yc",
+    "source_date": "2026-10-27",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/confetti",
+    "summary": "Build hardware projects using plain-English prompts Confetti lets anybody design and build hardware projects using plain-English prompts. Making hardware used to take weeks of learning CAD, sourcing compatible parts, and writing firmware. With Confetti, it takes one conversation. Create and edit designs, find components, and order printed parts straight to your doorstep. Start from scratch or remix a community project to make it your own.",
+    "website": "https://confetti.build"
+   },
+   "cost_usd": 0.05262120000000001,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:47:49Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": {
+    "archetype_key": "ai-hardware-design-assistant-consumer-makers",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Заказ печатных деталей с доставкой требует физического производства и логистики, пусть и через партнёров-подрядчиков.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "low",
+     "reason": "Из текста не ясно, есть ли подписка; заказы деталей скорее разовые и повторяются нерегулярно.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не государственный сервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Частные пользователи и мейкеры, которые хотят создать аппаратный проект без знания CAD и прошивок.",
+    "example_company": "Confetti",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Есть сообщества мейкеров (Reddit, Printables, Discord), но платящих любителей там нужно собирать по одному."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Небольшой чек, платит сам пользователь."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Серьёзных регуляторных барьеров нет, есть лишь вопросы безопасности и ответственности за электронику."
+     },
+     "sales_cycle": {
+      "score": 4,
+      "why": "Потребитель платит картой сразу, без согласований."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Генерация рабочего CAD, подбор совместимых компонентов и прошивки по промпту технически сложны, а заказ деталей требует интеграции с производством."
+     }
+    },
+    "failure_point": "Качество генерации: LLM плохо делает рабочий CAD, подбор совместимых деталей и прошивку, поэтому проекты не собираются. Плюс физическое исполнение (печать, поставщики, доставка, возвраты) и нерегулярные покупки у любителей.",
+    "is_business_model": true,
+    "market": "США и глобально; потребительский DIY-hardware, 3D-печать, электроника.",
+    "model_name": "AI-конструктор аппаратных проектов по текстовому описанию с заказом печатных деталей",
+    "revenue": "Пользователи-любители платят за заказ напечатанных деталей (наценка на производство и доставку), вероятно также подписка или кредиты на генерацию. В тексте модель выручки прямо не названа.",
+    "revenue_format": "other",
+    "segment": "B2C"
+   },
+   "status": "rejected",
+   "unclear_on": [
+    2
+   ]
+  },
   "yc:cosmic-robotics": {
    "also_examples": [],
    "c5": null,
@@ -1506,7 +2432,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:06:54Z",
-   "rank": 2,
+   "rank": 3,
    "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Доступны через холодный outreach к основателям стартапов, сообщества разработчиков, Product Hunt и Hacker News. Слабее всего: время до MVP (3/5) — Сбор событий и LLM-слой поверх готовых аналитических API можно собрать за 1–2 месяца, но собственный трекинг в реальном времени сложнее.",
    "rejected_by": [],
    "screen": {
@@ -1565,6 +2491,39 @@
     "segment": "B2B"
    },
    "status": "passed",
+   "unclear_on": []
+  },
+  "yc:deploy-robotics": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Manufacturing and Robotics",
+    "id": "yc:deploy-robotics",
+    "locations": "San Francisco, CA, USA",
+    "name": "Deploy Robotics",
+    "source": "yc",
+    "source_date": "2026-09-11",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/deploy-robotics",
+    "summary": "Deploying AI powered robots to automate complex tasks Deploy is the generalist robot deployment company, bringing AI-powered robots into kitting, packing, returns and labeling for enterprise customers. A robot that's 99% accurate still fails 50 times a day at 5,000 tasks. Our RoboJudge catches failures in real time and hands off to remote teleoperators, so production never stops. When billions of robots are out doing useful work, every one of them needs to be deployed and monitored, and that’s what we do at Deploy",
+    "website": "https://deployrobotics.co/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Manufacturing and Robotics)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
    "unclear_on": []
   },
   "yc:edgerun": {
@@ -1679,7 +2638,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:06:09Z",
-   "rank": 14,
+   "rank": 21,
    "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Фонды частного кредита можно найти по открытым спискам и написать им напрямую, но круг покупателей узкий и закрытый. Слабее всего: регуляторика и доверие (2/5) — Продукт работает с конфиденциальными финансовыми данными и документами. Клиенты ждут SOC 2 и проверок безопасности до начала работы.",
    "rejected_by": [],
    "screen": {
@@ -1827,6 +2786,72 @@
    "status": "rejected",
    "unclear_on": []
   },
+  "yc:exosat": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Aviation and Space",
+    "id": "yc:exosat",
+    "locations": "San Francisco, CA, USA",
+    "name": "Exosat",
+    "source": "yc",
+    "source_date": "2026-08-06",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/exosat",
+    "summary": "Building a neutral, sovereign alternative to Starlink Exosat is building thousands of low-cost communication satellites to provide a neutral, sovereign alternative to Starlink. By designing our satellites with zero ITAR/EAR-controlled content, we can leverage manufacturers anywhere in the world to produce our satellites at under a tenth of the cost and launch them from other nations to bypass capacity bottlenecks and access equatorial orbits. \r\n\r\nWe're starting off by selling connectivity to device OEMs and network operators, but will eventually use the distributed compute across our constellation to run low-latency inference for robots and autonomous vehicles in remote and rural areas anywhere on the planet.\r\n\r\nWe've already signed hundreds of millions in LOIs to work with operators across Central Asia, Southeast Asia, and the Middle East, booked our first satellite launch next year, and hold an 11,000 satellite filing with the ITU to build the largest comms network outside of the U.S. and China.",
+    "website": "https://www.exosat.com"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Aviation and Space)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:flowmanual": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Real Estate and Construction -> Construction",
+    "id": "yc:flowmanual",
+    "locations": "San Francisco, CA, USA",
+    "name": "FlowManual",
+    "source": "yc",
+    "source_date": "2026-06-25",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/flowmanual",
+    "summary": "AI for Construction's Back Office FlowManual is the all-in-one AI estimating, bidding, and purchasing platform for both general and MEP construction contractors.\r\n\r\nBuilt by two engineers and Harvard dropouts, FlowManual automates the buying process during pre-construction. With FlowManual, specialty contractors win more work while general contractors deliver at higher standards.",
+    "website": "https://flowmanual.com/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "стройка — офлайн-работы (правило по категории каталога: Real Estate and Construction -> Construction)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:frontrunner": {
    "also_examples": [],
    "c5": {
@@ -1873,7 +2898,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:04:47Z",
-   "rank": 8,
+   "rank": 12,
    "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Продавцы и founders доступны через cold outreach, LinkedIn и GTM-сообщества, список целевых клиентов открыт. Слабее всего: регуляторика и доверие (3/5) — Работа с персональными данными и доступ к внутренним данным клиента вызывают вопросы приватности и доверия, особенно в EU и healthcare.",
    "rejected_by": [],
    "screen": {
@@ -1967,6 +2992,233 @@
    "status": "rejected",
    "unclear_on": []
   },
+  "yc:general-context-labs": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Consumer -> Gaming",
+    "id": "yc:general-context-labs",
+    "locations": "San Francisco, CA, USA",
+    "name": "General Context Labs",
+    "source": "yc",
+    "source_date": "2026-07-16",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/general-context-labs",
+    "summary": "Building Products and Datasets for Frontier Models General Context Labs builds products and datasets that push the limits of frontier models. Our initial breakout product, Instaplay is an interactive app-generation platform home to over 100,000 users who create and discover content.",
+    "website": "https://generalcontextlabs.com"
+   },
+   "cost_usd": 0.050670200000000006,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:48:38Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "consumer-ai-app-generation-platform-subscription",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Это полностью онлайн-софт без лицензий, хотя модерация пользовательского контента нужна.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "low",
+     "reason": "Способ монетизации в описании не назван; подписка или кредиты возможны, но не подтверждены.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Массовые пользователи-создатели и игроки; возможно, покупатели датасетов.",
+    "example_company": "General Context Labs (Instaplay)",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Можно привлекать через TikTok, Reddit и Discord, но массовый B2C-трафик нестабилен и конкурентен."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Чек небольшой и платит сам пользователь, но конверсия в оплату у потребительских игр низкая."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Явных регуляторных барьеров нет, но есть вопросы модерации контента и детской аудитории."
+     },
+     "sales_cycle": {
+      "score": 5,
+      "why": "Покупка картой самим пользователем, без продавцов."
+     },
+     "time_to_mvp": {
+      "score": 4,
+      "why": "Прототип генерации мини-приложений на готовых LLM делается за 2–4 недели, но качество и песочница требуют работы."
+     }
+    },
+    "failure_point": "Себестоимость инференса при бесплатном трафике и низкая конверсия в платящих; удержание пользователей и конкуренция с крупными платформами и лабораториями моделей, которые встраивают такую генерацию сами.",
+    "is_business_model": true,
+    "market": "США/глобально, потребительский контент и игры на базе генеративного ИИ.",
+    "model_name": "Потребительская платформа ИИ-генерации интерактивных приложений и игр, подписка или платные генерации",
+    "revenue": "В тексте модель выручки не указана. Вероятно, пользователи платят подпиской или за кредиты генерации; возможна продажа датасетов лабораториям моделей.",
+    "revenue_format": "subscription",
+    "segment": "B2C"
+   },
+   "status": "unverified",
+   "unclear_on": [
+    2
+   ]
+  },
+  "yc:gitcafe": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "low",
+    "reason": "Рыночная капитализация GitLab по разным агрегаторам составляет около $6–9 млрд, что намного выше $300 млн, но точную цифру на конкретной странице я не проверял, а AI-агентов как клиентов у GitLab нет.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "B2B -> Infrastructure",
+    "id": "yc:gitcafe",
+    "locations": "San Francisco, CA, USA",
+    "name": "GitCafe",
+    "source": "yc",
+    "source_date": "2026-07-29",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/gitcafe",
+    "summary": "The Git forge for the next hundred billion commits We build GitHub for agents. We're rebuilding the infrastructure for the next hundred billion commits and CI jobs with hundreds of engineers already making the move.",
+    "website": "https://git.cafe"
+   },
+   "cost_usd": 0.0623,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "GitLab",
+    "confidence": "medium",
+    "reason": "Рыночная капитализация GitLab по разным агрегаторам составляет около $6–9 млрд, что намного выше $300 млн, но точную цифру на конкретной странице я не проверял, а AI-агентов как клиентов у GitLab нет.",
+    "same_model": "GitLab — публичный Git-хостинг с CI/CD, который берёт подписку за места по тарифам плюс оплату за использование (CI-минуты, хранилище) с командами разработчиков.",
+    "source_date": null,
+    "source_title": "companiesmarketcap.com — GitLab market cap",
+    "source_url": "https://companiesmarketcap.com/gitlab/marketcap/",
+    "valuation_basis": "public_market_cap",
+    "valuation_usd": 6030000000.0,
+    "verdict": "pass"
+   },
+   "index": 41.2,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, даты в разметке нет",
+    "page_date": null,
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:28Z",
+   "rank": 17,
+   "rank_why": "Сильнее всего: трение первой оплаты (4/5) — Чек небольшой, платит сам разработчик или команда, usage-оплата понятна. Слабее всего: время до MVP (1/5) — Надёжный git-хостинг с CI и масштабированием под агентов требует месяцев инфраструктурной разработки.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "git-hosting-ci-platform-ai-agents",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это полностью онлайн-софт, лицензии не нужны.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Платные тарифы на хостинг репозиториев и CI-минуты по подписке и usage повторяются каждый месяц.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, заказчики — частные команды разработчиков.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Команды разработчиков и компании, чьи AI-агенты пишут код и запускают CI-задачи.",
+    "example_company": "GitCafe",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Разработчиков можно найти в сообществах (HN, GitHub, Discord), но миграция с GitHub — высокий барьер."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Чек небольшой, платит сам разработчик или команда, usage-оплата понятна."
+     },
+     "regulatory": {
+      "score": 3,
+      "why": "Регуляторных барьеров нет, но хранение чужого кода требует доверия и безопасности."
+     },
+     "sales_cycle": {
+      "score": 3,
+      "why": "Небольшие команды покупают картой, но для хранения кода компании проверяют безопасность и надёжность."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Надёжный git-хостинг с CI и масштабированием под агентов требует месяцев инфраструктурной разработки."
+     }
+    },
+    "failure_point": "Конкуренция с GitHub, GitLab и их агентскими функциями, а также высокая стоимость миграции и недоверие к новому хранилищу кода. Ещё нужна дорогая инфраструктура для CI, поэтому себестоимость высока.",
+    "is_business_model": true,
+    "market": "США/глобально, инструменты для разработки ПО (devtools, инфраструктура).",
+    "model_name": "Git-хостинг и CI для AI-агентов, подписка и оплата по использованию",
+    "revenue": "Команды платят ежемесячно за места или тариф плюс за использование: хранение репозиториев и CI-минуты. Точные цены в тексте не указаны.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:greypoint-industries": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Defense",
+    "id": "yc:greypoint-industries",
+    "locations": "San Francisco, CA, USA",
+    "name": "Greypoint Industries",
+    "source": "yc",
+    "source_date": "2026-06-29",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/greypoint-industries",
+    "summary": "Building drone swarms that hunt hidden enemies. We build LEGION, a drone swarm that identifies, geolocates, and tracks every emitter on the battlefield using the enemy’s own radio signals. LEGION enables our warfighters to precisely track previously obscured targets like jammers, command posts, and drone operators so they can proactively respond to threats instead of reacting to them.",
+    "website": "https://greypointindustries.com/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Defense)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:illume-labs": {
    "also_examples": [],
    "c5": {
@@ -2013,7 +3265,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:27:07Z",
-   "rank": 10,
+   "rank": 14,
    "rank_why": "Сильнее всего: цикл сделки (4/5) — Потребитель платит картой сам, но доверить чувствительные данные здоровья можно не сразу, поэтому решение занимает дни. Слабее всего: регуляторика и доверие (2/5) — Медданные, анализы крови и геном требуют аккуратной работы с приватностью (HIPAA-подобные ожидания, GDPR в ЕС), и нужно избегать медицинских заявлений.",
    "rejected_by": [],
    "screen": {
@@ -2074,6 +3326,220 @@
    "status": "passed",
    "unclear_on": []
   },
+  "yc:infinilearn": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "low",
+    "reason": "После раунда Series B на $125M (TPG, январь 2021) оценку Prodigy называют в диапазоне $250–500M, а 375M — середина этого диапазона. Источник старше 3 лет, а точную цифру в нём я не смог проверить.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "Education",
+    "id": "yc:infinilearn",
+    "locations": "Los Angeles, CA, USA",
+    "name": "Infinilearn",
+    "source": "yc",
+    "source_date": "2026-12-01",
+    "source_label": "Y Combinator, Winter 2027",
+    "source_url": "https://www.ycombinator.com/companies/infinilearn",
+    "summary": "Infinilearn is a math RPG for 3rd–9th graders. Infinilearn is a retro-style math RPG for grades 3-9. Explore a story-driven world, battle monsters using math, and progress through an epic adventure.\r\n\r\nHow it works:\r\n- Create your custom character\r\n- Explore the world and follow the story\r\n- Battle creatures by solving math problems\r\n- Level up, earn gold, and unlock new zones",
+    "website": "http://infinilearn.com"
+   },
+   "cost_usd": 0.1207,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Prodigy Education",
+    "confidence": "medium",
+    "reason": "После раунда Series B на $125M (TPG, январь 2021) оценку Prodigy называют в диапазоне $250–500M, а 375M — середина этого диапазона. Источник старше 3 лет, а точную цифру в нём я не смог проверить.",
+    "same_model": "Prodigy Math Game — это фэнтези-MMORPG по математике для школьников 1–8 классов, бесплатная в базовой версии. Родители платят за премиум-подписку ($59.99–$74.99 в год).",
+    "source_date": null,
+    "source_title": "Caplight: Prodigy Education",
+    "source_url": "https://www.caplight.com/company/prodigy-education",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 375000000.0,
+    "verdict": "pass"
+   },
+   "index": 48.8,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, даты в разметке нет",
+    "page_date": null,
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:49Z",
+   "rank": 16,
+   "rank_why": "Сильнее всего: цикл сделки (4/5) — Родители покупают подписку картой за один заход, если продавать напрямую, без школ. Слабее всего: регуляторика и доверие (2/5) — Продукт для детей, поэтому нужно соблюдать COPPA и согласие родителей ещё до первых пользователей.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "gamified-math-learning-rpg-k12-subscription",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это программный продукт, лицензия и физические активы не нужны.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Обучающие игры обычно продаются по подписке, но в тексте модель выручки не указана.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска нет, чужие деньги не хранятся.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, даже если среди клиентов будут школы.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Родители школьников 3–9 классов, возможно школы.",
+    "example_company": "Infinilearn",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Первых клиентов можно искать в родительских и homeschool-сообществах и у учителей, но платная реклама дорогая."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Чек небольшой, но платит родитель, а пользуется ребёнок, поэтому родителя надо убедить."
+     },
+     "regulatory": {
+      "score": 2,
+      "why": "Продукт для детей, поэтому нужно соблюдать COPPA и согласие родителей ещё до первых пользователей."
+     },
+     "sales_cycle": {
+      "score": 4,
+      "why": "Родители покупают подписку картой за один заход, если продавать напрямую, без школ."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "RPG с сюжетом, графикой и банком задач требует месяцев разработки, но простой прототип на LLM и готовых ассетах возможен."
+     }
+    },
+    "failure_point": "Контент и геймдизайн: игра должна удерживать детей, а родители должны видеть рост оценок. Привлечение клиентов дорогое, конкуренты (Prodigy и др.) сильные. Данные детей попадают под COPPA.",
+    "is_business_model": true,
+    "market": "США, образование K-12, игровое обучение математике.",
+    "model_name": "Обучающая RPG-игра по математике для школьников 3–9 классов, подписка",
+    "revenue": "Родители (возможно, школы) регулярно платят за доступ к игре. В тексте цена не указана, подписка предполагается.",
+    "revenue_format": "subscription",
+    "segment": "B2C"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:kairos-health": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "medium",
+    "reason": "Francisco Partners поглотила Weave примерно за $650 млн в 2026 году; клиент и подписка по локациям те же, но продукт шире и не чисто ИИ-голосовой, поэтому совпадение частичное.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "Healthcare -> Healthcare IT",
+    "id": "yc:kairos-health",
+    "locations": "San Francisco, CA, USA",
+    "name": "Kairos Health",
+    "source": "yc",
+    "source_date": "2026-10-19",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/kairos-health",
+    "summary": "Healthcare practices on autopilot Kairos Health automates patient engagement for dentists by handling phones and insurance.\r\n\r\nKairos plugs into a dental practice's software, calls patients who are overdue for care, and books them directly into the schedule. It also answers every inbound call 24/7 and verifies insurance.\r\n\r\nTraction: $224K in signed ARR, with 54 signed locations and 29 live.\r\n\r\nOur mission is to put practice operations on autopilot and keep every chair filled.",
+    "website": "https://kairoshealthai.com"
+   },
+   "cost_usd": 0.2038,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Weave Communications",
+    "confidence": "medium",
+    "reason": "Francisco Partners поглотила Weave примерно за $650 млн в 2026 году; клиент и подписка по локациям те же, но продукт шире и не чисто ИИ-голосовой, поэтому совпадение частичное.",
+    "same_model": "Weave продаёт стоматологическим клиникам и сетям подписку по локациям на платформу коммуникаций с пациентами (звонки, напоминания, реактивация), но без чисто ИИ-голосового агента.",
+    "source_date": "2026-08-18",
+    "source_title": "Weave: Francisco Partners To Acquire Company For Approximately $650 Million At 34% Premium",
+    "source_url": "https://pulse2.com/weave-francisco-partners-to-acquire-company-for-approximately-650-million-at-34-premium/?noamp=mobile",
+    "valuation_basis": "acquisition",
+    "valuation_usd": 650000000.0,
+    "verdict": "pass"
+   },
+   "index": 40.0,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2026-08-18",
+    "page_date": "2026-08-18",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:48:22Z",
+   "rank": 19,
+   "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Клиники есть в открытых списках и доступны для холодного outreach, но рынок забит похожими предложениями. Слабее всего: регуляторика и доверие (2/5) — Персональные медданные пациентов требуют HIPAA-соответствия и BAA до первой продажи.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-voice-agent-dental-practice-automation",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Это ПО, своя медицинская лицензия не нужна, но работа с данными пациентов требует HIPAA-соответствия и интеграций с чужими системами.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Клиника платит регулярную подписку за локацию, а звонки идут постоянно.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска нет, чужие деньги не хранятся; проверка страховки только информационная.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг, заказчики — частные клиники, а не государство.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Стоматологические клиники и сети (владелец или офис-менеджер).",
+    "example_company": "Kairos Health",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Клиники есть в открытых списках и доступны для холодного outreach, но рынок забит похожими предложениями."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Чек около $300 в месяц платит владелец клиники, но нужно доказать окупаемость."
+     },
+     "regulatory": {
+      "score": 2,
+      "why": "Персональные медданные пациентов требуют HIPAA-соответствия и BAA до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 3,
+      "why": "Небольшие клиники решают быстро, но им нужны демо, интеграция и BAA."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Голосового агента можно собрать на LLM и телефонии быстро, но интеграция с dental PMS и проверка страховки занимают месяцы."
+     }
+    },
+    "failure_point": "Интеграции с practice-management системами (Dentrix, Eaglesoft, Open Dental) и доверие к обработке PHI: без HIPAA/BAA клиники не подключатся. Рынок также переполнен AI-ресепшн конкурентами.",
+    "is_business_model": true,
+    "market": "США, стоматология (healthcare IT, малые клиники и сети).",
+    "model_name": "AI-голосовой агент для стоматологических клиник (реактивация пациентов, входящие звонки, проверка страховки), подписка по локациям",
+    "revenue": "Стоматологические клиники платят регулярную подписку за каждую локацию. Тариф в тексте не указан; по $224K ARR на 54 локации выходит около $4k в год за локацию.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
   "yc:lantern-ai": {
    "also_examples": [],
    "c5": {
@@ -2120,7 +3586,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:05:35Z",
-   "rank": 12,
+   "rank": 18,
    "rank_why": "Сильнее всего: время до MVP (3/5) — Узкий MVP (агент скрининга или аутрича на LLM) делается быстро, но полноценный ATS с данными о кандидатах и интеграциями нет. Слабее всего: регуляторика и доверие (2/5) — Персональные данные кандидатов (GDPR) и законы об AI в найме (NYC LL144, EU AI Act) требуют соблюдения.",
    "rejected_by": [],
    "screen": {
@@ -2180,6 +3646,115 @@
    },
    "status": "passed",
    "unclear_on": []
+  },
+  "yc:lyon": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "low",
+    "reason": "Прямых аналогов с приватными foundation-моделями на транзакциях за $300M+ не найдено (Hyperplane продан Nubank без раскрытия цены, Lyon — pre-seed), ближайший по смыслу — Featurespace, купленный Visa за $946M, но модель совпадает лишь частично.",
+    "verdict": "unclear"
+   },
+   "candidate": {
+    "category": "B2B -> Analytics",
+    "id": "yc:lyon",
+    "locations": "San Francisco, CA, USA",
+    "name": "Lyon",
+    "source": "yc",
+    "source_date": "2026-08-14",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/lyon",
+    "summary": "Foundation models on enterprise event data. Lyon builds private foundation models for banks, fintechs, funds, brokers and payments companies, turning their own data into better predictions.\r\n\r\nThese models apply the transformer technology behind large language models to transaction histories, loan records and customer activity. They learn relationships across events and over time that manually engineered features can miss, producing richer signals for existing models and new applications.\r\n\r\nThe same model can support fraud detection, credit default prediction, loss given default estimation and product recommendations. Lyon develops and deploys each institution’s model, with software to keep it current and integrate its predictions into existing systems.\r\n\r\nAt a consumer fintech with tens of millions of users, a Lyon model trained on tens of billions of transactions delivered a 112% relative improvement in default prediction PR-AUC over the fintech’s existing tree-based model.",
+    "website": "https://lyon.so"
+   },
+   "cost_usd": 0.2543,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Featurespace",
+    "confidence": "low",
+    "reason": "Прямых аналогов с приватными foundation-моделями на транзакциях за $300M+ не найдено (Hyperplane продан Nubank без раскрытия цены, Lyon — pre-seed), ближайший по смыслу — Featurespace, купленный Visa за $946M, но модель совпадает лишь частично.",
+    "same_model": "Featurespace продавал банкам и платёжным компаниям по подписке ML-платформу, обучаемую на их транзакционных данных (антифрод), но это не «приватные foundation-модели», так что совпадение лишь частичное.",
+    "source_date": null,
+    "source_title": "VISA INC. - Form 10-K - FY2025",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+    "valuation_basis": "acquisition",
+    "valuation_usd": 946000000.0,
+    "verdict": "unclear"
+   },
+   "index": null,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, даты в разметке нет",
+    "page_date": null,
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:32Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "private-foundation-models-financial-event-data",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Это ПО и ML-сервис без собственной финансовой лицензии, работа полностью удалённая, но обучение идёт на данных клиентов.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Есть постоянное обновление модели и инференс, что даёт повторяющуюся плату, хотя часть выручки может быть проектной.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Компания поставляет предсказания, кредитный и страховой риск остаётся у банка, чужие деньги она не хранит.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис: компания продаёт ML-модели частным финансовым организациям.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Банки, финтехи, фонды, брокеры, платёжные компании",
+    "example_company": "Lyon",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Покупателей можно найти по открытому списку банков и финтехов, но выйти на ответственных за данные и риск можно в основном через личные связи."
+     },
+     "payment_friction": {
+      "score": 1,
+      "why": "Чек крупный, платит бюджет подразделения рисков или данных, а не конечный пользователь."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Финансовые данные клиентов банков, комплаенс и model risk management нужны ещё до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 1,
+      "why": "Банки закупают долго: пилоты, security review, юридическое согласование доступа к данным."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны большие транзакционные данные, обучение трансформеров и интеграция в системы банка, на это уходит полгода и больше."
+     }
+    },
+    "failure_point": "Нужен доступ к чувствительным транзакционным данным банков: это долгие закупки и security review. Без репутации и данных на десятки миллиардов событий не получить заметного прироста качества. Обучение больших моделей дорого по вычислениям.",
+    "is_business_model": true,
+    "market": "США и мир, финансовый сектор (антифрод, кредитный скоринг, рекомендации)",
+    "model_name": "Приватные foundation-модели на транзакционных данных для финансовых организаций, контракт плюс платформа",
+    "revenue": "Банки, финтехи и брокеры платят за разработку и развёртывание своей модели и за софт для её обновления и интеграции, вероятно годовым контрактом.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "unverified",
+   "unclear_on": [
+    5
+   ]
   },
   "yc:melso": {
    "also_examples": [],
@@ -2270,6 +3845,93 @@
     3
    ]
   },
+  "yc:metalcraft": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "B2B",
+    "id": "yc:metalcraft",
+    "locations": "San Francisco, CA, USA; Remote",
+    "name": "Metalcraft",
+    "source": "yc",
+    "source_date": "2026-09-28",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/metalcraft",
+    "summary": "Teaching frontier models experimental science Metalcraft develops tasks that test how models analyze data, design experiments, and use evidence. ",
+    "website": "https://metalcraft.ai"
+   },
+   "cost_usd": 0.0426018,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:47:49Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    2
+   ],
+   "screen": {
+    "archetype_key": "ai-training-data-experimental-science-tasks",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Задачи и оценочные наборы создаются полностью удалённо, лицензия не нужна, хотя может понадобиться сеть экспертов.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Датасеты и задачи обычно продаются проектно или разовыми контрактами с лабораториями, регулярность не гарантирована.",
+     "verdict": "fail"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, заказчики — частные AI-лаборатории.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Frontier AI-лаборатории и компании, обучающие модели.",
+    "example_company": "Metalcraft",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Покупателей мало, доступ к ним идёт через личные связи и репутацию."
+     },
+     "payment_friction": {
+      "score": 2,
+      "why": "Чеки крупные и контрактные, платит бюджет исследовательской команды после оценки качества."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Регуляторных барьеров почти нет, но есть вопросы IP и конфиденциальности данных клиентов."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Нужны пилоты и проверка качества задач лабораториями, цикл занимает месяцы."
+     },
+     "time_to_mvp": {
+      "score": 3,
+      "why": "Небольшой пилотный набор задач можно собрать за недели, но нужны эксперты-учёные и проверенное качество."
+     }
+    },
+    "failure_point": "Мало покупателей (несколько крупных лабораторий) и нет доступа к ним без связей; нужны эксперты-учёные, а качество задач проверяется долго, поэтому новичок не получит контракт.",
+    "is_business_model": true,
+    "market": "США, AI-индустрия: данные и бенчмарки для обучения моделей в области естественных наук.",
+    "model_name": "Экспертные задачи и оценочные наборы по экспериментальной науке для обучения AI-моделей, контракты с лабораториями",
+    "revenue": "AI-лаборатории платят за наборы задач, окружения и оценки по контрактам, обычно проектно или пакетами.",
+    "revenue_format": "one_time",
+    "segment": "B2B"
+   },
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:meteoric": {
    "also_examples": [],
    "c5": null,
@@ -2302,6 +3964,115 @@
    "screen": null,
    "status": "rejected",
    "unclear_on": []
+  },
+  "yc:native": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "low",
+    "reason": "Прямых аналогов для SMB (MAI $25M seed, Pie, Mega $11.5M) с оценкой от $300M не нашлось, а Jasper ($1,5 млрд, 2022) совпадает по модели лишь частично и оценка устарела.",
+    "verdict": "unclear"
+   },
+   "candidate": {
+    "category": "B2B -> Marketing",
+    "id": "yc:native",
+    "locations": "San Francisco, CA, USA",
+    "name": "Native",
+    "source": "yc",
+    "source_date": "2026-10-09",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/native",
+    "summary": "Instinct for marketing Native is the proactive marketing assistant for businesses, based in San Francisco and Oslo. \r\n\r\nIt understands your business, your goals, and what it takes to get there. Then it gets to work. It runs campaigns across your channels, ads, blogs and email, right from your inbox! It tracks your competitors and comes back to you with your next best move. Instead of generating random slop, it tells you what it needs, and then works it into high performant content. Optimising your spend and visibility across channels, improving growth for thousands of companies. \r\n\r\nYour marketing assistant needs no installation, you just text it!",
+    "website": "https://native.no/"
+   },
+   "cost_usd": 0.1574,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Jasper",
+    "confidence": "low",
+    "reason": "Прямых аналогов для SMB (MAI $25M seed, Pie, Mega $11.5M) с оценкой от $300M не нашлось, а Jasper ($1,5 млрд, 2022) совпадает по модели лишь частично и оценка устарела.",
+    "same_model": "Jasper продаёт по подписке AI-платформу для маркетинга (контент, кампании), но ориентирована на маркетинговые команды, а не на проактивного ассистента для малого бизнеса без маркетологов.",
+    "source_date": null,
+    "source_title": "Jasper valuation (Sacra)",
+    "source_url": "https://sacra.com/c/jasper/valuation/",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 1500000000.0,
+    "verdict": "unclear"
+   },
+   "index": null,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, даты в разметке нет",
+    "page_date": null,
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:48:22Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-marketing-assistant-smb-subscription",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это полностью онлайн-софт, лицензии до первого клиента не нужны.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Маркетинг идёт непрерывно, поэтому модель держится на подписке.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска и хранения чужих денег нет, рекламный бюджет остаётся в кабинетах клиента.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не государственный сервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Малый и средний бизнес без собственной маркетинговой команды",
+    "example_company": "Native",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Холодный outreach к малому бизнесу и сообщества работают, но ниша шумная и конкуренция за внимание высокая."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Чек небольшой, и платит сам владелец бизнеса, который пользуется продуктом."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Серьёзных барьеров нет, но нужно соблюдать правила рекламных платформ и email-рассылок (GDPR, CAN-SPAM)."
+     },
+     "sales_cycle": {
+      "score": 4,
+      "why": "Малый бизнес покупает подписку картой за дни, без закупочных процедур."
+     },
+     "time_to_mvp": {
+      "score": 4,
+      "why": "Узкий MVP (например, email и блог через LLM с общением в мессенджере) собирается за 2–4 недели, а полноценное управление рекламой требует больше интеграций."
+     }
+    },
+    "failure_point": "Конкуренция и качество результата: рынок AI-маркетинга перенаселён, клиенты уходят, если кампании не дают измеримого роста. Интеграции с рекламными кабинетами и CRM трудоёмкие, а у новичка нет данных и доверия, чтобы управлять чужим рекламным бюджетом.",
+    "is_business_model": true,
+    "market": "США и Европа, маркетинг для малого и среднего бизнеса",
+    "model_name": "Проактивный AI-ассистент по маркетингу для малого бизнеса через email/мессенджер, подписка",
+    "revenue": "Компании-клиенты платят ежемесячную подписку за AI-ассистента, который ведёт рекламу, блог и email-рассылки и следит за конкурентами.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "unverified",
+   "unclear_on": [
+    5
+   ]
   },
   "yc:nebusec": {
    "also_examples": [],
@@ -2349,7 +4120,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:06:16Z",
-   "rank": 13,
+   "rank": 20,
    "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Стартапы можно искать холодным outreach и в сообществах, но без репутации конверсия низкая. Слабее всего: цикл сделки (2/5) — Покупка security-продукта требует проверки доверия и согласований, цикл часто неделями.",
    "rejected_by": [],
    "screen": {
@@ -2410,6 +4181,146 @@
    "status": "passed",
    "unclear_on": []
   },
+  "yc:nex": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "high",
+    "reason": "Clay, подписочная AI-платформа для GTM-команд с агентами для prospecting и лидов, привлекла раунд Series D при оценке $7,1 млрд, что намного выше $300 млн.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "B2B -> Sales",
+    "id": "yc:nex",
+    "locations": "San Francisco, CA, USA",
+    "name": "Nex",
+    "source": "yc",
+    "source_date": "2026-07-16",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/nex",
+    "summary": "Grok bot for GTM & Revenue teams We build and deploy AI agents that manage prospecting, qualification, CRM hygiene, forecasting, lead routing, revenue recovery, and all the complex revenue work in between, on autopilot.",
+    "website": "https://nex.ai"
+   },
+   "cost_usd": 0.1829,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Clay",
+    "confidence": "high",
+    "reason": "Clay, подписочная AI-платформа для GTM-команд с агентами для prospecting и лидов, привлекла раунд Series D при оценке $7,1 млрд, что намного выше $300 млн.",
+    "same_model": "Clay продаёт по подписке B2B GTM- и sales-командам платформу с AI-агентами для prospecting, исследования лидов и персонализированного outreach, что близко к модели Nex.",
+    "source_date": null,
+    "source_title": "Clay raises $115m at a $7.1bn valuation, more than double its 2025 price",
+    "source_url": "https://thenextweb.com/news/clay-raises-115m-series-d-7-1bn-valuation-wellington",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 7100000000.0,
+    "verdict": "pass"
+   },
+   "index": 62.5,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2026-09-10",
+    "page_date": "2026-09-10",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:14Z",
+   "rank": 8,
+   "rank_why": "Сильнее всего: время до MVP (4/5) — Узкий агент (например, чистка CRM или квалификация лидов) собирается на LLM и API HubSpot/Salesforce за 2–4 недели. Слабее всего: регуляторика и доверие (3/5) — Работа с данными клиентов и лидов затрагивает GDPR и правила холодных рассылок, но лицензий не нужно.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-agents-sales-revenue-operations-automation",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это чистый софт без лицензий и физических активов.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Агенты работают постоянно, оплата подписочная или по использованию.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска нет, чужие деньги не хранятся.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, заказчики — коммерческие компании.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "GTM- и revenue-команды B2B-компаний (sales ops, руководители продаж)",
+    "example_company": "Nex",
+    "factors": {
+     "channel": {
+      "score": 4,
+      "why": "Холодный outreach по открытым спискам B2B-компаний, LinkedIn и маркетплейсы приложений HubSpot/Salesforce дают путь к первым клиентам."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Чек средний и платит бюджетодержатель отдела продаж, который сам пользуется результатом, но нужно показать ROI."
+     },
+     "regulatory": {
+      "score": 3,
+      "why": "Работа с данными клиентов и лидов затрагивает GDPR и правила холодных рассылок, но лицензий не нужно."
+     },
+     "sales_cycle": {
+      "score": 3,
+      "why": "Малый бизнес покупает быстро, но доступ к CRM требует доверия и иногда проверки безопасности."
+     },
+     "time_to_mvp": {
+      "score": 4,
+      "why": "Узкий агент (например, чистка CRM или квалификация лидов) собирается на LLM и API HubSpot/Salesforce за 2–4 недели."
+     }
+    },
+    "failure_point": "Конкуренция и доверие: рынок AI SDR и RevOps перегрет (Clay, 11x, Salesforce Agentforce, HubSpot). Новичку трудно получить доступ к CRM клиента и убедить доверить агенту запись данных. Высокий отток после пилотов, если нет измеримой выручки.",
+    "is_business_model": true,
+    "market": "США и ЕС, SaaS для отделов продаж и RevOps",
+    "model_name": "AI-агенты для автоматизации работы отделов продаж и RevOps (CRM, лиды, прогнозы), подписка",
+    "revenue": "B2B-компании регулярно платят подписку (вероятно, по числу агентов или пользователей) за AI-агентов, которые ведут prospecting, квалификацию лидов, чистку CRM, маршрутизацию и прогнозы. Цены в тексте не указаны.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:nitroduck": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Agriculture",
+    "id": "yc:nitroduck",
+    "locations": "Brno, South Moravian Region, Czechia",
+    "name": "Nitroduck",
+    "source": "yc",
+    "source_date": "2026-10-23",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/nitroduck",
+    "summary": "Designs new flavors and pest resistance with CRISPR & AI for all crops Nitroduck designs colors, flavors, and disease resistance into fruits and veggies by CRISPR delivered through pollen, which works for all crops and fits how breeders work. ",
+    "website": "https://nitroduck.tech/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Agriculture)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:nxtcure-labs": {
    "also_examples": [],
    "c5": null,
@@ -2438,6 +4349,39 @@
    "rank_why": null,
    "rejected_by": [
     1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:oasive": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Fintech -> Asset Management",
+    "id": "yc:oasive",
+    "locations": "San Francisco, CA, USA",
+    "name": "Oasive",
+    "source": "yc",
+    "source_date": "2026-09-17",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/oasive",
+    "summary": "Credit research for bond investors Oasive is an AI research platform that helps municipal bond investors decide which bonds to buy.\r\n\r\nBefore a fund buys a bond from a city, school district, hospital or airport, its analysts spend hours digging through PDFs, board meetings and local news. Oasive brings a borrower's audited financials, debt, board meetings and local news into one page built around what matters for that sector, with every number linked to its source.\r\n\r\nBuilt by a former bond portfolio manager at Google Treasury and quant analyst at Wells Fargo.",
+    "website": "https://www.oasive.ai"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "управление активами — по сути трейдинг (правило по категории каталога: Fintech -> Asset Management)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    4
    ],
    "screen": null,
    "status": "rejected",
@@ -2752,7 +4696,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:06:01Z",
-   "rank": 6,
+   "rank": 10,
    "rank_why": "Сильнее всего: канал к первым клиентам (4/5) — Магазины на Shopify легко найти по открытым спискам и в магазине приложений Shopify, им можно писать холодно. Слабее всего: трение первой оплаты (3/5) — Чек умеренный, платит владелец или операционный руководитель, но ценность нужно доказать на реальных данных.",
    "rejected_by": [],
    "screen": {
@@ -2811,6 +4755,39 @@
     "segment": "B2B"
    },
    "status": "passed",
+   "unclear_on": []
+  },
+  "yc:preload": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Healthcare -> Medical Devices",
+    "id": "yc:preload",
+    "locations": "San Francisco, CA, USA",
+    "name": "Preload",
+    "source": "yc",
+    "source_date": "2026-10-06",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/preload",
+    "summary": "The physical intelligence layer for surgery Preload builds wearable sensors that capture what surgeons actually do: egocentric video, forearm EMG, hand pose and per-finger forces, all recorded in sync. Today's surgical AI learns from video alone. Preload adds the force, touch and motor intent that video can't show, building the largest library of surgical expertise for training surgical foundation models and robots.\r\n\r\nBuilt by PhD founders from Johns Hopkins and Caltech who have built brain-computer interfaces at Neuralink, Paradromics and NeuroPace.",
+    "website": "https://preload.ai"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "медизделия — сертификация, не онлайн (правило по категории каталога: Healthcare -> Medical Devices)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
    "unclear_on": []
   },
   "yc:provenmetal": {
@@ -2878,6 +4855,377 @@
    "screen": null,
    "status": "rejected",
    "unclear_on": []
+  },
+  "yc:rise-reforming": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Climate",
+    "id": "yc:rise-reforming",
+    "locations": "Chicago, IL, USA",
+    "name": "Rise Reforming",
+    "source": "yc",
+    "source_date": "2026-07-07",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/rise-reforming",
+    "summary": "We turn waste gases into supply-secure chemicals  Geopolitical conflicts and natural disasters frequently expose the vulnerability of the American chemical industry. The reason? Production is centralized and fossil fuel-dependent. The solution? Localized production using an undervalued resource: biogas. The US produces enough biogas to make over $20 bn/y worth of chemicals, but 60% is wasted in low-margin applications or flared altogether.\r\n\r\nRise Reforming is commercializing a modular process to transform this underutilized biogas on-site into cheap, supply-secure chemicals. Our beachhead market is dimethyl ether (DME), used as an aerosol propellant and a low-carbon fuel additive in propane. Our target market is methanol: an established billion $ chemical and the future of low-carbon shipping.\r\n\r\nWe're doing our pilot project at a Chicagoland wastewater plant. This will be the first wastewater biogas-to-methanol demo in the Americas.\r\n\r\nWe're hiring for a senior chemical process engineer. Apply here: https://www.ycombinator.com/companies/rise-reforming/jobs/wJ9Q9nv-senior-chemical-process-engineer",
+    "website": "https://rise-reforming.com/home"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Climate)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:risklytics": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Fintech -> Insurance",
+    "id": "yc:risklytics",
+    "locations": "San Francisco, CA, USA",
+    "name": "Risklytics",
+    "source": "yc",
+    "source_date": "2026-07-03",
+    "source_label": "Y Combinator, Winter 2027",
+    "source_url": "https://www.ycombinator.com/companies/risklytics",
+    "summary": "Insurance for Frontier Tech Risklytics is a commercial insurance brokerage for frontier tech: robotics, AI, software, and hardware companies. Founders describe what they build in plain English, and our licensed brokers place general liability, tech E&O, cyber, D&O, workers' comp, equipment, and other lines with insurers that cover AI and autonomy.",
+    "website": "https://www.risklytics.com"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "страхование — берём на себя страховой риск (правило по категории каталога: Fintech -> Insurance)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    3
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:roma": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "medium",
+    "reason": "Motion (подписочный AI-таск-менеджер с агентами) привлёк Series C $38M с оценкой около $550M, а Asana с рыночной капитализацией в миллиарды тоже переориентируется на управление AI-агентами; модель совпадает частично, поэтому уверенность средняя.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "B2B -> Productivity",
+    "id": "yc:roma",
+    "locations": "San Francisco, CA, USA",
+    "name": "Roma",
+    "source": "yc",
+    "source_date": "2026-09-14",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/roma",
+    "summary": "The task list for your team of AI agents Roma is the task list for your team of AI agents. Roma is the task list for your team of AI agents. People now run several agents at once, and Roma is the one place to hand them work and see what got done. Two of our three founders have been through YC before: Jan built Loom (W12, acquired by Dropbox) and Tobi built Senic (S13, acquired by Gira).",
+    "website": "https://roma.app"
+   },
+   "cost_usd": 0.1275,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Motion",
+    "confidence": "medium",
+    "reason": "Motion (подписочный AI-таск-менеджер с агентами) привлёк Series C $38M с оценкой около $550M, а Asana с рыночной капитализацией в миллиарды тоже переориентируется на управление AI-агентами; модель совпадает частично, поэтому уверенность средняя.",
+    "same_model": "Motion — подписочный (за место) таск-менеджер/рабочее пространство с AI-агентами для команд, куда ставят задачи и получают результат, близко к модели Roma.",
+    "source_date": "2025-09-08",
+    "source_title": "Y Combinator-backed Motion raises fresh $38M to build the Microsoft Office of AI agents",
+    "source_url": "https://techcrunch.com/2025/09/08/y-combinator-backed-motion-raises-fresh-38m-to-build-the-microsoft-office-of-ai-agents",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 550000000.0,
+    "verdict": "pass"
+   },
+   "index": 68.8,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2025-09-08",
+    "page_date": "2025-09-08",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:48:44Z",
+   "rank": 4,
+   "rank_why": "Сильнее всего: время до MVP (4/5) — Простой MVP со списком задач и вызовом агентов через API делается за 2–4 недели, но стабильные интеграции с разными агентами добавляют работы. Слабее всего: канал к первым клиентам (3/5) — Есть сообщества разработчиков, X, Reddit и Product Hunt, но рынок инструментов для агентов очень шумный.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-agent-task-management-productivity-saas",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это чистый софт, лицензии и офлайн-операции не нужны.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "SaaS-подписка на рабочий инструмент, которым пользуются регулярно.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Нет кредитного и страхового риска, чужие деньги не хранятся.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не госсервис, заказчики — частные команды.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Команды и профессионалы, которые одновременно запускают нескольких AI-агентов",
+    "example_company": "Roma",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Есть сообщества разработчиков, X, Reddit и Product Hunt, но рынок инструментов для агентов очень шумный."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Небольшой чек за место, платит сам пользователь или лид команды."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Регуляторных барьеров нет, но команды могут беспокоиться о доступе агентов к коду и данным."
+     },
+     "sales_cycle": {
+      "score": 4,
+      "why": "Self-serve подписка картой подходит отдельным пользователям и небольшим командам, длинных закупок нет."
+     },
+     "time_to_mvp": {
+      "score": 4,
+      "why": "Простой MVP со списком задач и вызовом агентов через API делается за 2–4 недели, но стабильные интеграции с разными агентами добавляют работы."
+     }
+    },
+    "failure_point": "Конкуренция и зависимость от чужих платформ: Linear, Asana, Notion, Claude Code, Cursor и OpenAI сами добавляют очереди задач для агентов. Новичку трудно удержать ценность поверх агентов, которых он не контролирует, а их интеграции быстро меняются.",
+    "is_business_model": true,
+    "market": "США/глобально, SaaS для продуктивности и работы с AI-агентами",
+    "model_name": "Таск-менеджер для делегирования работы AI-агентам, подписка",
+    "revenue": "Команды и пользователи, запускающие несколько AI-агентов, вероятно, платят подписку (за место или пакет) за единый список задач, куда ставят работу агентам и смотрят результат. Тарифы в тексте не указаны.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:rystic": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "low",
+    "reason": "Прямые аналоги (Arga $10M seed, Patronus AI $50M Series B без раскрытой оценки) мелкие или без оценки, а Postman ($5,6 млрд, 2021) совпадает с моделью лишь частично — это общая API-платформа с mock-серверами, а не симуляторы сторонних API для агентов.",
+    "verdict": "unclear"
+   },
+   "candidate": {
+    "category": "B2B -> Engineering, Product and Design",
+    "id": "yc:rystic",
+    "locations": "San Francisco, CA, USA",
+    "name": "Rystic",
+    "source": "yc",
+    "source_date": "2026-10-02",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/rystic",
+    "summary": "Test agents and code changes in high-fidelity simulated environments Staging environments and test sandboxes don't scale for development with AI.\r\n\r\nInstead we give every change a deterministic simulated environment populated with local, stateful simulators of APIs like Slack, Stripe, GitHub, and PostHog. Control everything about your dependencies, from the clock to injected faults, and use our harness for integration tests or agent evals.\r\n\r\nWith simulation testing, every change is evaluated quickly in its own private world where you can measure its impact on other systems. We're building the next step forward in software testing, one that scales with your agents instead of holding them back.",
+    "website": "https://rystic.ai"
+   },
+   "cost_usd": 0.2134,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Postman",
+    "confidence": "low",
+    "reason": "Прямые аналоги (Arga $10M seed, Patronus AI $50M Series B без раскрытой оценки) мелкие или без оценки, а Postman ($5,6 млрд, 2021) совпадает с моделью лишь частично — это общая API-платформа с mock-серверами, а не симуляторы сторонних API для агентов.",
+    "same_model": "Postman продаёт инженерным командам подписку на облачную API-платформу, включая облачные mock-серверы и автотесты API, но это шире и не специализируется на симуляторах Slack/Stripe/GitHub для AI-агентов.",
+    "source_date": "2021-08-18",
+    "source_title": "Postman Closes 225 Million Series D Round at a 5.6 Billion Valuation to Power the API First World",
+    "source_url": "https://www.businesswire.com/news/home/20210818005151/en/Postman-Closes-225-Million-Series-D-Round-at-a-5.6-Billion-Valuation-to-Power-the-API-First-World",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 5600000000.0,
+    "verdict": "unclear"
+   },
+   "index": null,
+   "link": {
+    "blocked": false,
+    "http_status": null,
+    "mentions_company": null,
+    "note": "не открылась (ReadTimeout)",
+    "page_date": null,
+    "reachable": false
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:48:44Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "api-simulation-testing-sandbox-ai-agents",
+    "c1": {
+     "confidence": "high",
+     "reason": "Чисто софтовый SaaS, лицензии и офлайн не нужны.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Devtools с подпиской или usage-оплатой за регулярные прогоны тестов.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Нет кредитного или страхового риска и хранения чужих денег; симулятор Stripe не работает с реальными деньгами.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Инструмент тестирования ПО, не трейдинг и не госсервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Инженерные команды, разрабатывающие ПО и AI-агентов",
+    "example_company": "Rystic",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Разработчиков можно достать через HN, GitHub, X и open-source, но конкуренция за внимание высокая."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Чек небольшой, платит команда, которая сама пользуется инструментом, но бюджет на тестирование нужно доказать."
+     },
+     "regulatory": {
+      "score": 5,
+      "why": "Нет персональных данных, финансов и compliance до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 4,
+      "why": "Небольшие команды и стартапы покупают devtools картой через self-serve, enterprise на старте не нужен."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Даже узкий MVP с 2–3 достоверными симуляторами и детерминированным харнессом требует заметной разработки, хотя LLM помогает генерировать симуляторы."
+     }
+    },
+    "failure_point": "Точность симуляторов: нужно достоверно воспроизводить поведение десятков API и поддерживать их при изменениях, иначе пропадает доверие. Плюс конкуренция с моками, тестовыми режимами вендоров (Stripe test mode) и open-source.",
+    "is_business_model": true,
+    "market": "США/глобально, devtools для разработки ПО и AI-агентов",
+    "model_name": "Симулированные окружения API для тестирования кода и AI-агентов, подписка/usage",
+    "revenue": "Инженерные команды платят подписку или по использованию за облачные симуляторы сторонних API (Slack, Stripe, GitHub) и харнесс для интеграционных тестов и agent evals.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "unverified",
+   "unclear_on": [
+    5
+   ]
+  },
+  "yc:saccade": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Healthcare -> Consumer Health and Wellness",
+    "id": "yc:saccade",
+    "locations": "San Francisco, CA, USA",
+    "name": "Saccade",
+    "source": "yc",
+    "source_date": "2026-10-06",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/saccade",
+    "summary": "Building the Earliest Test for Alzheimer's Biomarkers Alzheimer's gets caught too late. By the time symptoms show up, the damage is already done. The new FDA-approved drugs slow it down, but they don't stop it. So the whole game is catching it earlier.\r\n\r\nThe first biomarkers that show up are in the eyes. Eye movement patterns shift before anything shows up in blood or on a scan, in some cases up to 15 years before symptoms. We built a 15-minute VR test around this. The tasks were designed with neurologists over two years, our patent-pending attachment captures eye movement at 350+ fps on any VR headset, and our computer vision model reads the patterns.\r\n\r\n# diagnostic test (in clinical study)\r\nThis isn't on the market yet. We're proving out the thesis with an IRB-approved study of 2,000 Alzheimer's patients, led by our Stanford Medicine neurologist. It's the largest study of its kind on correlating eye movement with cognitive decline. We compare our scores against amyloid PET, the gold standard, to show a 15-minute test can estimate what a $5,000 scan tells you. That data goes into our FDA Class II submission, and we launch the diagnostic once it's cleared.\r\n\r\n# wellness beta (live today)\r\nWhile the study runs, we're starting in the wellness space with a separate, non-diagnostic way to measure your brain health through eye movement. We sell it through longevity practices. Each assessment pairs the VR test with a blood panel, wearable data and a neurologist session. We launched the beta two weeks ago and are at $62K ARR with no marketing spend.\r\n\r\nCustomers get a real read on how their brain is performing and what to do about it. We get something you can't buy anywhere: a dataset of eye movements from people who don't have Alzheimer's. Sleep, caffeine, stress, ADHD meds and nutrient deficiencies all move eye movement scores in healthy people too. Measuring them alongside the test shows us what those covariates look like in a non-Alzheimer's control group, so the future diagnostic can tell them apart from the real signal once it's FDA-cleared.\r\n\r\n# Why both?\r\nThe wellness product pays for the data, and that data helps reduce the false positives and false negatives of the diagnostic test. If we catch Alzheimer's early enough, some people will never live long enough to see the symptoms.",
+    "website": "https://saccade.health"
+   },
+   "cost_usd": 0.0885416,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:49:18Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": {
+    "archetype_key": "vr-eye-tracking-brain-health-assessment-longevity-clinics",
+    "c1": {
+     "confidence": "high",
+     "reason": "Нужны физическое оборудование (VR-приставка), офлайн-клиники и очные оценки, а диагностическая версия требует FDA-клиренса.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "low",
+     "reason": "Заявлен ARR, но неясно, платят ли за повторные оценки или это разовые тесты с редким повтором.",
+     "verdict": "unclear"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не государственный сервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Longevity-клиники (канал продаж); конечные пользователи — состоятельные клиенты, следящие за здоровьем мозга.",
+    "example_company": "Saccade",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Longevity-клиники можно искать по открытым спискам, но продать им непроверенный тест без клинических данных трудно."
+     },
+     "payment_friction": {
+      "score": 2,
+      "why": "Чек за оценку и оборудование крупный, платит клиника или состоятельный клиент, а не тот, кто проводит тест."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Персональные медданные и здоровье мозга, при переходе к диагностике нужен FDA Class II."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Клиники закупают оборудование и встраивают его в клинический процесс, это пилоты и согласования."
+     },
+     "time_to_mvp": {
+      "score": 1,
+      "why": "Нужны железо (приставка), дизайн заданий с неврологами, CV-модель и клиническая валидация, это больше полугода."
+     }
+    },
+    "failure_point": "Нужны своя VR-приставка с eye-tracking 350+ fps и CV-модель, а также неврологи и анализы крови. Без клинической валидации клиники не будут доверять тесту, а переход к медицинским заявлениям упирается в FDA.",
+    "is_business_model": true,
+    "market": "США, wellness/longevity-клиники; в перспективе медицинская диагностика Альцгеймера.",
+    "model_name": "VR-оценка здоровья мозга по движению глаз через longevity-клиники, плата за оценку",
+    "revenue": "Longevity-клиники продают клиентам комплексную оценку (VR-тест, анализ крови, данные носимых устройств, сессия с неврологом), Saccade получает плату за каждую оценку. Заявлен ARR $62K, точная схема платежей не раскрыта.",
+    "revenue_format": "usage",
+    "segment": "B2B2C"
+   },
+   "status": "rejected",
+   "unclear_on": [
+    2
+   ]
   },
   "yc:snowstone": {
    "also_examples": [],
@@ -3140,6 +5488,39 @@
     2
    ]
   },
+  "yc:talos-us": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Energy",
+    "id": "yc:talos-us",
+    "locations": "Baltimore, MD, USA",
+    "name": "Talos",
+    "source": "yc",
+    "source_date": "2026-08-26",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/talos-us",
+    "summary": "Predictive maintenance for critical grid infrastructure. Talos builds an early-warning system for power grid and utility infrastructure by putting retrofittable sensors on critical equipment to detect catastrophic failures early. \r\n\r\nPower outages cost Americans over $120 billion last year. With the rising necessity of compute, data centers are being added to the grid at record pace, doubling their electricity demand in the past five years. The additional demand is overstressing a grid operating past its intended life span. \r\n\r\nUtilities need insights not just for specific assets, but across their entire plant. Power plants especially are built around an intertwined chain of assets: any issue in one could affect all others. Talos is an all-in-one system built to monitor a variety of equipment such as transformers, turbines, pumps, generators, poles, and more. Our system tracks changes throughout a plant, allowing us to correlate issues between assets and providing engineers with more insights into an issue. ",
+    "website": "https://www.talos-us.com/"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Energy)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:telamont": {
    "also_examples": [],
    "c5": null,
@@ -3280,6 +5661,113 @@
     "segment": "B2B"
    },
    "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:trident": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "high",
+    "reason": "XBOW в раунде Series C на $120M в марте 2026 оценена выше $1 млрд, а Horizon3.ai с автономным пентестом NodeZero в августе 2026 получила оценку $2 млрд+.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "B2B -> Security",
+    "id": "yc:trident",
+    "locations": "San Francisco, CA, USA",
+    "name": "Trident",
+    "source": "yc",
+    "source_date": "2026-07-29",
+    "source_label": "Y Combinator, Summer 2026",
+    "source_url": "https://www.ycombinator.com/companies/trident",
+    "summary": "Autonomous offensive security agents. The best defense is offense Trident is the standard for modern day security. its an agentic pentester that chains vulnerabilities together like a real attacker mapping verified attack paths across AWS, Azure, GCP, web apps, and APIs. Run AI attacks and get fixes.\r\n\r\nGet started today: tridentsecurity.io",
+    "website": "https://tridentsecurity.io/"
+   },
+   "cost_usd": 0.1307,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "XBOW",
+    "confidence": "high",
+    "reason": "XBOW в раунде Series C на $120M в марте 2026 оценена выше $1 млрд, а Horizon3.ai с автономным пентестом NodeZero в августе 2026 получила оценку $2 млрд+.",
+    "same_model": "XBOW — автономный AI-хакер, который непрерывно тестирует веб-приложения и API компаний-клиентов и находит уязвимости (аналогично выходит на рынок и Horizon3.ai с оценкой $2B+).",
+    "source_date": "2026-03-18",
+    "source_title": "Autonomous offensive security firm XBOW raises $120M at $1B valuation",
+    "source_url": "https://www.securityweek.com/autonomous-offensive-security-firm-xbow-raises-120m-at-1b-valuation/",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 1000000000.0,
+    "verdict": "pass"
+   },
+   "index": 35.0,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2026-03-18",
+    "page_date": "2026-03-18",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:47:53Z",
+   "rank": 22,
+   "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Стартапы, которым нужен SOC 2, находятся через холодный outreach, LinkedIn и сообщества, но рынок безопасности перенасыщен и недоверчив. Слабее всего: регуляторика и доверие (2/5) — Нужны доступы к чужой инфраструктуре, согласие на атаки и доверие; покупатели просят SOC 2 и страхование ответственности.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-autonomous-pentest-agent-cloud-security",
+    "c1": {
+     "confidence": "medium",
+     "reason": "Это софт, который работает полностью онлайн, и лицензия для запуска не нужна, но для атак на чужую инфраструктуру нужны письменное согласие клиента и чётко оформленный scope.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Подписка на непрерывное тестирование даёт повторяющийся доход, потому что инфраструктура клиента постоянно меняется.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного, страхового риска и хранения чужих денег в модели нет.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг, и заказчик не государство, а коммерческие компании.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Команды безопасности и разработки (CISO, DevSecOps) в стартапах и средних компаниях, которым нужны регулярные пентесты и отчёты для compliance.",
+    "example_company": "Trident",
+    "factors": {
+     "channel": {
+      "score": 3,
+      "why": "Стартапы, которым нужен SOC 2, находятся через холодный outreach, LinkedIn и сообщества, но рынок безопасности перенасыщен и недоверчив."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Для малого бизнеса чек составляет сотни долларов в месяц из бюджета безопасности или compliance, а средний бизнес требует согласования."
+     },
+     "regulatory": {
+      "score": 2,
+      "why": "Нужны доступы к чужой инфраструктуре, согласие на атаки и доверие; покупатели просят SOC 2 и страхование ответственности."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Продукт получает доступ к облакам и проду, поэтому покупатель требует security review и часто начинает с пилота; небольшие стартапы могут купить быстрее."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Агент, который связывает уязвимости в цепочки атак по облакам, требует серьёзной разработки и отладки; простой LLM-сканер веб-приложений собрать быстрее, но он будет слабее."
+     }
+    },
+    "failure_point": "Доверие и качество результата: клиент должен дать агенту доступ к облачным аккаунтам и проду, а у новичка нет репутации. Ещё риск ложных срабатываний и слабых находок, плюс конкуренция с XBOW, Horizon3, Pentera и дешёвыми сканерами.",
+    "is_business_model": true,
+    "market": "США и ЕС, кибербезопасность, облачная инфраструктура (AWS, Azure, GCP), веб и API.",
+    "model_name": "Автономный AI-агент для пентеста облаков, веб-приложений и API, подписка",
+    "revenue": "Компании платят подписку за платформу, которая регулярно запускает AI-атаки на их облако, веб-приложения и API и выдаёт рекомендации по исправлению. Оплата ежемесячная или годовая, вероятно в зависимости от объёма инфраструктуры.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
    "unclear_on": []
   },
   "yc:trope": {
@@ -3533,6 +6021,39 @@
    "status": "rejected",
    "unclear_on": []
   },
+  "yc:uxduck": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Industrials -> Drones",
+    "id": "yc:uxduck",
+    "locations": "San Francisco, CA, USA",
+    "name": "UXDuck",
+    "source": "yc",
+    "source_date": "2026-10-07",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/uxduck",
+    "summary": "Build better drones. Run better missions. Starting with a modern interface for drones that users can build on and adapt. \r\n\r\nWorks with planes, copters, rovers, boats and submarines.\r\n\r\nTry it in 5 seconds with simulated drones - https://uxduck.com/",
+    "website": "https://uxduck.com"
+   },
+   "cost_usd": 0.0,
+   "decided_by": "rule",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": "производство/железо — не полностью онлайн (правило по категории каталога: Industrials -> Drones)",
+   "processed_at": "2026-12-08T06:46:45Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1
+   ],
+   "screen": null,
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:veeza-ai": {
    "also_examples": [],
    "c5": null,
@@ -3620,6 +6141,290 @@
    "status": "rejected",
    "unclear_on": []
   },
+  "yc:vouchwealth": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "Fintech -> Consumer Finance",
+    "id": "yc:vouchwealth",
+    "locations": "Unspecified",
+    "name": "Vouch",
+    "source": "yc",
+    "source_date": "2026-10-25",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/vouchwealth",
+    "summary": "Personal wealth manager for 100M+ Indian professionals Vouch is the new-age wealth manager for India’s young and ambitious professionals, with no minimums. India’s wealth industry is antiquated: great help starts at Rs 5 crore, and everyone else is left with a local agent or a trading app. Vouch’s AI agents, trained by experienced wealth managers, are filling the void: they plan your money, act on it once you approve, and keep it on track.\r\n\r\nIndians are getting wealthier and moving that wealth into markets: $2.37 trillion in new financial wealth by 2030, and stocks and mutual funds up from 2% to 15% of household savings since 2012. At Vouch, we're starting with mutual funds before growing into the one place this burgeoning, new India manages its money.",
+    "website": "https://vouchwealth.com/"
+   },
+   "cost_usd": 0.050289,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:48:22Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1,
+    4
+   ],
+   "screen": {
+    "archetype_key": "ai-wealth-manager-mutual-funds-retail",
+    "c1": {
+     "confidence": "high",
+     "reason": "Инвестсоветы и исполнение сделок по фондам требуют лицензии/регистрации (RIA или дистрибьютор) до первого клиента.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Трейл-комиссии с фондов или плата за управление/подписка повторяются, хотя точная схема не раскрыта.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "medium",
+     "reason": "Кредитного и страхового риска нет, средства лежат в паевых фондах, а не у компании.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "medium",
+     "reason": "Это управление капиталом клиентов (wealth management), что подпадает под исключение про управление капиталом.",
+     "verdict": "fail"
+    },
+    "cis_focused": false,
+    "customer": "Молодые городские специалисты в Индии, частные инвесторы без больших капиталов.",
+    "example_company": "Vouch",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "B2C-финансы требуют дорогого привлечения и доверия, а для США/ЕС нужна другая лицензия."
+     },
+     "payment_friction": {
+      "score": 3,
+      "why": "Платит сам пользователь, но доход зависит от размера активов, а у массового сегмента чеки малы."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Финансовые советы и исполнение сделок требуют регистрации и compliance до первой продажи."
+     },
+     "sales_cycle": {
+      "score": 3,
+      "why": "Подписка оформляется картой быстро, но до передачи денег нужны KYC и доверие."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Нужны интеграции с брокерами/AMC, KYC и регистрация у регулятора; быстрый MVP возможен только как планировщик без исполнения."
+     }
+    },
+    "failure_point": "Регуляторика (в Индии нужна регистрация SEBI как RIA или дистрибьютора) и доверие: люди не отдадут деньги AI-советнику без бренда; плюс низкие чеки и высокая стоимость привлечения клиента.",
+    "is_business_model": true,
+    "market": "Индия, розничный wealth management и паевые фонды.",
+    "model_name": "AI-управляющий личными инвестициями в паевые фонды для массового сегмента, комиссия или подписка",
+    "revenue": "Вероятно, комиссии дистрибуции паевых фондов или плата за управление/подписка с частных инвесторов; точная схема в тексте не указана.",
+    "revenue_format": "transaction_commission",
+    "segment": "B2C"
+   },
+   "status": "rejected",
+   "unclear_on": []
+  },
+  "yc:vyra": {
+   "also_examples": [],
+   "c5": {
+    "confidence": "medium",
+    "reason": "Higgsfield оценён в $1,3 млрд (раунд $80M, январь 2026) и продаёт подписку маркетологам для коротких видео, но совпадение частичное; ближайший по функциям OpusClip оценён лишь в $215 млн.",
+    "verdict": "pass"
+   },
+   "candidate": {
+    "category": "Consumer -> Content",
+    "id": "yc:vyra",
+    "locations": "San Francisco, CA, USA",
+    "name": "Vyra",
+    "source": "yc",
+    "source_date": "2026-09-11",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/vyra",
+    "summary": "The personal content agent to grow any business Vyra researches what’s performing well, tells creators what to film, edits it, and posts it, automating online growth. We’re a creator and editor team with 100k combined followers, both Brown CS dropouts.",
+    "website": "https://usevyra.com"
+   },
+   "cost_usd": 0.168,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": {
+    "analog_company": "Higgsfield",
+    "confidence": "medium",
+    "reason": "Higgsfield оценён в $1,3 млрд (раунд $80M, январь 2026) и продаёт подписку маркетологам для коротких видео, но совпадение частичное; ближайший по функциям OpusClip оценён лишь в $215 млн.",
+    "same_model": "Подписочная AI-платформа для создания и публикации короткого видео, 85% пользователей — SMM-специалисты и маркетологи, но это генерация видео, а не агент по трендам и сценариям.",
+    "source_date": "2026-01-15",
+    "source_title": "Higgsfield raises $80M at $1.3B valuation to scale AI video platform",
+    "source_url": "https://siliconangle.com/2026/01/15/higgsfield-raises-80m-1-3b-valuation-scale-ai-video-platform/",
+    "valuation_basis": "funding_round",
+    "valuation_usd": 1300000000.0,
+    "verdict": "pass"
+   },
+   "index": 73.8,
+   "link": {
+    "blocked": false,
+    "http_status": 200,
+    "mentions_company": true,
+    "note": "страница открылась, компания упомянута, дата на странице 2026-01-15",
+    "page_date": "2026-01-15",
+    "reachable": true
+   },
+   "note": null,
+   "processed_at": "2026-12-08T06:48:22Z",
+   "rank": 1,
+   "rank_why": "Сильнее всего: цикл сделки (5/5) — Самообслуживание: пользователь платит картой подпиской без закупок и согласований. Слабее всего: время до MVP (3/5) — Базовый MVP (анализ трендов и сценарии на LLM, монтаж и постинг через готовые API) собирается за 3–5 недель, но качественный автомонтаж и автопостинг сложнее.",
+   "rejected_by": [],
+   "screen": {
+    "archetype_key": "ai-short-video-content-agent-smb-creators",
+    "c1": {
+     "confidence": "high",
+     "reason": "Это чистое ПО, лицензии и офлайн-ресурсы не нужны, а снимает видео сам клиент.",
+     "verdict": "pass"
+    },
+    "c2": {
+     "confidence": "medium",
+     "reason": "Контент нужен регулярно, поэтому естественная модель — ежемесячная подписка, хотя цена в тексте не названа.",
+     "verdict": "pass"
+    },
+    "c3": {
+     "confidence": "high",
+     "reason": "Кредитного и страхового риска нет, чужие деньги не хранятся.",
+     "verdict": "pass"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это маркетинговый инструмент, не трейдинг и не госсервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Малый бизнес, креаторы и основатели, которым нужен регулярный контент в соцсетях.",
+    "example_company": "Vyra",
+    "factors": {
+     "channel": {
+      "score": 4,
+      "why": "Креаторов и малый бизнес можно найти через холодный outreach в соцсетях и сообщества, а свой контент работает как канал."
+     },
+     "payment_friction": {
+      "score": 4,
+      "why": "Небольшой ежемесячный чек, платит сам пользователь, но готовность платить у мелких креаторов низкая."
+     },
+     "regulatory": {
+      "score": 4,
+      "why": "Регуляторных барьеров нет, но есть риски правил платформ, авторских прав на музыку и трендовый контент."
+     },
+     "sales_cycle": {
+      "score": 5,
+      "why": "Самообслуживание: пользователь платит картой подпиской без закупок и согласований."
+     },
+     "time_to_mvp": {
+      "score": 3,
+      "why": "Базовый MVP (анализ трендов и сценарии на LLM, монтаж и постинг через готовые API) собирается за 3–5 недель, но качественный автомонтаж и автопостинг сложнее."
+     }
+    },
+    "failure_point": "Конкуренция с Opus Clip, Captions, CapCut и их встроенными AI-функциями. Новичку трудно доказать, что контент даёт рост клиентам, а отток у таких инструментов высокий. Зависимость от API TikTok и Instagram для автопостинга и стоимость видеообработки тоже создают риски.",
+    "is_business_model": true,
+    "market": "США и глобально, SaaS для маркетинга в соцсетях (короткое видео).",
+    "model_name": "AI-агент контент-маркетинга для малого бизнеса и креаторов (тренды, сценарии, монтаж, автопостинг), подписка",
+    "revenue": "Малый бизнес и креаторы, скорее всего, платят ежемесячную подписку за сервис, который находит рабочие форматы, подсказывает, что снимать, монтирует и публикует ролики. Цена в описании не указана.",
+    "revenue_format": "subscription",
+    "segment": "B2B"
+   },
+   "status": "passed",
+   "unclear_on": []
+  },
+  "yc:wingman-law": {
+   "also_examples": [],
+   "c5": null,
+   "candidate": {
+    "category": "B2B -> Legal",
+    "id": "yc:wingman-law",
+    "locations": "San Francisco, CA, USA",
+    "name": "Wingman Law",
+    "source": "yc",
+    "source_date": "2026-10-26",
+    "source_label": "Y Combinator, Fall 2026",
+    "source_url": "https://www.ycombinator.com/companies/wingman-law",
+    "summary": "AI-native personal injury law firm Wingman Law is an AI-native personal injury law firm. Attorneys lead a team of AI agents to recover compensation for people injured in accidents. We are solving the human bottle neck in personal injury. \r\n\r\n",
+    "website": "https://www.wingmanlaw.com"
+   },
+   "cost_usd": 0.0153528,
+   "decided_by": "llm",
+   "duplicate_of": null,
+   "error": null,
+   "evidence": null,
+   "index": null,
+   "link": null,
+   "note": null,
+   "processed_at": "2026-12-08T06:48:44Z",
+   "rank": null,
+   "rank_why": null,
+   "rejected_by": [
+    1,
+    2,
+    3
+   ],
+   "screen": {
+    "archetype_key": "ai-native-personal-injury-law-firm-contingency",
+    "c1": {
+     "confidence": "high",
+     "reason": "Для ведения дел о травмах нужна юридическая практика и лицензированные адвокаты ещё до первого клиента.",
+     "verdict": "fail"
+    },
+    "c2": {
+     "confidence": "high",
+     "reason": "Выручка — разовый процент с выигранного дела, а не регулярный платёж.",
+     "verdict": "fail"
+    },
+    "c3": {
+     "confidence": "medium",
+     "reason": "Работа по гонорару успеха (contingency) означает, что фирма сама несёт риск проигрыша дела и расходы на него, а также держит клиентские средства в трастовом счёте.",
+     "verdict": "fail"
+    },
+    "c4": {
+     "confidence": "high",
+     "reason": "Это не трейдинг и не государственный сервис.",
+     "verdict": "pass"
+    },
+    "cis_focused": false,
+    "customer": "Пострадавшие в авариях и несчастных случаях (физлица), платят процент от полученной компенсации.",
+    "example_company": "Wingman Law",
+    "factors": {
+     "channel": {
+      "score": 2,
+      "why": "Клиентов по травмам привлекают дорогой рекламой и через рефералов, а конкуренты тратят на это большие бюджеты."
+     },
+     "payment_friction": {
+      "score": 1,
+      "why": "Выплата приходит только после выигрыша или мирового соглашения, а чек в итоге крупный."
+     },
+     "regulatory": {
+      "score": 1,
+      "why": "Нужны юридическая лицензия, правила этики адвокатов, медицинские данные и клиентские средства на трастовом счёте."
+     },
+     "sales_cycle": {
+      "score": 2,
+      "why": "Деньги приходят только после урегулирования дела, а это месяцы или годы."
+     },
+     "time_to_mvp": {
+      "score": 2,
+      "why": "Нужна юридическая структура и лицензированные адвокаты, а сам AI-слой на LLM собирается быстро."
+     }
+    },
+    "failure_point": "Дорогой привлекаемый трафик в нише травм, юридическая лицензия и правила owner­ship юрфирм (ограничения на долю неюристов), длинный цикл до выплаты и риск проигрыша дел на своём балансе.",
+    "is_business_model": true,
+    "market": "США, юридические услуги по делам о телесных повреждениях",
+    "model_name": "AI-native юридическая фирма по делам о травмах, гонорар успеха",
+    "revenue": "Процент (contingency fee) от компенсации, которую получает клиент по выигранному или урегулированному делу; платёж разовый по каждому делу.",
+    "revenue_format": "transaction_commission",
+    "segment": "B2C"
+   },
+   "status": "rejected",
+   "unclear_on": []
+  },
   "yc:yam": {
    "also_examples": [],
    "c5": {
@@ -3666,7 +6471,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:06:54Z",
-   "rank": 1,
+   "rank": 2,
    "rank_why": "Сильнее всего: цикл сделки (5/5) — Покупка подписки картой или в приложении занимает минуты. Слабее всего: регуляторика и доверие (3/5) — Нужна возрастная фильтрация и модерация контента для взрослых, плюс риски по IP и правилам магазинов приложений.",
    "rejected_by": [],
    "screen": {
@@ -3773,7 +6578,7 @@
    },
    "note": null,
    "processed_at": "2026-12-07T18:02:09Z",
-   "rank": 15,
+   "rank": 23,
    "rank_why": "Сильнее всего: канал к первым клиентам (3/5) — Отели можно найти по открытым спискам и холодному outreach, но решения принимаются медленно и с недоверием к новичкам. Слабее всего: время до MVP (1/5) — Полноценная замена PMS, POS и движка бронирования требует многомесячной разработки и интеграций.",
    "rejected_by": [],
    "screen": {
@@ -3867,6 +6672,14 @@
    "model": "sonnet",
    "notes": [],
    "started_at": "2026-12-07T18:26:47Z"
+  },
+  {
+   "candidates": 38,
+   "cost_usd": 2.652,
+   "finished_at": "2026-12-08T06:51:01Z",
+   "model": "sonnet",
+   "notes": [],
+   "started_at": "2026-12-08T06:46:44Z"
   }
  ]
 }
