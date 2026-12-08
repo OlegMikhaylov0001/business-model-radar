@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Радар бизнес-моделей</title>
+<style>
+:root {
+  --bg: #f6f5f1; --surface: #ffffff; --ink: #1c1b19; --muted: #6b6860; --line: #e3e0d8;
+  --accent: #1f5f4a; --accent-soft: #e3efe9; --bad: #a3372b; --bad-soft: #f6e4e1;
+  --warn: #8a6200; --warn-soft: #f7edd5; --radius: 10px; --gap: 16px;
+  --font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614; --surface: #201f1c; --ink: #ecebe6; --muted: #a09d94; --line: #34322d;
+    --accent: #7cc4a6; --accent-soft: #1f3a30; --bad: #ec8b7e; --bad-soft: #3d2420;
+    --warn: #e2b95a; --warn-soft: #3a3020;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 32px 0 12px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+  margin: 24px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; }
+.stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+.crit { width: 100%; border-collapse: collapse; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.crit td, .crit th { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left;
+  vertical-align: top; }
+.crit th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; text-align: right !important; white-space: nowrap; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
+.tabs button, .chips button { font: inherit; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tabs button[aria-selected="true"], .chips button[aria-pressed="true"] { background: var(--ink);
+  color: var(--bg); border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.chips button { font-size: 13px; padding: 4px 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  margin-bottom: 10px; }
+.card > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid;
+  grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
+.card > summary::-webkit-details-marker { display: none; }
+.place { font: 600 20px var(--mono); color: var(--muted); text-align: center; }
+.title { font-weight: 600; }
+.score { font: 600 18px var(--mono); color: var(--accent); text-align: right; }
+.score small { display: block; font: 12px var(--font); color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.badge { font-size: 12px; border-radius: 6px; padding: 1px 7px; background: var(--bg);
+  color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+.badge.pass { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge.fail { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.badge.unclear { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.body { padding: 0 16px 16px 76px; }
+.grid { display: grid; grid-template-columns: 180px 1fr; gap: 6px 16px; margin: 8px 0 16px; }
+.grid dt { color: var(--muted); font-size: 13px; }
+.grid dd { margin: 0; }
+.why { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .card > summary { grid-template-columns: 32px 1fr; }
+  .score { grid-column: 2; text-align: left; }
+  .body { padding: 0 16px 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .crit { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Радар бизнес-моделей</h1>
+<p class="muted">
+Последний прогон: 2026-12-07 18:26 UTC ·   прогонов всего: 4 · страница собрана 2026-12-07 18:28 UTC
+</p>
+<p>Система находит компании в каталоге Y Combinator и новостях TechCrunch, описывает их
+бизнес-модель, проверяет по пяти критериям и ранжирует прошедшие по шансу за 3 месяца
+запустить тест и получить первую оплату.</p>
+
+<div class="stats">
+  <div class="stat"><b>49</b>кандидатов проверено</div>
+  <div class="stat"><b>15</b>прошли все 5 критериев</div>
+  <div class="stat"><b>24</b>отсеяны</div>
+  <div class="stat"><b>4</b>не подтверждены — нужен человек</div>
+  <div class="stat"><b>6</b>повторы, не модели, СНГ, ошибки</div>
+</div>
+
+<h2>Почему отсеяны</h2>
+<table class="crit">
+  <tr><th>Критерий</th><th class="num">Отсеяно правилом</th><th class="num">Отсеяно моделью</th><th class="num">Не удалось подтвердить</th></tr>
+  <tr><td>1. Законно и полностью онлайн, без своей лицензии до первого клиента</td><td class="num">11</td>
+    <td class="num">5</td><td class="num">0</td></tr>
+  <tr><td>2. Деньги повторяются: подписка или комиссия с регулярных операций</td><td class="num">0</td>
+    <td class="num">2</td><td class="num">2</td></tr>
+  <tr><td>3. Не берём на себя кредит, страховку или хранение чужих денег</td><td class="num">2</td>
+    <td class="num">0</td><td class="num">0</td></tr>
+  <tr><td>4. Не трейдинг и не госсервис</td><td class="num">2</td>
+    <td class="num">1</td><td class="num">0</td></tr>
+  <tr><td>5. Есть компания с такой моделью порядка $300M+</td><td class="num">0</td>
+    <td class="num">2</td><td class="num">2</td></tr>
+</table>
+<p class="small muted">Модель может провалить несколько критериев сразу — тогда она учтена в каждой строке.</p>
+
+
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="rating">Рейтинг (15)</button>
+  <button role="tab" aria-selected="false" data-tab="others">Отсеянные и прочие (34)</button>
+  <button role="tab" aria-selected="false" data-tab="method">Как это работает</button>
+</div>
+
+<section data-panel="rating">
+  <div class="chips">
+    <button aria-pressed="true" data-sort="best">Сначала самые перспективные</button>
+    <button aria-pressed="false" data-sort="worst">От слабой к сильной (как в ТЗ)</button>
+  </div>
+  <div id="rating">
+  <details class="card" data-rank="1">
+    <summary>
+      <span class="place">1</span>
+      <span><span class="title">AI-симулятор романтических свиданий для женщин, подписка и внутриигровые покупки</span>
+        <span class="muted small"> · Yam · подписка · B2C</span>
+        <div class="badges">
+<span class="badge pass" title="Это полностью онлайн-продукт без лицензий, но использование чужих IP-персонажей создаёт юридический риск.">1 ✓ средняя</span>
+<span class="badge pass" title="Высокая вовлечённость (3+ часа в день) подходит для подписки или регулярных внутриигровых покупок, но модель выручки в тексте не указана.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это развлекательный продукт, не трейдинг и не госсервис.">4 ✓ высокая</span>
+<span class="badge pass" title="Forbes оценивает состояние основателя Papergames, владеющего большей частью компании, в $1,3 млрд, а аналитики оценивают компанию выше $2 млрд. Модель близка к Yam (романтическая игра для женщин с микротранзакциями), но цифра косвенная, а не оценка раунда.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">70.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 1 — почему:</b> Сильнее всего: цикл сделки (5/5) — Покупка подписки картой или в приложении занимает минуты. Слабее всего: регуляторика и доверие (3/5) — Нужна возрастная фильтрация и модерация контента для взрослых, плюс риски по IP и правилам магазинов приложений.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Yam · <a href="https://hiyam.ai/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>В тексте модель выручки не указана. Вероятно, пользовательницы платят подпиской или покупают внутриигровую валюту и контент. Это предположение.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Женщины-игроки, конечные пользователи. (B2C)</dd>
+    <dt>Рынок</dt><dd>США и англоязычные страны, мобильные и веб-игры, развлечения для женской аудитории.</dd>
+    <dt>Где точка отказа</dt><dd>Затраты на LLM-инференс при 3+ часах игры в день могут превысить доход с пользователя. Платная реклама для привлечения пользователей дорогая. Права на «любимых персонажей» принадлежат владельцам IP, поэтому возможны претензии. Удержание в нише быстро падает, а Character.AI и другие конкуренты рядом.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/yam" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-19</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Papergames (Infold Games) — Love and Deepspace</b> — $1.3 млрд (оценка в прессе).
+      Игра-романтический симулятор для женщин с AI/интерактивными «парнями», где игроки платят за внутриигровую валюту, контент и пропуска (B2C), как и у Yam.<br>
+      Источник: <a href="https://www.forbes.com.au/news/entrepreneurs/love-and-deepspace-make-chinese-gaming-entrepreneur-yao-runhao-a-billionaire/" rel="noopener noreferrer" target="_blank">AI boyfriends just made this gaming entrepreneur a billionaire</a>, дата: 2025-02-17
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2025-02-17</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это полностью онлайн-продукт без лицензий, но использование чужих IP-персонажей создаёт юридический риск.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Высокая вовлечённость (3+ часа в день) подходит для подписки или регулярных внутриигровых покупок, но модель выручки в тексте не указана.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это развлекательный продукт, не трейдинг и не госсервис.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Forbes оценивает состояние основателя Papergames, владеющего большей частью компании, в $1,3 млрд, а аналитики оценивают компанию выше $2 млрд. Модель близка к Yam (романтическая игра для женщин с микротранзакциями), но цифра косвенная, а не оценка раунда.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">4/5</td><td>Текстовый LLM-романс-симулятор с готовыми персонажами можно собрать за 2–4 недели, но качество сюжета и памяти требует доработки.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Есть сообщества фанатов (TikTok, Reddit, Discord, fan-fiction), но органический рост нестабилен, а платная реклама дорогая.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">5/5</td><td>Покупка подписки картой или в приложении занимает минуты.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой чек платит сама пользовательница, но для оплаты нужна готовность платить за AI-развлечение.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Нужна возрастная фильтрация и модерация контента для взрослых, плюс риски по IP и правилам магазинов приложений.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="2">
+    <summary>
+      <span class="place">2</span>
+      <span><span class="title">AI-аналитик продуктовых данных для SaaS-команд, подписка</span>
+        <span class="muted small"> · Databuddy · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это чисто онлайн-софт, лицензии не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="Подписка за аналитику, которая используется постоянно.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не госсервис, заказчики — частные компании.">4 ✓ высокая</span>
+<span class="badge pass" title="PostHog оценён в $1,4 млрд (раунд Peak XV, сентябрь 2025), а Amplitude (~$2,2 млрд) и Mixpanel ($1,1 млрд) подтверждают, что аналоги стоят выше $300 млн.">5 ✓ высокая</span></div>
+</span>
+      <span class="score">68.8<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 2 — почему:</b> Сильнее всего: канал к первым клиентам (4/5) — Доступны через холодный outreach к основателям стартапов, сообщества разработчиков, Product Hunt и Hacker News. Слабее всего: время до MVP (3/5) — Сбор событий и LLM-слой поверх готовых аналитических API можно собрать за 1–2 месяца, но собственный трекинг в реальном времени сложнее.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Databuddy · <a href="https://www.databuddy.cc" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Продуктовые команды платят ежемесячную подписку (вероятно, с привязкой к объёму событий) за веб-аналитику с AI-агентом, который сам расследует падения конверсии и отток.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Быстрорастущие продуктовые и growth-команды SaaS и интернет-продуктов (B2B)</dd>
+    <dt>Рынок</dt><dd>США/глобально, продуктовая аналитика для SaaS и веб-продуктов</dd>
+    <dt>Где точка отказа</dt><dd>Конкуренция и доверие: PostHog, Amplitude, Mixpanel и GA уже добавляют AI-функции, а новичку трудно убедить команду переключить трекинг и дать доступ к данным. Также высока себестоимость LLM-расследований на больших объёмах событий.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/databuddy" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-07</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>PostHog</b> — $1.4 млрд (оценка в раунде).
+      PostHog продаёт SaaS- и продуктовым командам подписку/usage-based плату за продуктовую и веб-аналитику (с AI-функциями), как и Databuddy.<br>
+      Источник: <a href="https://india.entrepreneur.com/news-and-trends/posthog-becomes-unicorn-with-usd-75-mn-funding-led-by-peak/497732" rel="noopener noreferrer" target="_blank">PostHog Becomes Unicorn With USD 75 Mn Funding Led by Peak XV</a>, дата: 2025-09-30
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2025-09-30</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это чисто онлайн-софт, лицензии не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Подписка за аналитику, которая используется постоянно.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не госсервис, заказчики — частные компании.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>PostHog оценён в $1,4 млрд (раунд Peak XV, сентябрь 2025), а Amplitude (~$2,2 млрд) и Mixpanel ($1,1 млрд) подтверждают, что аналоги стоят выше $300 млн.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Сбор событий и LLM-слой поверх готовых аналитических API можно собрать за 1–2 месяца, но собственный трекинг в реальном времени сложнее.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Доступны через холодный outreach к основателям стартапов, сообщества разработчиков, Product Hunt и Hacker News.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Малые команды покупают самостоятельно картой после установки в один клик.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Чек небольшой, платит тот, кто использует (основатель или продакт).</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Есть вопросы по приватности данных и GDPR, но лицензий и жёстких барьеров до первой продажи нет.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="3">
+    <summary>
+      <span class="place">3</span>
+      <span><span class="title">AI-конструктор приложений по текстовому описанию (vibe-coding), подписка с лимитами использования</span>
+        <span class="muted small"> · Anything · подписка · B2C</span>
+        <div class="badges">
+<span class="badge pass" title="Это чисто софтовый онлайн-сервис, лицензии и офлайн-активы не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="Доход идёт от подписки и платы за использование, платежи повторяются.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не госсервис, а инструмент разработки.">4 ✓ высокая</span>
+<span class="badge pass" title="Lovable, vibe-coding конструктор с подпиской, по последнему раунду Series C оценён в $13,3 млрд, что намного выше порога $300 млн.">5 ✓ низкая</span>  <span class="badge unclear" title="сайт не пускает робота (HTTP 403) — проверить вручную">⚠ проверить источник вручную</span>
+</div>
+</span>
+      <span class="score">65.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 3 — почему:</b> Сильнее всего: цикл сделки (5/5) — Self-serve: оплата картой в день регистрации. Слабее всего: канал к первым клиентам (2/5) — Есть Product Hunt, X и сообщества, но рынок перенасыщен, и без узкой ниши продукт не заметят.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Anything</dd>
+    <dt>На чём зарабатывает</dt><dd>Пользователи (нетехнические создатели, предприниматели, разработчики) платят ежемесячную подписку или покупают кредиты генерации, пока развивают приложение.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Индивидуальные создатели, предприниматели и малые команды, которым нужно приложение без разработчиков (B2C)</dd>
+    <dt>Рынок</dt><dd>Глобальный рынок, в первую очередь США и ЕС; разработка ПО, no-code</dd>
+    <dt>Где точка отказа</dt><dd>Себестоимость LLM-вызовов при сильной конкуренции с Replit, Lovable, Bolt и Cursor, у которых есть бесплатные тарифы. Высокий отток: пользователи делают один проект и уходят. Новичок не удержит маржу и не пробьётся через рекламный шум. Закрытие Anything (оценка $100M год назад) это подтверждает.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-06</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Lovable</b> — $13.3 млрд (оценка в раунде).
+      Lovable — AI-конструктор приложений по текстовому описанию с ежемесячной подпиской и кредитами для нетехнических создателей и малых команд.<br>
+      Источник: <a href="https://www.inc.com/moses-jeanfrancois/lovable-reached-13-billion-dollar-valuation-investors-betting-more-than-software-builder/91391805" rel="noopener noreferrer" target="_blank">Lovable Just Reached a $13.3 Billion Valuation. Investors Are Betting It Can Be More Than a Software Builder</a>, дата: не указана
+<br><span class="small muted">Проверка ссылки кодом: сайт не пускает робота (HTTP 403) — проверить вручную</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это чисто софтовый онлайн-сервис, лицензии и офлайн-активы не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Доход идёт от подписки и платы за использование, платежи повторяются.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не госсервис, а инструмент разработки.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>низкая</td><td>Lovable, vibe-coding конструктор с подпиской, по последнему раунду Series C оценён в $13,3 млрд, что намного выше порога $300 млн.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Тонкую обёртку над LLM можно собрать за недели, но надёжная генерация и деплой приложений требуют сложной инфраструктуры.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Есть Product Hunt, X и сообщества, но рынок перенасыщен, и без узкой ниши продукт не заметят.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">5/5</td><td>Self-serve: оплата картой в день регистрации.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой чек, платит сам пользователь, но готовность платить низкая из-за бесплатных аналогов.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">5/5</td><td>Регуляторных барьеров нет.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="4">
+    <summary>
+      <span class="place">4</span>
+      <span><span class="title">AI-агент для разработки ПО, подписка и оплата по использованию</span>
+        <span class="muted small"> · Cognition (Devin, Windsurf) · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт, который работает полностью онлайн и не требует лицензий.">1 ✓ высокая</span>
+<span class="badge pass" title="Выручка идёт от подписок и регулярного потребления вычислений, то есть повторяется.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не госсервис: клиенты — компании и разработчики.">4 ✓ высокая</span>
+<span class="badge pass" title="Cognition оценивалась в $26 млрд в раунде 2026 года (по другим данным позже около $48 млрд), а Cursor — около $50 млрд, то есть аналоги с той же моделью заметно выше $300 млн.">5 ✓ высокая</span></div>
+</span>
+      <span class="score">62.5<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 4 — почему:</b> Сильнее всего: цикл сделки (4/5) — Самостоятельная покупка картой возможна, enterprise-продажи нужны только для крупных клиентов. Слабее всего: канал к первым клиентам (3/5) — Разработчиков можно найти через сообщества и Product Hunt, но конкуренция за внимание огромная.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Cognition (Devin, Windsurf)</dd>
+    <dt>На чём зарабатывает</dt><dd>Команды и компании ежемесячно платят за подписку на AI-агента и за потребление вычислений. Годовая выручка компании, по её словам, около $1.4 млрд.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Команды разработки, компании и отдельные разработчики, которые платят за AI-агента для написания кода. (B2B)</dd>
+    <dt>Рынок</dt><dd>Весь мир, в основном США; разработка программного обеспечения.</dd>
+    <dt>Где точка отказа</dt><dd>Конкуренция с Anthropic, OpenAI, Cursor и GitHub, у которых модели дешевле, а дистрибуция шире. Ещё риск: себестоимость вычислений съедает маржу при фиксированной подписке.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Cognition (Devin, Windsurf); также Cursor (Anysphere) ~$50B</b> — $26.0 млрд (оценка в раунде).
+      Cognition продаёт командам и компаниям подписку на AI-агента для разработки ПО (Devin, Windsurf) плюс оплату за потребление вычислений, как и проверяемая компания.<br>
+      Источник: <a href="https://thenextweb.com/news/cognition-just-raised-1-billion-at-a-26-billion-valuation-and-90-of-its-own-code-is-written-by-its-ai" rel="noopener noreferrer" target="_blank">Cognition just raised $1 billion at a $26 billion valuation, and 90% of its own code is written by its AI</a>, дата: 2026-05-27
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-05-27</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это софт, который работает полностью онлайн и не требует лицензий.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Выручка идёт от подписок и регулярного потребления вычислений, то есть повторяется.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не госсервис: клиенты — компании и разработчики.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Cognition оценивалась в $26 млрд в раунде 2026 года (по другим данным позже около $48 млрд), а Cursor — около $50 млрд, то есть аналоги с той же моделью заметно выше $300 млн.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Узкую обёртку над LLM можно собрать быстро, но агент, сравнимый с лидерами, требует заметной разработки.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Разработчиков можно найти через сообщества и Product Hunt, но конкуренция за внимание огромная.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Самостоятельная покупка картой возможна, enterprise-продажи нужны только для крупных клиентов.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой чек подписки, платит сам разработчик или небольшая команда.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Регулирования почти нет, но клиенты беспокоятся о безопасности исходного кода.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="5">
+    <summary>
+      <span class="place">5</span>
+      <span><span class="title">Платформа безопасности кода и облака для разработчиков и SMB, подписка</span>
+        <span class="muted small"> · Aikido Security · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это SaaS, лицензии не нужны, всё делается онлайн.">1 ✓ высокая</span>
+<span class="badge pass" title="Выручка идёт от регулярной подписки.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг, заказчики не государство.">4 ✓ высокая</span>
+<span class="badge pass" title="Раунд Series C на $370M под руководством PSG в декабре 2026 оценил Aikido в $4 млрд, что намного выше порога $300M.">5 ✓ высокая</span></div>
+</span>
+      <span class="score">60.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 5 — почему:</b> Сильнее всего: канал к первым клиентам (4/5) — Разработчиков можно достать через GitHub, маркетплейсы приложений, сообщества и холодный outreach. Слабее всего: регуляторика и доверие (3/5) — Лицензий нет, но клиенты ждут SOC 2 и доверия к работе с исходным кодом.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Aikido Security</dd>
+    <dt>На чём зарабатывает</dt><dd>Компании-разработчики платят ежемесячную или годовую подписку по тарифам (по числу разработчиков/репозиториев) за автоматическое сканирование кода, зависимостей и облака.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Софтверные компании и команды разработки (стартапы, SMB, mid-market) (B2B)</dd>
+    <dt>Рынок</dt><dd>Европа и весь мир, кибербезопасность / DevSecOps</dd>
+    <dt>Где точка отказа</dt><dd>Конкуренция со Snyk, GitHub Advanced Security и другими, плюс доверие: новичку трудно убедить дать доступ к коду и сделать сканер с малым числом ложных срабатываний.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Aikido Security</b> — $4.0 млрд (оценка в раунде).
+      Aikido продаёт по подписке платформу сканирования кода, зависимостей и облака для команд разработки (стартапы, SMB, mid-market), то есть модель совпадает с проверяемой.<br>
+      Источник: <a href="https://securityweek.com/aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round" rel="noopener noreferrer" target="_blank">Aikido Security&#39;s valuation climbs to $4B with $370M funding round</a>, дата: 2026-12-03
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-12-03</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это SaaS, лицензии не нужны, всё делается онлайн.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Выручка идёт от регулярной подписки.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, заказчики не государство.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Раунд Series C на $370M под руководством PSG в декабре 2026 оценил Aikido в $4 млрд, что намного выше порога $300M.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Обёртку над открытыми сканерами можно собрать за 1–2 месяца, но качественный продукт с низким шумом требует больше.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Разработчиков можно достать через GitHub, маркетплейсы приложений, сообщества и холодный outreach.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">3/5</td><td>Мелкие команды покупают картой, но доступ к коду часто требует проверки безопасности.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Для малых команд чек небольшой, и решение принимает техлид или CTO.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Лицензий нет, но клиенты ждут SOC 2 и доверия к работе с исходным кодом.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="6">
+    <summary>
+      <span class="place">6</span>
+      <span><span class="title">Платформа ИИ-агентов на естественном языке для автоматизации доставки и возвратов в e-commerce, подписка</span>
+        <span class="muted small"> · Pango · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт-платформа, работает полностью онлайн и не требует лицензий до первого клиента.">1 ✓ высокая</span>
+<span class="badge pass" title="Платформа продаётся по подписке или по объёму автоматизированных операций (доставки, возвраты), выручка регулярная.">2 ✓ высокая</span>
+<span class="badge pass" title="Продукт автоматизирует операции, не выдаёт кредиты, не страхует и не хранит чужие деньги.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг, заказчик — частные e-commerce компании, не государство.">4 ✓ высокая</span>
+<span class="badge pass" title="Narvar (B2B SaaS для доставки и возвратов в e-commerce) оценивался в $1,02 млрд в раунде Series D 2021 года, но данные старше 3 лет, а ИИ-агентного слоя у него нет.">5 ✓ низкая</span>  <span class="badge unclear" title="страница открылась, компания упомянута, даты в разметке нет">⚠ проверить источник вручную</span>
+</div>
+</span>
+      <span class="score">60.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 6 — почему:</b> Сильнее всего: канал к первым клиентам (4/5) — Магазины на Shopify легко найти по открытым спискам и в магазине приложений Shopify, им можно писать холодно. Слабее всего: трение первой оплаты (3/5) — Чек умеренный, платит владелец или операционный руководитель, но ценность нужно доказать на реальных данных.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Pango · <a href="https://pango.ai/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>E-commerce компании ежемесячно платят подписку за платформу, вероятно с тарифом по числу автоматизированных операций.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>E-commerce компании (интернет-магазины и бренды), у которых есть операции доставки и возвратов. (B2B)</dd>
+    <dt>Рынок</dt><dd>Швеция/ЕС и США, e-commerce, логистика и возвраты.</dd>
+    <dt>Где точка отказа</dt><dd>Интеграции с перевозчиками, магазинами и складскими системами дорого поддерживать, а доверие к агентам, которые сами совершают действия с заказами, низкое. Платформы вроде Shopify и крупные игроки (Returnly, Loop, Narvar) могут добавить такие функции сами.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/pango" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-06-18</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Narvar</b> — $1.0 млрд (оценка в раунде).
+      Narvar продаёт e-commerce брендам и ритейлерам B2B SaaS-подписку на платформу доставки, трекинга и возвратов, но без упора на ИИ-агентов.<br>
+      Источник: <a href="https://www.cbinsights.com/company/narvar/financials" rel="noopener noreferrer" target="_blank">Narvar Total Raised (CB Insights)</a>, дата: не указана
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, даты в разметке нет</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это софт-платформа, работает полностью онлайн и не требует лицензий до первого клиента.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Платформа продаётся по подписке или по объёму автоматизированных операций (доставки, возвраты), выручка регулярная.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Продукт автоматизирует операции, не выдаёт кредиты, не страхует и не хранит чужие деньги.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, заказчик — частные e-commerce компании, не государство.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>низкая</td><td>Narvar (B2B SaaS для доставки и возвратов в e-commerce) оценивался в $1,02 млрд в раунде Series D 2021 года, но данные старше 3 лет, а ИИ-агентного слоя у него нет.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Простой агент для возвратов на LLM собрать быстро, но нужны интеграции с Shopify, перевозчиками и WMS, а также надёжность действий.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Магазины на Shopify легко найти по открытым спискам и в магазине приложений Shopify, им можно писать холодно.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">3/5</td><td>Малые магазины покупают быстро, но решения с доступом к заказам и клиентским данным часто требуют пилота и проверки.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек умеренный, платит владелец или операционный руководитель, но ценность нужно доказать на реальных данных.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Есть персональные данные покупателей (GDPR), но нет финансовых или медицинских барьеров.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="7">
+    <summary>
+      <span class="place">7</span>
+      <span><span class="title">Детектор AI-сгенерированного текста для учителей, издателей и компаний, подписка и API</span>
+        <span class="muted small"> · Pangram · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это полностью онлайн-ПО, лицензия не нужна.">1 ✓ высокая</span>
+<span class="badge pass" title="Такие детекторы обычно продаются по подписке или по usage, но в тексте выручка не описана.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не госсервис.">4 ✓ высокая</span>
+<span class="badge pass" title="Turnitin с похожей B2B-подписочной моделью был куплен за $1,75 млрд в 2019 году, но источник старше 3 лет; сам Pangram оценивается около $250 млн.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">58.8<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 7 — почему:</b> Сильнее всего: канал к первым клиентам (4/5) — Преподавателей, редакторов и издателей можно найти холодным outreach и в сообществах. Слабее всего: время до MVP (2/5) — Для конкурентной точности нужны собственная модель и датасеты, а обёртка над чужими API даст слабое качество.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Pangram</dd>
+    <dt>На чём зарабатывает</dt><dd>Вероятно, пользователи платят подпиской или по объёму проверок через API. В тексте модель выручки прямо не описана.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Образовательные учреждения, издатели, редакции и компании, которым нужно проверять происхождение текста. (B2B)</dd>
+    <dt>Рынок</dt><dd>США и мир, образование, медиа и модерация контента.</dd>
+    <dt>Где точка отказа</dt><dd>Нужна собственная точная модель, а ложные срабатывания подрывают доверие. Конкуренты (GPTZero, Turnitin, Originality) уже заняли рынок, и точность быстро устаревает вместе с новыми LLM.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-06</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Turnitin (Advance Publications)</b> — $1.8 млрд (цена поглощения).
+      Turnitin продаёт учебным заведениям институциональную подписку на проверку происхождения текста (плагиат и AI-детекция), как и Pangram.<br>
+      Источник: <a href="https://www.edsurge.com/news/2019-03-06-turnitin-to-be-acquired-by-advance-publications-for-1-75b" rel="noopener noreferrer" target="_blank">Turnitin to Be Acquired by Advance Publications for $1.75B</a>, дата: 2019-03-06
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, даты в разметке нет</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это полностью онлайн-ПО, лицензия не нужна.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Такие детекторы обычно продаются по подписке или по usage, но в тексте выручка не описана.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не госсервис.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Turnitin с похожей B2B-подписочной моделью был куплен за $1,75 млрд в 2019 году, но источник старше 3 лет; сам Pangram оценивается около $250 млн.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Для конкурентной точности нужны собственная модель и датасеты, а обёртка над чужими API даст слабое качество.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Преподавателей, редакторов и издателей можно найти холодным outreach и в сообществах.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Индивидуальные пользователи и малые команды покупают картой сразу, а продажи школам и вузам идут дольше.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Чек небольшой, и платит сам пользователь.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Формальных барьеров нет, но ложные обвинения студентов создают репутационные и юридические риски.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="8">
+    <summary>
+      <span class="place">8</span>
+      <span><span class="title">Платформа AI-агентов для продаж на основе индекса спроса (intent-сигналы), подписка</span>
+        <span class="muted small"> · Frontrunner · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт, лицензия не нужна, но сбор и использование данных о людях требуют внимания к приватности (GDPR/CCPA).">1 ✓ средняя</span>
+<span class="badge pass" title="SaaS-подписка и/или usage-оплата агентов, которыми пользуются регулярно.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного, страхового рисков и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Не трейдинг и не госсервис, клиенты — коммерческие компании.">4 ✓ высокая</span>
+<span class="badge pass" title="Rox с оценкой $1,2 млрд (AI-агенты для продаж по подписке) и Clay ($7,1 млрд) подтверждают крупные аналоги, а дата источника по Rox не видна.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">56.2<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 8 — почему:</b> Сильнее всего: канал к первым клиентам (4/5) — Продавцы и founders доступны через cold outreach, LinkedIn и GTM-сообщества, список целевых клиентов открыт. Слабее всего: регуляторика и доверие (3/5) — Работа с персональными данными и доступ к внутренним данным клиента вызывают вопросы приватности и доверия, особенно в EU и healthcare.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Frontrunner · <a href="https://usefr.com/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>GTM-команды компаний регулярно платят подписку (вероятно, зависящую от объёма или числа агентов) за платформу, которая определяет, кто готов купить, и за агентов, работающих по этим сигналам.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>GTM-команды B2B-компаний (продажи, маркетинг, revenue ops) (B2B)</dd>
+    <dt>Рынок</dt><dd>США/глобально, продажи и маркетинг B2B-компаний в разных отраслях, включая здравоохранение</dd>
+    <dt>Где точка отказа</dt><dd>Конкуренция с Clay, Apollo, ZoomInfo, 6sense и др. и трудность доказать точность сигналов спроса. Нужны интеграции с CRM и внутренними данными клиента, а это требует доверия и security review. Новичок без собственных данных не построит качественный индекс спроса.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/frontrunner" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-09-09</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Rox (AI-агенты для продаж); также 6sense (intent-сигналы, ~$5B)</b> — $1.2 млрд (оценка в раунде).
+      Rox продаёт GTM-командам B2B-компаний по подписке платформу AI-агентов для продаж, работающих по сигналам о готовности покупать, как и Frontrunner.<br>
+      Источник: <a href="https://www.pymnts.com/?p=3561774" rel="noopener noreferrer" target="_blank">Rox Secures $1.2 Billion Valuation as AI Sales Agents Scale</a>, дата: 2026-03-13
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-03-13</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это софт, лицензия не нужна, но сбор и использование данных о людях требуют внимания к приватности (GDPR/CCPA).</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>SaaS-подписка и/или usage-оплата агентов, которыми пользуются регулярно.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового рисков и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Не трейдинг и не госсервис, клиенты — коммерческие компании.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Rox с оценкой $1,2 млрд (AI-агенты для продаж по подписке) и Clay ($7,1 млрд) подтверждают крупные аналоги, а дата источника по Rox не видна.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Узкий MVP (сигналы по одной вертикали + LLM-агент) собирается за недели из готовых API, но полноценный индекс спроса с данными клиента требует заметной разработки.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Продавцы и founders доступны через cold outreach, LinkedIn и GTM-сообщества, список целевых клиентов открыт.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">3/5</td><td>Малым командам можно продать за дни по карте, но интеграция с CRM и внутренними данными замедляет сделки с более крупными компаниями.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Небольшие команды платят картой сотни долларов в месяц, но бюджет часто у head of sales, а не у конечного пользователя.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Работа с персональными данными и доступ к внутренним данным клиента вызывают вопросы приватности и доверия, особенно в EU и healthcare.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="9">
+    <summary>
+      <span class="place">9</span>
+      <span><span class="title">Платформа инференса AI-моделей для разработчиков, оплата по использованию</span>
+        <span class="muted small"> · Baseten · оплата за использование · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Онлайн-сервис без лицензий, работает поверх арендованных GPU у облачных провайдеров.">1 ✓ средняя</span>
+<span class="badge pass" title="Оплата по использованию идёт регулярно, пока работает продакшен-нагрузка.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся; есть лишь риск предзакупки GPU.">3 ✓ средняя</span>
+<span class="badge pass" title="Инфраструктурный софт, не трейдинг и не госсервис.">4 ✓ высокая</span>
+<span class="badge pass" title="Baseten в раунде Series G от 3 декабря 2026 оценена в $30 млрд, а у конкурента Fireworks AI оценка $17,5 млрд, так что аналоги с той же моделью заметно превышают $300 млн.">5 ✓ высокая</span></div>
+</span>
+      <span class="score">56.2<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 9 — почему:</b> Сильнее всего: цикл сделки (4/5) — Self-serve с оплатой картой возможен, enterprise-сделки идут дольше. Слабее всего: время до MVP (2/5) — Надёжный инференс с автомасштабированием требует серьёзной инженерии; за 3 месяца реально лишь тонкая обёртка над чужими облаками.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Baseten</dd>
+    <dt>На чём зарабатывает</dt><dd>Компании платят за GPU-вычисления и запуск моделей в продакшене по факту использования, ежемесячно.</dd>
+    <dt>Формат выручки</dt><dd>оплата за использование</dd>
+    <dt>Кто клиент</dt><dd>AI-стартапы и продуктовые команды, запускающие модели в продакшене. (B2B)</dd>
+    <dt>Рынок</dt><dd>Глобально, в первую очередь США; AI-инфраструктура для разработчиков.</dd>
+    <dt>Где точка отказа</dt><dd>Себестоимость и конкуренция: маржа зависит от цены GPU и загрузки, а новичок без объёмов и скидок проиграет ценовую войну крупным облакам и провайдерам инференса.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Baseten</b> — $30.0 млрд (оценка в раунде).
+      Baseten — платформа инференса моделей для AI-компаний и разработчиков с оплатой по факту использования GPU-вычислений, то есть та же usage-модель и тот же B2B-клиент.<br>
+      Источник: <a href="https://dealroom.co/news/178617-baseten-raises-3b-at-30b-valuation-as-ai-inference-booms/" rel="noopener noreferrer" target="_blank">Baseten raises $3B at $30B valuation as AI inference booms</a>, дата: 2026-12-03
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-12-03</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Онлайн-сервис без лицензий, работает поверх арендованных GPU у облачных провайдеров.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Оплата по использованию идёт регулярно, пока работает продакшен-нагрузка.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся; есть лишь риск предзакупки GPU.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Инфраструктурный софт, не трейдинг и не госсервис.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Baseten в раунде Series G от 3 декабря 2026 оценена в $30 млрд, а у конкурента Fireworks AI оценка $17,5 млрд, так что аналоги с той же моделью заметно превышают $300 млн.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Надёжный инференс с автомасштабированием требует серьёзной инженерии; за 3 месяца реально лишь тонкая обёртка над чужими облаками.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Разработчиков можно найти в сообществах и через outreach, но рынок переполнен сильными игроками.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Self-serve с оплатой картой возможен, enterprise-сделки идут дольше.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Платят по использованию, начать можно с малых чеков, платит сам разработчик или команда.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Явных барьеров нет, но крупные клиенты просят SOC2 и подобные сертификаты.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="10">
+    <summary>
+      <span class="place">10</span>
+      <span><span class="title">AI-компаньон по здоровью и longevity на данных носимых устройств, анализов и генома, подписка</span>
+        <span class="muted small"> · Illume Labs · подписка · B2C</span>
+        <div class="badges">
+<span class="badge pass" title="Работает полностью онлайн как wellness-информация без лицензии, пока сервис не ставит диагнозы и не назначает лечение.">1 ✓ средняя</span>
+<span class="badge pass" title="Ежедневный сервис с постоянной ценностью подходит под подписку, хотя модель оплаты в тексте не названа.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это потребительский сервис здоровья, не трейдинг и не госсервис.">4 ✓ высокая</span>
+<span class="badge pass" title="У Function Health оценка $2,5 млрд по раунду Series B (2025) при B2C-подписке на longevity-данные с AI, а у Oura (около $11 млрд) и Whoop (около $10 млрд) есть AI-советники по носимым данным, но они продают ещё и железо.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">55.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 10 — почему:</b> Сильнее всего: цикл сделки (4/5) — Потребитель платит картой сам, но доверить чувствительные данные здоровья можно не сразу, поэтому решение занимает дни. Слабее всего: регуляторика и доверие (2/5) — Медданные, анализы крови и геном требуют аккуратной работы с приватностью (HIPAA-подобные ожидания, GDPR в ЕС), и нужно избегать медицинских заявлений.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Illume Labs · <a href="https://www.illumelabs.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Частные пользователи, вероятно, платят ежемесячную подписку за ежедневные персонализированные сообщения и анализ данных здоровья. Цена в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Частные пользователи, следящие за здоровьем и долголетием (биохакеры, владельцы носимых устройств) (B2C)</dd>
+    <dt>Рынок</dt><dd>США, потребительское здоровье и wellness (longevity)</dd>
+    <dt>Где точка отказа</dt><dd>Доверие и дифференциация: данные здоровья и генома чувствительны, а Oura, Whoop, Apple и ChatGPT Health добавляют похожие AI-инсайты бесплатно. Ещё сложны удержание и интеграции с лабораториями и геномными сервисами.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/illume-labs" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-15</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Function Health</b> — $2.5 млрд (оценка в раунде).
+      B2C-подписка для людей, следящих за здоровьем и долголетием, с анализом анализов крови и данных здоровья и AI-слоем («medical intelligence»); совпадение частичное, потому что Function берёт деньги за лабораторные панели, а не за AI-компаньона.<br>
+      Источник: <a href="https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence" rel="noopener noreferrer" target="_blank">Function Health closes $298M Series B at a $2.5B valuation, launches &#39;medical intelligence&#39;</a>, дата: 2025-11-19
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2025-11-19</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Работает полностью онлайн как wellness-информация без лицензии, пока сервис не ставит диагнозы и не назначает лечение.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Ежедневный сервис с постоянной ценностью подходит под подписку, хотя модель оплаты в тексте не названа.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это потребительский сервис здоровья, не трейдинг и не госсервис.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>У Function Health оценка $2,5 млрд по раунду Series B (2025) при B2C-подписке на longevity-данные с AI, а у Oura (около $11 млрд) и Whoop (около $10 млрд) есть AI-советники по носимым данным, но они продают ещё и железо.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Простой MVP на LLM с одной интеграцией (например, Oura или Whoop) и загрузкой PDF с анализами собирается за 2–4 недели, но полноценные интеграции и геном требуют больше времени.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Есть сообщества биохакеров и longevity (Reddit, X, рассылки), но аудитория избалована, а конкуренция за внимание высокая.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Потребитель платит картой сам, но доверить чувствительные данные здоровья можно не сразу, поэтому решение занимает дни.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой ежемесячный чек, платит сам пользователь.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Медданные, анализы крови и геном требуют аккуратной работы с приватностью (HIPAA-подобные ожидания, GDPR в ЕС), и нужно избегать медицинских заявлений.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="11">
+    <summary>
+      <span class="place">11</span>
+      <span><span class="title">Рекламный модуль Google Ads внутри AI-платформы для создания приложений, подписка и usage</span>
+        <span class="muted small"> · Emergent / Replit · оплата за использование · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Полностью онлайн-сервис поверх API Google Ads, лицензия не нужна, но нужен доступ к рекламному API.">1 ✓ средняя</span>
+<span class="badge pass" title="Рекламные расходы и подписки на платформу повторяются, это usage с регулярным использованием.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, бюджет оплачивается через Google, хотя детали биллинга в тексте не раскрыты.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+<span class="badge pass" title="Replit, vibe-coding платформа с подпиской и usage-выручкой, в марте 2026 привлекла $400M при оценке $9B; сам рекламный модуль Google Ads в этом источнике не упомянут, поэтому совпадение модели частичное.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">55.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 11 — почему:</b> Сильнее всего: цикл сделки (4/5) — Малый чек, платит сам пользователь картой, но нужно доверие к управлению рекламным бюджетом. Слабее всего: регуляторика и доверие (3/5) — Регулирования нет, но есть жёсткие правила Google Ads и риск блокировки аккаунтов за спам.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Emergent / Replit</dd>
+    <dt>На чём зарабатывает</dt><dd>Создатели приложений запускают Google Ads прямо из AI-конструктора. Платформа получает рост расходов и удержание клиентов, вероятно через подписку и возможную долю с рекламы. Условия партнёрства в тексте не раскрыты.</dd>
+    <dt>Формат выручки</dt><dd>оплата за использование</dd>
+    <dt>Кто клиент</dt><dd>Создатели приложений и малый бизнес, собравшие продукт на vibe-coding платформе. (B2B)</dd>
+    <dt>Рынок</dt><dd>США и глобально, разработка ПО и интернет-маркетинг для малого бизнеса и соло-основателей.</dd>
+    <dt>Где точка отказа</dt><dd>У новичка нет базы пользователей-создателей приложений и партнёрства с Google, а без платформы дистрибуции аддон не работает. Дополнительно есть риск спама и низкого качества объявлений, а у Google Ads строгие правила.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Replit</b> — $9.0 млрд (оценка в раунде).
+      Replit — AI-платформа для создания приложений с подпиской и usage-оплатой, куда по теме статьи встраивается запуск рекламы Google Ads; рекламный модуль у неё не подтверждён в самом источнике оценки.<br>
+      Источник: <a href="https://siliconangle.com/2026/03/12/vibe-coding-startup-replit-closes-400m-round-9b-valuation/" rel="noopener noreferrer" target="_blank">Vibe coding startup Replit closes $400M round at $9B valuation</a>, дата: 2026-03-12
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-03-12</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Полностью онлайн-сервис поверх API Google Ads, лицензия не нужна, но нужен доступ к рекламному API.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Рекламные расходы и подписки на платформу повторяются, это usage с регулярным использованием.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитного и страхового риска нет, бюджет оплачивается через Google, хотя детали биллинга в тексте не раскрыты.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Replit, vibe-coding платформа с подпиской и usage-выручкой, в марте 2026 привлекла $400M при оценке $9B; сам рекламный модуль Google Ads в этом источнике не упомянут, поэтому совпадение модели частичное.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Рекламный аддон на LLM и Google Ads API собрать можно, но без собственной платформы приложений подключать его не к чему.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Клиентов можно искать в сообществах vibe-coding (Reddit, X, Discord), но канал конкурирует с самими платформами.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Малый чек, платит сам пользователь картой, но нужно доверие к управлению рекламным бюджетом.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек небольшой, но клиент отдаёт под управление реальный рекламный бюджет, и ему нужна быстрая окупаемость.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Регулирования нет, но есть жёсткие правила Google Ads и риск блокировки аккаунтов за спам.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="12">
+    <summary>
+      <span class="place">12</span>
+      <span><span class="title">AI-платформа найма (ATS с агентами) для крупных компаний, подписка</span>
+        <span class="muted small"> · Lantern AI · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это ПО, оно полностью онлайн, лицензия не нужна.">1 ✓ высокая</span>
+<span class="badge pass" title="Подписка с высоким NDR и usage-оплата за API.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг, заказчики — частные компании, не государство.">4 ✓ высокая</span>
+<span class="badge pass" title="Juicebox в раунде Series B в марте 2026 оценили в $850 млн, а Eightfold и Phenom оценивают в $0,9–1,5 млрд, и все они продают AI-найм по подписке.">5 ✓ средняя</span>  <span class="badge unclear" title="сайт не пускает робота (HTTP 403) — проверить вручную">⚠ проверить источник вручную</span>
+</div>
+</span>
+      <span class="score">41.2<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 12 — почему:</b> Сильнее всего: время до MVP (3/5) — Узкий MVP (агент скрининга или аутрича на LLM) делается быстро, но полноценный ATS с данными о кандидатах и интеграциями нет. Слабее всего: регуляторика и доверие (2/5) — Персональные данные кандидатов (GDPR) и законы об AI в найме (NYC LL144, EU AI Act) требуют соблюдения.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Lantern AI · <a href="https://lantern.md" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Корпоративные клиенты регулярно платят подписку (с ростом по числу вакансий и мест) за агентов поиска, скрининга и интервью. Отдельно есть API-доступ к поиску людей для агентов с оплатой по использованию.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>HR-отделы и рекрутеры крупных компаний; разработчики агентов (API). (B2B)</dd>
+    <dt>Рынок</dt><dd>США/глобально, HR-tech, рекрутинг для enterprise.</dd>
+    <dt>Где точка отказа</dt><dd>Нужны данные: граф талантов и интеграции с ATS требуют доступа к данным, который у новичка недоступен или спорен по праву (скрейпинг, GDPR). Enterprise-продажи долгие, а конкуренты (Eightfold, Paradox, HireVue, LinkedIn) сильны.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/lantern-ai" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-08-18</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Juicebox (также Eightfold AI, Phenom)</b> — $850 млн (оценка в раунде).
+      Juicebox продаёт по подписке агентов поиска, оценки и аутрича кандидатов для рекрутеров и имеет API поиска людей; Eightfold и Phenom продают корпоративную подписку на AI-платформу найма со скринингом и интервью.<br>
+      Источник: <a href="https://huntscanlon.com/juicebox-secures-80-million-in-funding-at-an-850-million-valuation/" rel="noopener noreferrer" target="_blank">Juicebox Secures $80 Million in Funding at an $850 Million Valuation</a>, дата: 2026-03-10
+<br><span class="small muted">Проверка ссылки кодом: сайт не пускает робота (HTTP 403) — проверить вручную</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это ПО, оно полностью онлайн, лицензия не нужна.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Подписка с высоким NDR и usage-оплата за API.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, заказчики — частные компании, не государство.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Juicebox в раунде Series B в марте 2026 оценили в $850 млн, а Eightfold и Phenom оценивают в $0,9–1,5 млрд, и все они продают AI-найм по подписке.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Узкий MVP (агент скрининга или аутрича на LLM) делается быстро, но полноценный ATS с данными о кандидатах и интеграциями нет.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Рекрутеры и стартапы достижимы через холодный outreach и LinkedIn, но канал перегрет конкурентами.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Для enterprise нужны пилоты и security review; быстрее продаётся малому бизнесу и агентствам.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>У малых команд чек небольшой и платит рекрутер, у enterprise бюджет согласуется долго.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Персональные данные кандидатов (GDPR) и законы об AI в найме (NYC LL144, EU AI Act) требуют соблюдения.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="13">
+    <summary>
+      <span class="place">13</span>
+      <span><span class="title">Автономный AI-пентест и аудит безопасности для софтверных компаний, подписка</span>
+        <span class="muted small"> · NebuSec · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт, работающий полностью онлайн, лицензия на пентест не нужна, но нужны письменные согласия клиентов на тестирование.">1 ✓ средняя</span>
+<span class="badge pass" title="Непрерывная автономная защита продаётся как подписка, хотя часть выручки может быть разовыми аудитами.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг, клиенты — частные компании, не государство.">4 ✓ высокая</span>
+<span class="badge pass" title="Horizon3.ai в августе 2026 привлекла $250M по оценке $2 млрд на автономном AI-пентесте, а XBOW в марте 2026 была оценена более чем в $1 млрд.">5 ✓ высокая</span></div>
+</span>
+      <span class="score">38.8<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 13 — почему:</b> Сильнее всего: канал к первым клиентам (3/5) — Стартапы можно искать холодным outreach и в сообществах, но без репутации конверсия низкая. Слабее всего: цикл сделки (2/5) — Покупка security-продукта требует проверки доверия и согласований, цикл часто неделями.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>NebuSec · <a href="https://nebusec.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Софтверные компании платят подписку за непрерывный автоматический поиск уязвимостей и отметку «Audited by», вероятно ежемесячно или ежегодно. Точная модель цен в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Технологические компании и стартапы, которым нужен security-аудит для клиентов и инвесторов. (B2B)</dd>
+    <dt>Рынок</dt><dd>США/глобально, кибербезопасность, SaaS и софтверные компании.</dd>
+    <dt>Где точка отказа</dt><dd>Доверие и экспертиза: у новичка нет репутации топ-хакеров, а без неё отметка аудита ничего не стоит. Конкуренция высокая (XBOW, Horizon3 и др.), а AI-пентест без реальных находок не убеждает покупателей.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/nebusec" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-02</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Horizon3.ai (NodeZero); также XBOW (~$1B+)</b> — $2.0 млрд (оценка в раунде).
+      Horizon3.ai продаёт B2B-подписку на автономный AI-пентест (NodeZero), который непрерывно ищет уязвимости, как и NebuSec, но у него нет отметки «Audited by» и он нацелен в основном на предприятия.<br>
+      Источник: <a href="https://www.helpnetsecurity.com/2026/08/03/horizon3-ai-250-million-funding/" rel="noopener noreferrer" target="_blank">Horizon3.ai hits $2 billion valuation in $250 million funding round</a>, дата: 2026-08-03
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-08-03</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это софт, работающий полностью онлайн, лицензия на пентест не нужна, но нужны письменные согласия клиентов на тестирование.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Непрерывная автономная защита продаётся как подписка, хотя часть выручки может быть разовыми аудитами.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, клиенты — частные компании, не государство.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Horizon3.ai в августе 2026 привлекла $250M по оценке $2 млрд на автономном AI-пентесте, а XBOW в марте 2026 была оценена более чем в $1 млрд.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Агент, находящий реальные уязвимости, требует глубокой экспертизы и месяцев разработки; быстрый MVP возможен только в узком сегменте.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Стартапы можно искать холодным outreach и в сообществах, но без репутации конверсия низкая.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Покупка security-продукта требует проверки доверия и согласований, цикл часто неделями.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек средний, платит компания, бюджет на безопасность обычно есть, но решение принимает не пользователь.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Нужны договоры на тестирование и доступ к системам клиента, доверительный барьер высокий, но лицензий нет.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="14">
+    <summary>
+      <span class="place">14</span>
+      <span><span class="title">AI-агенты для операционной работы фондов частного кредита, подписка</span>
+        <span class="muted small"> · Elimentary · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт, который работает с документами и данными клиента. Своя лицензия не нужна, потому что финальное подтверждение остаётся за людьми.">1 ✓ средняя</span>
+<span class="badge pass" title="Работа ежемесячная и повторяющаяся, поэтому подписка подходит.">2 ✓ высокая</span>
+<span class="badge pass" title="Компания продаёт софт. Она не кредитует, не страхует и не хранит деньги клиентов.">3 ✓ высокая</span>
+<span class="badge pass" title="Это операционный софт, а не трейдинг и не управление капиталом. Заказчики — частные фонды, не государство.">4 ✓ высокая</span>
+<span class="badge pass" title="Allvue, подписочное ПО для операций фондов частного кредита, по оценке прессы стоит $2–3 млрд при продаже, но это традиционный софт, а не AI-агенты, и дата публикации приблизительная.">5 ✓ средняя</span></div>
+</span>
+      <span class="score">35.0<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 14 — почему:</b> Сильнее всего: канал к первым клиентам (3/5) — Фонды частного кредита можно найти по открытым спискам и написать им напрямую, но круг покупателей узкий и закрытый. Слабее всего: регуляторика и доверие (2/5) — Продукт работает с конфиденциальными финансовыми данными и документами. Клиенты ждут SOC 2 и проверок безопасности до начала работы.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Elimentary · <a href="https://www.elimentary.com" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Фонды частного кредита, скорее всего, регулярно платят подписку (по числу фондов или объёму портфеля) за автоматизацию стандартизации данных, контроля ковенантов, сверок и отчётности.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Управляющие компании и финансовые команды фондов частного кредита (B2B)</dd>
+    <dt>Рынок</dt><dd>США, финансовый сектор: операции фондов частного кредита</dd>
+    <dt>Где точка отказа</dt><dd>Доверие и интеграции: фонды не дадут кредитные договоры и банковские данные неизвестному стартапу без security review и SOC 2, а точность сверок и ковенантов должна быть почти безошибочной. Плюс конкуренция со стороны фонд-администраторов и действующих платформ.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/elimentary" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-09-23</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Allvue Systems (Vista Equity)</b> — $3.0 млрд (оценка в прессе).
+      Allvue продаёт по подписке (ARR &gt;$200 млн) ПО для операций управляющих частным кредитом и альтернативными активами (портфель, отчётность, фонд-операции), что близко к модели Elimentary, но без AI-агентов.<br>
+      Источник: <a href="https://privateequitywire.co.uk/vista-weighs-up-to-3bn-sale-of-private-markets-software-provider-allvue/" rel="noopener noreferrer" target="_blank">Vista weighs up to $3bn sale of private markets software provider Allvue</a>, дата: 2026-08-24
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-08-24</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это софт, который работает с документами и данными клиента. Своя лицензия не нужна, потому что финальное подтверждение остаётся за людьми.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Работа ежемесячная и повторяющаяся, поэтому подписка подходит.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Компания продаёт софт. Она не кредитует, не страхует и не хранит деньги клиентов.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это операционный софт, а не трейдинг и не управление капиталом. Заказчики — частные фонды, не государство.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Allvue, подписочное ПО для операций фондов частного кредита, по оценке прессы стоит $2–3 млрд при продаже, но это традиционный софт, а не AI-агенты, и дата публикации приблизительная.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Продукт обрабатывает сложные кредитные документы и сверки. Нужна высокая точность и доверие к данным ещё до первой продажи.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Фонды частного кредита можно найти по открытым спискам и написать им напрямую, но круг покупателей узкий и закрытый.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Финансовые компании требуют security review, пилоты и согласование с несколькими людьми.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек B2B-подписки крупный, но платит та же финансовая команда, которая пользуется продуктом.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Продукт работает с конфиденциальными финансовыми данными и документами. Клиенты ждут SOC 2 и проверок безопасности до начала работы.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-rank="15">
+    <summary>
+      <span class="place">15</span>
+      <span><span class="title">AI-операционная система для отелей (замена PMS, POS и движка бронирования), подписка</span>
+        <span class="muted small"> · Zaplar · подписка · B2B</span>
+        <div class="badges">
+<span class="badge pass" title="Это софт, лицензии и офлайн-персонал для запуска не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="SaaS для отелей продаётся по подписке, платежи повторяются.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитного и страхового риска нет; если встроить платежи гостей, их проводит партнёр-эквайер.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг, и государство не является ни заказчиком, ни оператором.">4 ✓ высокая</span>
+<span class="badge pass" title="Mews в январе 2026 привлёк $300 млн при оценке около $2,5 млрд — это SaaS-подписка для отелей той же модели; цифра $2,5 млрд взята из сводки поиска, а не из текста страницы, поэтому уверенность средняя.">5 ✓ средняя</span>  <span class="badge unclear" title="сайт не пускает робота (HTTP 403) — проверить вручную">⚠ проверить источник вручную</span>
+</div>
+</span>
+      <span class="score">32.5<small>индекс из 100</small></span>
+    </summary>
+    <div class="body">
+<div class="why"><b>Место 15 — почему:</b> Сильнее всего: канал к первым клиентам (3/5) — Отели можно найти по открытым спискам и холодному outreach, но решения принимаются медленно и с недоверием к новичкам. Слабее всего: время до MVP (1/5) — Полноценная замена PMS, POS и движка бронирования требует многомесячной разработки и интеграций.</div>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Zaplar · <a href="https://zaplar.com" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Отели регулярно платят подписку (вероятно, за номер или за объект) за единую систему вместо PMS, POS и движка бронирования.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Отели и гостиничные операторы (B2B)</dd>
+    <dt>Рынок</dt><dd>Европа и США, гостиничный бизнес (hospitality SaaS)</dd>
+    <dt>Где точка отказа</dt><dd>Замена PMS и POS критична для работы отеля. Нужны глубокие интеграции (каналы бронирования, платежи, фискализация, дверные замки), перенос данных и доверие. Отели неохотно меняют рабочий стек, поэтому новичок упрётся в долгие продажи и в паритет функций с действующими игроками.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/zaplar" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-23</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Mews</b> — $2.5 млрд (оценка в раунде).
+      Mews продаёт отелям облачную подписочную «операционную систему гостеприимства», объединяющую PMS, платежи/POS и движок бронирования в одной платформе.<br>
+      Источник: <a href="https://www.hospitalitynet.org/news/4130549/mews-secures-300-million-investment-to-cement-position-as-worlds-leading-hospitality-operating-system" rel="noopener noreferrer" target="_blank">Mews Secures $300 million Investment to Cement Position as World&#39;s Leading Hospitality Operating System</a>, дата: 2026-01-22
+<br><span class="small muted">Проверка ссылки кодом: сайт не пускает робота (HTTP 403) — проверить вручную</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это софт, лицензии и офлайн-персонал для запуска не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>SaaS для отелей продаётся по подписке, платежи повторяются.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитного и страхового риска нет; если встроить платежи гостей, их проводит партнёр-эквайер.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, и государство не является ни заказчиком, ни оператором.</td></tr>
+<tr><td>5</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Mews в январе 2026 привлёк $300 млн при оценке около $2,5 млрд — это SaaS-подписка для отелей той же модели; цифра $2,5 млрд взята из сводки поиска, а не из текста страницы, поэтому уверенность средняя.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Полноценная замена PMS, POS и движка бронирования требует многомесячной разработки и интеграций.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Отели можно найти по открытым спискам и холодному outreach, но решения принимаются медленно и с недоверием к новичкам.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Смена операционной системы отеля требует пилота, миграции данных и обучения персонала, так что покупка за день невозможна.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Платит владелец или оператор отеля, чек средний и повторяющийся, но решение стратегическое и согласуется с управляющими.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Нужна работа с персональными данными гостей (GDPR) и платёжными данными (PCI через партнёра), но своя лицензия не требуется.</td></tr>
+  </table>
+</div>
+
+  </details>
+  </div>
+</section>
+
+<section data-panel="others" hidden>
+  <div class="chips" id="filters">
+    <button aria-pressed="true" data-filter="all">Все</button>
+<button aria-pressed="false" data-filter="c1">Отсеяно по критерию 1</button><button aria-pressed="false" data-filter="c2">Отсеяно по критерию 2</button><button aria-pressed="false" data-filter="c3">Отсеяно по критерию 3</button><button aria-pressed="false" data-filter="c4">Отсеяно по критерию 4</button><button aria-pressed="false" data-filter="c5">Отсеяно по критерию 5</button>    <button aria-pressed="false" data-filter="unverified">Не подтверждено</button>
+    <button aria-pressed="false" data-filter="other">Повторы, не модели, СНГ</button>
+  </div>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Технологический кампус с арендой офисов для растущих компаний</span>
+        <span class="muted small"> · Tech Zity Vilnius · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="Текст — новость об открытии кампуса, а не описание онлайн-модели; по сути это физическая недвижимость.">1 ? средняя</span>
+<span class="badge unclear" title="Модель выручки в тексте не описана, это новость.">2 ? средняя</span>
+<span class="badge unclear" title="Текст не описывает бизнес-модель, данных о рисках нет.">3 ? средняя</span>
+<span class="badge unclear" title="Текст не описывает бизнес-модель, данных для оценки нет.">4 ? средняя</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Tech Zity Vilnius</dd>
+    <dt>На чём зарабатывает</dt><dd>Вероятно, арендная плата от компаний-резидентов кампуса, регулярно. В тексте модель выручки не описана.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Растущие технологические компании, арендующие офисы. (B2B)</dd>
+    <dt>Рынок</dt><dd>Литва, Вильнюс; коммерческая недвижимость для технологического сектора.</dd>
+    <dt>Где точка отказа</dt><dd>Нужны крупные капитальные вложения в здания, а заполняемость зависит от местных связей и притока компаний. Команде из двух человек с $5k это недоступно.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-04</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>средняя</td><td>Текст — новость об открытии кампуса, а не описание онлайн-модели; по сути это физическая недвижимость.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>средняя</td><td>Модель выручки в тексте не описана, это новость.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>средняя</td><td>Текст не описывает бизнес-модель, данных о рисках нет.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>средняя</td><td>Текст не описывает бизнес-модель, данных для оценки нет.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Нужны физические здания и ремонт, это годы и миллионы.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Арендаторов находят через местные связи и брокеров, дешёвого онлайн-канала нет.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Долгосрочные договоры аренды требуют длинных согласований.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">1/5</td><td>Крупные чеки по аренде, решение принимает руководство компании.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Нужны разрешения на строительство и эксплуатацию зданий.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Неопределённая модель AI data стартапа (новость о раунде)</span>
+        <span class="muted small"> · Eon · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="В тексте нет описания продукта, поэтому нельзя оценить требования к лицензиям и офлайну.">1 ? низкая</span>
+<span class="badge unclear" title="Модель выручки в тексте не описана.">2 ? низкая</span>
+<span class="badge unclear" title="Из текста не понятно, берёт ли компания кредитный, страховой риск или хранит чужие деньги.">3 ? низкая</span>
+<span class="badge unclear" title="Нет данных о продукте и заказчиках, нельзя исключить или подтвердить трейдинг или госсервис.">4 ? низкая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Eon</dd>
+    <dt>На чём зарабатывает</dt><dd>В тексте не описано, на чём зарабатывает компания.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Не указан в тексте. (B2B)</dd>
+    <dt>Рынок</dt><dd>Не указан (источник — TechCrunch, вероятно США).</dd>
+    <dt>Где точка отказа</dt><dd>Оценить нельзя: в тексте только новость о раунде и оценке, без описания продукта и модели выручки.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-01</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>В тексте нет описания продукта, поэтому нельзя оценить требования к лицензиям и офлайну.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Модель выручки в тексте не описана.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Из текста не понятно, берёт ли компания кредитный, страховой риск или хранит чужие деньги.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Нет данных о продукте и заказчиках, нельзя исключить или подтвердить трейдинг или госсервис.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Продукт неизвестен, а «AI data» обычно требует данных и заметной разработки.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Без понимания клиента нельзя назвать дешёвый канал к первым клиентам.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Data-продукты для компаний обычно продаются через пилоты и проверки безопасности.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">2/5</td><td>Скорее всего крупный корпоративный чек, но в тексте этого нет.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Работа с данными может требовать доверия и compliance, но конкретика не раскрыта.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Новость о раунде AI-стартапа без описания продукта</span>
+        <span class="muted small"> · Discovery Loop · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="Продукт не описан, оценить законность и онлайн-формат невозможно.">1 ? высокая</span>
+<span class="badge unclear" title="Модель выручки в тексте не раскрыта.">2 ? высокая</span>
+<span class="badge unclear" title="Из текста нельзя понять, есть ли кредитный или страховой риск.">3 ? высокая</span>
+<span class="badge unclear" title="Продукты не названы, нельзя определить, трейдинг это или госсервис.">4 ? высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Discovery Loop</dd>
+    <dt>На чём зарабатывает</dt><dd>Не раскрыто: в тексте нет сведений о том, кто и за что платит.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Не раскрыто. (B2B)</dd>
+    <dt>Рынок</dt><dd>Не раскрыто; вероятно AI, США.</dd>
+    <dt>Где точка отказа</dt><dd>Описать нечего: в новости нет продукта и модели выручки. Копировать такой стартап новичку не имеет смысла из-за масштаба капитала.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-02</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Продукт не описан, оценить законность и онлайн-формат невозможно.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Модель выручки в тексте не раскрыта.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Из текста нельзя понять, есть ли кредитный или страховой риск.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Продукты не названы, нельзя определить, трейдинг это или госсервис.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Нет модели, оценивать нечего; судя по масштабу раунда, речь о тяжёлой AI-разработке.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">1/5</td><td>Продукт и клиенты неизвестны, канал определить нельзя.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Данных нет; для крупного AI-стартапа вероятны долгие продажи.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">1/5</td><td>Чек и плательщик не раскрыты.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Недостаточно данных, нейтральная оценка.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Инфраструктура для работы AI-агентов в вебе (модель выручки не раскрыта)</span>
+        <span class="muted small"> · Ora · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="В тексте нет описания продукта, поэтому нельзя оценить, нужна ли лицензия или офлайн-работа.">1 ? низкая</span>
+<span class="badge unclear" title="Модель выручки в тексте не описана.">2 ? низкая</span>
+<span class="badge unclear" title="Из текста не видно, есть ли кредитный, страховой риск или хранение денег.">3 ? низкая</span>
+<span class="badge unclear" title="Нельзя понять тип сервиса и заказчика, новость только про раунд.">4 ? низкая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>Ora</dd>
+    <dt>На чём зарабатывает</dt><dd>Из текста не ясно: описан только раунд на $75M, способ получения выручки не указан.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Не указан. (B2B)</dd>
+    <dt>Рынок</dt><dd>США, инфраструктура для AI-агентов в вебе (детали не раскрыты).</dd>
+    <dt>Где точка отказа</dt><dd>Нельзя определить: в тексте только новость о раунде. Копирование модели упрётся в конкуренцию с хорошо финансируемыми игроками и в зависимость от крупных AI-компаний.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-02</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>В тексте нет описания продукта, поэтому нельзя оценить, нужна ли лицензия или офлайн-работа.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Модель выручки в тексте не описана.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Из текста не видно, есть ли кредитный, страховой риск или хранение денег.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Нельзя понять тип сервиса и заказчика, новость только про раунд.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Инфраструктура для AI-агентов в вебе требует серьёзной разработки и исследований.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Продукт неясен, а клиенты, вероятно, крупные AI-компании, которых трудно достать без связей.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Инфраструктура для AI-лабораторий обычно продаётся через долгие пилоты.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">2/5</td><td>Вероятны крупные чеки от компаний, а не от самих пользователей.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Явных регуляторных барьеров из текста не видно.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Фонд инвестиций в поздние стадии стартапов</span>
+        <span class="muted small"> · T. Rowe Price · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="Текст — новость о фонде, а не о продукте с бизнес-моделью.">1 ? высокая</span>
+<span class="badge unclear" title="Модель выручки продукта в тексте не описана.">2 ? высокая</span>
+<span class="badge unclear" title="Это новость о фонде, критерий для модели неприменим.">3 ? высокая</span>
+<span class="badge unclear" title="Текст не про продукт; по сути это управление капиталом, но новость не оценивается как модель.">4 ? высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>T. Rowe Price</dd>
+    <dt>На чём зарабатывает</dt><dd>Новость о привлечении фонда на $880M; управляющая компания зарабатывает на комиссиях за управление капиталом. Продукта с моделью выручки для запуска нет.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Инвесторы фонда (B2C)</dd>
+    <dt>Рынок</dt><dd>США, венчурные инвестиции в поздние стадии технологических компаний</dd>
+    <dt>Где точка отказа</dt><dd>Новичок не сможет повторить: нужны регистрация и лицензия управляющего активами, крупный капитал и доверие инвесторов.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-04</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Текст — новость о фонде, а не о продукте с бизнес-моделью.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Модель выручки продукта в тексте не описана.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Это новость о фонде, критерий для модели неприменим.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>высокая</td><td>Текст не про продукт; по сути это управление капиталом, но новость не оценивается как модель.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Запустить фонд за 3 месяца с бюджетом $5k невозможно.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">1/5</td><td>Привлечение капитала держится на личных связях и репутации.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Институциональные инвесторы решают месяцами и годами.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">1/5</td><td>Крупные суммы и долгие процедуры вложения.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Нужны регистрация и лицензии управляющего инвестициями.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="other">
+    <summary>
+      <span class="place small">·</span>
+      <span><span class="title">Финтех для малого бизнеса: платежи и кредитование мерчантов</span>
+        <span class="muted small"> · BharatPe · не бизнес-модель</span>
+        <div class="badges">
+<span class="badge unclear" title="Текст — новость о финансировании, модель в нём не описана.">1 ? низкая</span>
+<span class="badge unclear" title="Источник выручки в тексте не указан.">2 ? низкая</span>
+<span class="badge unclear" title="Из текста нельзя понять, есть ли кредитование или хранение денег.">3 ? низкая</span>
+<span class="badge unclear" title="Текст не описывает продукт, поэтому оценить критерий нельзя.">4 ? низкая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Не бизнес-модель:</b> текст не про конкретную модель</p>  <dl class="grid">
+    <dt>Пример компании</dt><dd>BharatPe</dd>
+    <dt>На чём зарабатывает</dt><dd>Из текста не ясно: это новость о раунде инвестиций. Обычно такие компании зарабатывают на комиссиях с платежей и процентах по кредитам мерчантам.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Из текста не ясно; вероятно, малые торговцы (мерчанты). (B2B)</dd>
+    <dt>Рынок</dt><dd>Индия, финтех</dd>
+    <dt>Где точка отказа</dt><dd>Текст — новость о привлечении денег, а не описание модели. Если копировать такую модель, она сломается на лицензиях, кредитном риске и дорогом привлечении мерчантов.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Текст — новость о финансировании, модель в нём не описана.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Источник выручки в тексте не указан.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Из текста нельзя понять, есть ли кредитование или хранение денег.</td></tr>
+    <tr><td>4</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Текст не описывает продукт, поэтому оценить критерий нельзя.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Платёжный и кредитный финтех требует интеграций с партнёрами и долгой разработки.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Мерчантов в США и ЕС дёшево не привлечь, нужны продажи на местах или реклама.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Нужны подключение платежей и проверки партнёров, это занимает недели или месяцы.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек у малого бизнеса небольшой, но доход строится на объёме операций.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Платежи и кредиты требуют лицензии или лицензированного партнёра и комплаенса.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">AI-юрфирма: покупка бутиковых юрфирм и оказание юруслуг с автоматизацией через ИИ</span>
+        <span class="muted small"> · Manifest · отсеяна</span>
+        <div class="badges">
+<span class="badge fail" title="Модель требует действующую юридическую практику и лицензированных адвокатов, а также покупку офлайн-фирмы до первой продажи.">1 ✗ высокая</span>
+<span class="badge unclear" title="Из текста не ясно, работает ли фирма по ретейнерам или проектно; юруслуги часто разовые и проектные.">2 ? низкая</span>
+<span class="badge pass" title="Кредитный и страховой риск не упомянуты; хранение клиентских средств на трастовых счетах возможно, но не является ядром модели.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Manifest</dd>
+    <dt>На чём зарабатывает</dt><dd>Клиенты платят юрфирме за юридические услуги (почасовая оплата или фиксированные гонорары); маржа растёт за счёт автоматизации работы ИИ.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Бизнесы и частные клиенты, которым нужны юридические услуги (B2B)</dd>
+    <dt>Рынок</dt><dd>США (Нью-Йорк), юридические услуги</dd>
+    <dt>Где точка отказа</dt><dd>Нужны юрлицензия и адвокаты, а также капитал на покупку фирмы. Новичок не сможет начать без лицензированных юристов и крупных инвестиций, а правила собственности на юрфирмы ограничивают роллап.</dd>
+    <dt>Где найдено</dt><dd><a href="https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/" rel="noopener noreferrer" target="_blank">TechCrunch</a>, 2026-12-03</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge fail">✗</span></td><td>высокая</td><td>Модель требует действующую юридическую практику и лицензированных адвокатов, а также покупку офлайн-фирмы до первой продажи.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Из текста не ясно, работает ли фирма по ретейнерам или проектно; юруслуги часто разовые и проектные.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитный и страховой риск не упомянуты; хранение клиентских средств на трастовых счетах возможно, но не является ядром модели.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Нужно купить или создать лицензированную юрфирму, это месяцы и значительный капитал.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Клиенты юрфирм приходят по рекомендациям и репутации, дешёвого канала для новичка нет.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Выбор юриста основан на доверии, часто нужны консультации и согласования.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чеки средние или крупные, но платит тот, кто получает услугу.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Юридическая практика жёстко регулируется: лицензии, этика, правила собственности и конфиденциальность клиентов.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Aviern</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Drones)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/aviern" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-09-14<br><span class="small muted">Aviern — Unmanned cargo airplanes Aviern makes unmanned cargo airplanes for commercial operations and defense logistics. In 2 months we built our own scaled aircraft that taxis, takes off, flies and lands fully autonomously and are working on a larg</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Bayworks</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Automotive)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/bayworks" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-30<br><span class="small muted">Bayworks — Intelligence that keeps America’s vehicles running We use smart glasses to capture how an expert technician repairs cars and turn that into context for robots to do the same repairs.
+
+In 4 months, we have gone from 0 to almost seven figur</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Cosmic Robotics</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/cosmic-robotics" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-03<br><span class="small muted">Cosmic Robotics — Autonomous construction on Earth and beyond Our mission is to build a city on Mars. 
+
+Cosmic-1, the first equipment in our fleet, is an autonomous robot capable of heavy-lift manipulation. Its been deployed on some of the largest solar fa</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Edgerun</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Defense)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/edgerun" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-08-21<br><span class="small muted">Edgerun — Military exoskeletons Edgerun builds military exoskeletons. Read the mission at edgerun.com/mission </span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Платформа запуска AI-юрфирм для юристов: технологии, приём клиентов, бэк-офис, привлечение клиентов</span>
+        <span class="muted small"> · Erinys · отсеяна</span>
+        <div class="badges">
+<span class="badge fail" title="Юрфирмы требуют лицензированных юристов и соблюдения правил адвокатской этики (раздел гонорара, владение), поэтому новичок без юриста-партнёра не запустит модель.">1 ✗ средняя</span>
+<span class="badge pass" title="Платформа обслуживает фирмы на постоянной основе, поэтому выручка, скорее всего, регулярная (плата или доля), хотя схема не указана.">2 ✓ средняя</span>
+<span class="badge pass" title="Юристы сами принимают юридические решения и владеют фирмами, платформа не берёт кредитный или страховой риск; хранение денег клиентов (trust accounts) остаётся на юристах.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Erinys · <a href="https://erinys.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Юристы-владельцы фирм, вероятно, платят платформе регулярную плату или долю выручки за технологии, бэк-офис и лиды. Точная схема в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Практикующие юристы, открывающие собственные юрфирмы (B2B)</dd>
+    <dt>Рынок</dt><dd>США, юридические услуги (AI-native юрфирмы)</dd>
+    <dt>Где точка отказа</dt><dd>Регуляторика юридической практики: запрет на раздел гонорара с неюристами и требование, чтобы фирмой владели юристы. Сложно привлекать клиентов фирмам и получить доверие юристов. Нужны лицензированные юристы-партнёры до первой продажи.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/erinys" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-08-09</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Юрфирмы требуют лицензированных юристов и соблюдения правил адвокатской этики (раздел гонорара, владение), поэтому новичок без юриста-партнёра не запустит модель.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Платформа обслуживает фирмы на постоянной основе, поэтому выручка, скорее всего, регулярная (плата или доля), хотя схема не указана.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Юристы сами принимают юридические решения и владеют фирмами, платформа не берёт кредитный или страховой риск; хранение денег клиентов (trust accounts) остаётся на юристах.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Нужны полный стек (intake, бэк-офис, AI-инструменты) и юридическая структура, быстрый MVP на no-code ограничен.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Юристов-одиночек можно искать холодным outreach и в сообществах, но доверие к такой модели низкое.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Юрист меняет модель практики и ставит под риск лицензию, решение принимается долго.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">2/5</td><td>Чек, вероятно, крупный или в виде доли выручки, а окупаемость видна только после появления клиентов.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Правила адвокатской этики, конфиденциальность клиентов и ограничения на владение юрфирмами создают барьеры до первой продажи.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Gamgee</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> лекарства — нужны лицензии и испытания (правило по категории каталога: Healthcare -&gt; Drug Discovery and Delivery)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/gamgee" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-22<br><span class="small muted">Gamgee — Curing cancer. Starting with dogs. ​Gamgee began with Rosie, founder Paul Conyngham’s dog. After surgery, chemotherapy and immunotherapy failed, Rosie was given months to live. Paul used AI and genomic analysis to identify targets in her tu</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">ИИ-бухгалтерия, налоги и зарплата как услуга и API для встраивания, подписка/usage</span>
+        <span class="muted small"> · Melso · отсеяна</span>
+        <div class="badges">
+<span class="badge fail" title="Подача налогов и ведение учёта от имени клиента требуют статуса бухгалтерской/налоговой фирмы или представителя и прямой интеграции с налоговой службой до первой продажи.">1 ✗ средняя</span>
+<span class="badge pass" title="Бухгалтерия, зарплата и налоги — регулярные услуги, оплачиваемые подпиской или по использованию через API.">2 ✓ высокая</span>
+<span class="badge unclear" title="В тексте не указано, проводит ли Melso выплаты зарплаты и налогов через свои счета (хранение чужих денег); если нет, риска нет.">3 ? низкая</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис: заказчики — частные компании, хотя интеграция с налоговой есть.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Melso · <a href="https://melso.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Компании платят ежемесячную подписку за ведение учёта, зарплаты и подачу налогов; встраивающие платформы платят за использование API.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Малые и средние компании (напрямую через Claude) и разработчики ERP, вертикальных SaaS и ИИ-агентов, встраивающие учёт, налоги и зарплату под своим брендом. (B2B)</dd>
+    <dt>Рынок</dt><dd>Испания/США/ЕС, бухгалтерия, налоги и зарплата для малого бизнеса и разработчиков встроенных финансов.</dd>
+    <dt>Где точка отказа</dt><dd>Ответственность за ошибки в налогах и зарплате, а также лицензии и допуски в каждой юрисдикции; без собственных движков и прямой интеграции с налоговой новичок сводится к надстройке над QuickBooks с низким барьером входа.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/melso" rel="noopener noreferrer" target="_blank">Y Combinator, Winter 2027</a>, 2026-12-01</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Подача налогов и ведение учёта от имени клиента требуют статуса бухгалтерской/налоговой фирмы или представителя и прямой интеграции с налоговой службой до первой продажи.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Бухгалтерия, зарплата и налоги — регулярные услуги, оплачиваемые подпиской или по использованию через API.</td></tr>
+    <tr><td>3</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>В тексте не указано, проводит ли Melso выплаты зарплаты и налогов через свои счета (хранение чужих денег); если нет, риска нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис: заказчики — частные компании, хотя интеграция с налоговой есть.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Собственные бухгалтерская книга, налоговый и зарплатный движки с прямой связью с налоговой требуют долгой разработки и экспертизы.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Первых клиентов можно искать через каталоги ИИ-агентов и аутрич, но бухгалтерия требует доверия, а для API-модели нужны интеграции с ERP/вертикальными SaaS.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Клиенты передают учёт, налоги и зарплату, поэтому нужны проверка доверия и миграция данных; API-партнёры идут через интеграционные пилоты.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Ежемесячная плата небольшая, но клиент доверяет ответственные функции и рассчитывает на гарантии по штрафам.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Налоговые декларации, зарплатные и персональные данные сотрудников; ошибки ведут к штрафам, нужны допуски и compliance.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Meteoric</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Climate)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/meteoric" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-08-13<br><span class="small muted">Meteoric — Drones that clear clouds over solar farms and weaken hurricanes Meteoric is building drones that clear clouds over solar farms and ultimately weaken severe storms and hurricanes.</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Nxtcure Labs</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> терапия — нужны лицензии и испытания (правило по категории каталога: Healthcare -&gt; Therapeutics)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/nxtcure-labs" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-09-17<br><span class="small muted">Nxtcure Labs — AI CRO with Digital Twins  NxtCure Labs is an AI-native, full-stack CRO built to take therapeutics from discovery to market faster. We are reinventing medicine from lab to drug discovery.
+
+About 2 million Americans are diagnosed with canc</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Operon</span>
+        <span class="muted small"> · Y Combinator, Winter 2027 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/operon" rel="noopener noreferrer" target="_blank">Y Combinator, Winter 2027</a>, 2026-06-27<br><span class="small muted">Operon — Agentic data layer for manufacturing &amp; process industries.  Operon is the data intelligence layer for heavy industry. We ingest the messy documents a plant runs on (P&amp;IDs, schematics, datasheets, scans) and turn them into one structured, qu</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Orca Aerospace</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Aviation and Space)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/orca-aerospace" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-09-02<br><span class="small muted">Orca Aerospace — AI satellite operators that live onboard the vehicle At Orca, we are focused on creating the future of spacecraft operations by moving control onto the vehicle. By allowing AI models to control the satellite using deterministic tooling, we </span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">ProvenMetal</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> производство/железо — не полностью онлайн (правило по категории каталога: Industrials -&gt; Manufacturing and Robotics)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/provenmetal" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-09<br><span class="small muted">ProvenMetal — AI-native electronics manufacturing for the American industrial base ProvenMetal manufactures the fastest circuit boards in the United States.
+
+Domestic circuit board manufacturing is slow and expensive, and while reshoring is happening, </span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Подписочное AI-приложение поддержки трезвости (AI-спонсор) с расширением в телемедицинскую клинику по зависимостям</span>
+        <span class="muted small"> · Sunflower · отсеяна</span>
+        <div class="badges">
+<span class="badge fail" title="Модель включает телемедицинскую клинику с врачами и терапевтами, то есть медицинские лицензии и биллинг Medicaid; одно подписочное приложение можно запустить без лицензии, но это только часть модели.">1 ✗ низкая</span>
+<span class="badge pass" title="Основной доход идёт от повторяющейся подписки на приложение, клиника добавит регулярные платежи за визиты.">2 ✓ высокая</span>
+<span class="badge pass" title="Кредитный и страховой риск не берётся, деньги клиентов не хранятся.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг; заказчик в приложении — сам пользователь, Medicaid выступает лишь плательщиком за клинические услуги, а не заказчиком или оператором.">4 ✓ средняя</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Sunflower · <a href="https://sunflowerclinic.com/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Пользователи платят ежемесячную или годовую подписку за приложение с AI-спонсором. Дальше планируются клинические услуги (терапия, препараты), которые оплачивает Medicaid.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Люди с зависимостями, которые хотят оставаться трезвыми (подписка). В клинической части платит Medicaid. (B2C)</dd>
+    <dt>Рынок</dt><dd>США, ментальное здоровье и зависимости (sobriety)</dd>
+    <dt>Где точка отказа</dt><dd>Новичку трудно получить доверие и дёшево привлечь пользователей в чувствительной нише. Удержание подписчиков низкое, а риски безопасности AI при срывах и кризисах высокие. Телемедицинская часть требует лицензий, врачей и работы с Medicaid.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/sunflower" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2025-09-11</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge fail">✗</span></td><td>низкая</td><td>Модель включает телемедицинскую клинику с врачами и терапевтами, то есть медицинские лицензии и биллинг Medicaid; одно подписочное приложение можно запустить без лицензии, но это только часть модели.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Основной доход идёт от повторяющейся подписки на приложение, клиника добавит регулярные платежи за визиты.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитный и страховой риск не берётся, деньги клиентов не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это не трейдинг; заказчик в приложении — сам пользователь, Medicaid выступает лишь плательщиком за клинические услуги, а не заказчиком или оператором.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">4/5</td><td>AI-спонсора в формате чат-приложения на LLM можно собрать за пару недель, клиническую часть — нет.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Есть сообщества трезвости и соцсети, но доверие в чувствительной нише приходится зарабатывать долго.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Подписка на приложение покупается картой за минуты, без закупок.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой чек платит сам пользователь, но удержание в нише низкое.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Это ментальное здоровье и зависимости: чувствительные данные, риски безопасности при кризисах и лицензии для клинической части.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1">
+    <summary>
+      <span class="place small">✗1</span>
+      <span><span class="title">Telamont</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">1 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> стройка — офлайн-работы (правило по категории каталога: Real Estate and Construction -&gt; Construction)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/telamont" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-22<br><span class="small muted">Telamont — AI that catches errors in construction documents Construction projects lose money in the gap between what the documents say and what gets built. One missed discrepancy between the specs, drawings, geotechnical study and code can become a se</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c1 c2">
+    <summary>
+      <span class="place small">✗1,2</span>
+      <span><span class="title">Персональная исследовательская программа для пациентов со сложными диагнозами, платная услуга</span>
+        <span class="muted small"> · Omanta · отсеяна</span>
+        <div class="badges">
+<span class="badge fail" title="Нужны забор и логистика тканей, лабораторная диагностика и клиническое взаимодействие, то есть физические процессы и медицинские лицензии/аккредитации (CLIA) до первого клиента.">1 ✗ высокая</span>
+<span class="badge fail" title="Персональная исследовательская программа для пациента по сути проектная или разовая услуга, регулярного платежа в тексте нет.">2 ✗ средняя</span>
+<span class="badge pass" title="Кредитный, страховой риск и хранение чужих денег в описании не упоминаются.">3 ✓ средняя</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис, заказчики — пациенты и врачи.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Omanta · <a href="https://omanta.com/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Пациент (или его семья) платит за индивидуальную исследовательскую программу: логистику тканей, диагностику, мультиомный анализ и стратегию терапии. Модель цен в тексте не указана, вероятно, крупный разовый платёж за кейс.</dd>
+    <dt>Формат выручки</dt><dd>разовая продажа</dd>
+    <dt>Кто клиент</dt><dd>Пациенты с онкологией, редкими или недиагностированными заболеваниями, которые платят сами; клиницисты используют результат как партнёры. (B2C)</dd>
+    <dt>Рынок</dt><dd>США, здравоохранение: онкология, редкие и недиагностированные заболевания</dd>
+    <dt>Где точка отказа</dt><dd>Нужны собственная лабораторная инфраструктура или партнёры, учёные-эксперты и доверие врачей. Себестоимость одного пациента высока, а ценность результата трудно доказать. Для новичка это упирается в регуляторику и клиническую репутацию.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/omanta" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-08-03</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge fail">✗</span></td><td>высокая</td><td>Нужны забор и логистика тканей, лабораторная диагностика и клиническое взаимодействие, то есть физические процессы и медицинские лицензии/аккредитации (CLIA) до первого клиента.</td></tr>
+    <tr><td>2</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Персональная исследовательская программа для пациента по сути проектная или разовая услуга, регулярного платежа в тексте нет.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Кредитный, страховой риск и хранение чужих денег в описании не упоминаются.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис, заказчики — пациенты и врачи.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">1/5</td><td>Нужны лаборатории, мультиомный анализ, экспертиза учёных и логистика тканей, MVP за 3 месяца нереалистичен.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Пациентов с тяжёлыми диагнозами и онкологов дёшево не достичь, нужны связи в клиниках и доверие врачей.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">2/5</td><td>Нужно доверие врачей и пациентов, согласования с клиникой, передача тканей и образцов, быстрой покупки картой нет.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">1/5</td><td>Чек очень крупный, платит пациент в тяжёлой ситуации, возможно через благотворительность или страховку.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Персональные медицинские и геномные данные, HIPAA, лабораторные требования до первой продажи.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c2">
+    <summary>
+      <span class="place small">✗2</span>
+      <span><span class="title">AI-агент оформления туристических виз для путешественников со слабым паспортом, плата за заявку</span>
+        <span class="muted small"> · Veeza AI · отсеяна</span>
+        <div class="badges">
+<span class="badge pass" title="Подготовка документов и запись делаются онлайн, лицензия на визовый консалтинг обычно не нужна, но в отдельных странах есть ограничения для посредников.">1 ✓ средняя</span>
+<span class="badge fail" title="Оплата идёт за отдельную заявку, поездки у большинства людей редкие, подписки нет.">2 ✗ средняя</span>
+<span class="badge pass" title="Нет кредитного и страхового риска и хранения чужих денег, консульские сборы платятся напрямую.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не госсервис, заказчик — частное лицо.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Veeza AI · <a href="https://veeza.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Путешественник платит сервисный сбор за каждую визовую заявку (подготовка документов, проверка, запись на подачу). Платёж разовый на поездку, повторяется только при новых поездках.</dd>
+    <dt>Формат выручки</dt><dd>разовая продажа</dd>
+    <dt>Кто клиент</dt><dd>Частные путешественники из стран со слабым паспортом, которым нужна туристическая виза. (B2C)</dd>
+    <dt>Рынок</dt><dd>Глобально, упор на выходцев из развивающихся стран; туризм и визовые услуги.</dd>
+    <dt>Где точка отказа</dt><dd>Доверие и канал: люди отдают паспортные данные и боятся отказа в визе. Запись на приём упирается в визовые центры (боты, капчи, запреты на автоматизацию), а ответственность за отказ ложится на сервис. Привлечение клиентов в разных странах дорогое.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/veeza-ai" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-08-16</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Подготовка документов и запись делаются онлайн, лицензия на визовый консалтинг обычно не нужна, но в отдельных странах есть ограничения для посредников.</td></tr>
+    <tr><td>2</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Оплата идёт за отдельную заявку, поездки у большинства людей редкие, подписки нет.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Нет кредитного и страхового риска и хранения чужих денег, консульские сборы платятся напрямую.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не госсервис, заказчик — частное лицо.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Сборка документов и проверка делаются на LLM быстро, но запись на приём и подача требуют ручной работы или хрупкой автоматизации.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Есть SEO и сообщества путешественников, но клиенты из стран со слабым паспортом, а не из США/ЕС.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Пользователь платит картой сам, решение за один день.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Чек небольшой, но доверие к сервису с паспортами и платежи из развивающихся стран сложнее.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Паспортные персональные данные и возможные ограничения на посредников в визовом деле.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c3">
+    <summary>
+      <span class="place small">✗3</span>
+      <span><span class="title">Blinka</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">3 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> банкинг/обмен — хранение чужих денег, лицензия (правило по категории каталога: Fintech -&gt; Banking and Exchange)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/blinka" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-26<br><span class="small muted">Blinka — Banking for US companies operating globally Blinka is banking for US companies operating globally.
+
+Our customers incorporate in the US but run their operations, teams, and vendors from other countries. They use Blinka as their primary op</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c3">
+    <summary>
+      <span class="place small">✗3</span>
+      <span><span class="title">Forward</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">3 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> кредитование — берём на себя кредитный риск (правило по категории каталога: Fintech -&gt; Credit and Lending)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/useforward" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-08-06<br><span class="small muted">Forward — AI-native lender for private credit.  Founded in 2026, Forward is a San Francisco-based technology company, connecting funds with exclusive loan opportunities, sourced from leading debt advisors across America.</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c4">
+    <summary>
+      <span class="place small">✗4</span>
+      <span><span class="title">AI-платформа обучения (курс, преподавание, оценка) для школ K-12, лицензия на школу</span>
+        <span class="muted small"> · Bloomy · отсеяна</span>
+        <div class="badges">
+<span class="badge pass" title="Это полностью онлайн-софт, лицензия на запуск не нужна, но школы будут требовать соответствия законам о данных учеников.">1 ✓ средняя</span>
+<span class="badge pass" title="Школы обычно покупают годовую лицензию, поэтому выручка повторяется, хотя в тексте цена не указана.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge fail" title="Основной заказчик — государственные школы и округа, то есть бюджетные покупатели. Это не трейдинг, но модель зависит от государственных закупок.">4 ✗ средняя</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Bloomy · <a href="https://bloomylearning.com/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Школы и школьные округа, скорее всего, платят регулярную лицензию за школу или ученика. В тексте цены нет, это предположение.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Школы и школьные округа K-12 (бюджет учебного заведения). (B2B)</dd>
+    <dt>Рынок</dt><dd>США, школьное образование K-12, EdTech.</dd>
+    <dt>Где точка отказа</dt><dd>Долгие закупки у школ и округов, требования к приватности данных детей (FERPA, COPPA) и доказанные результаты обучения. Новичку без репутации и связей в округах сложно получить первых платящих клиентов.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/bloomy" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-06-23</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это полностью онлайн-софт, лицензия на запуск не нужна, но школы будут требовать соответствия законам о данных учеников.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Школы обычно покупают годовую лицензию, поэтому выручка повторяется, хотя в тексте цена не указана.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Основной заказчик — государственные школы и округа, то есть бюджетные покупатели. Это не трейдинг, но модель зависит от государственных закупок.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Основной курс, AI-преподавание и оценка знаний требуют методической экспертизы и проверки качества, быстрым no-code MVP это не заменить.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Директоров и округа можно найти по открытым спискам, но доверие к новому поставщику в школах низкое, а входа через сообщества почти нет.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Школьные закупки идут через пилоты, согласования и бюджетные циклы, покупка картой за день маловероятна.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">1/5</td><td>Платит бюджет школы или округа, а не учитель или ученик, решение принимают несколько человек и нередко на следующий учебный год.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">1/5</td><td>Это дети и данные учеников, нужно соответствие FERPA, COPPA и требованиям округов ещё до первой продажи.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c4">
+    <summary>
+      <span class="place small">✗4</span>
+      <span><span class="title">Ekpa</span>
+        <span class="muted small"> · Y Combinator, Summer 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">4 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> управление активами — по сути трейдинг (правило по категории каталога: Fintech -&gt; Asset Management)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/ekpa" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-03<br><span class="small muted">Ekpa — Building Autonomous Research Agents for Trading</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c4">
+    <summary>
+      <span class="place small">✗4</span>
+      <span><span class="title">Reconero</span>
+        <span class="muted small"> · Y Combinator, Fall 2026 · отсеяна (правило)</span>
+        <div class="badges">
+<span class="badge fail">4 ✗ правило</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+<p><b>Отсеяна:</b> категория каталога «Government» — госсервис (правило по категории каталога: Government)</p>  <dl class="grid">
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/reconero" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-12<br><span class="small muted">Reconero — Reconero helps police officers automate their workflows with AI Officers join the force to protect their communities, yet over 40% of their day is eaten by paperwork that keeps them behind a desk. The burden reaches beyond lost time. Burnou</span></dd>
+  </dl>
+</div>
+
+  </details>
+  <details class="card" data-tags="c5">
+    <summary>
+      <span class="place small">✗5</span>
+      <span><span class="title">AI-агент SEO и GEO (Google и ChatGPT) для малого бизнеса, ежемесячная подписка</span>
+        <span class="muted small"> · Theo · отсеяна</span>
+        <div class="badges">
+<span class="badge pass" title="Полностью программный сервис, лицензии и офлайн-персонал не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="Фиксированная ежемесячная подписка за постоянную еженедельную работу.">2 ✓ высокая</span>
+<span class="badge pass" title="Нет кредитного и страхового риска, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это маркетинговый сервис, не трейдинг и не госуслуга.">4 ✓ высокая</span>
+<span class="badge fail" title="Аналоги с такой же моделью (Gushwork с оценкой около $33 млн, Mega, Pie, daydream с раундами $11–20 млн) оценены явно ниже $300 млн, а Semrush за $1,9 млрд — это инструмент для самостоятельной работы, а не агент, который работает за клиента.">5 ✗ средняя</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Theo · <a href="https://theo.site/" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Владелец малого бизнеса платит фиксированную ежемесячную подписку за пересборку сайта и еженедельную работу агента: новые страницы, посты, технические исправления для поисковой выдачи.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Владельцы малого бизнеса (локальные услуги, магазины и т. п.) (B2B)</dd>
+    <dt>Рынок</dt><dd>США, малый бизнес, интернет-маркетинг и SEO</dd>
+    <dt>Где точка отказа</dt><dd>Эффект SEO виден через месяцы, а владельцы малого бизнеса уходят раньше (высокий churn). Конкуренция сильная: конструкторы сайтов с AI, SEO-агентства, другие AI-SEO инструменты. Слабые места: качество сгенерированного контента и стоимость привлечения клиентов.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/theo" rel="noopener noreferrer" target="_blank">Y Combinator, Fall 2026</a>, 2026-10-18</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Gushwork (крупнейший найденный близкий аналог); также Mega, Pie, daydream</b> — $33 млн (оценка в раунде).
+      Gushwork, Mega и Pie продают малому бизнесу ежемесячную подписку на AI-агента, который сам ведёт SEO и GEO (от $800 в месяц).<br>
+      Источник: <a href="https://www.cbinsights.com/company/gushwork/financials" rel="noopener noreferrer" target="_blank">Gushwork financials (CB Insights)</a>, дата: 2026-02-26
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, даты в разметке нет</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Полностью программный сервис, лицензии и офлайн-персонал не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Фиксированная ежемесячная подписка за постоянную еженедельную работу.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Нет кредитного и страхового риска, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это маркетинговый сервис, не трейдинг и не госуслуга.</td></tr>
+<tr><td>5</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Аналоги с такой же моделью (Gushwork с оценкой около $33 млн, Mega, Pie, daydream с раундами $11–20 млн) оценены явно ниже $300 млн, а Semrush за $1,9 млрд — это инструмент для самостоятельной работы, а не агент, который работает за клиента.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">4/5</td><td>Базовый MVP (аудит, генерация страниц и постов на LLM, данные поиска через API) собирается за 2–4 недели, полноценная пересборка сайта сложнее.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Малый бизнес находится по открытым спискам (Google Maps, каталоги), можно вести холодный outreach с бесплатным аудитом сайта.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">4/5</td><td>Владелец решает сам и платит картой, но ему нужно довериться сервису в управлении сайтом.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Чек небольшой, платит сам пользователь, но отдача от SEO не мгновенная.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Регуляторных барьеров нет, есть лишь доверительный вопрос доступа к сайту клиента.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="c5">
+    <summary>
+      <span class="place small">✗5</span>
+      <span><span class="title">AI-агент автоматической подачи заявок на вакансии для соискателей, подписка</span>
+        <span class="muted small"> · Tsenta · отсеяна</span>
+        <div class="badges">
+<span class="badge pass" title="Чисто программный сервис без офлайн-персонала, лицензия для автоподачи заявок не нужна.">1 ✓ высокая</span>
+<span class="badge pass" title="Модель построена на подписке, но использование эпизодическое: пока человек ищет работу, он платит, после найма уходит.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+<span class="badge fail" title="Крупнейшие найденные аналоги (Jobright ~$15–22 млн, Simplify, LazyApply, Final Round AI) стоят на порядки меньше $300 млн, а аналога такого масштаба с моделью массовой автоподачи заявок по подписке не нашлось.">5 ✗ средняя</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Tsenta · <a href="https://tsenta.com" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Соискатели платят регулярную подписку (предположительно ежемесячную) за автоматический подбор вакансий и массовую подачу заявок. Точная тарифная модель в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Индивидуальные соискатели работы (B2C)</dd>
+    <dt>Рынок</dt><dd>США и англоязычные страны, рекрутинг и поиск работы, онлайн</dd>
+    <dt>Где точка отказа</dt><dd>Высокий отток: соискатель уходит, как только нашёл работу. Сайты вакансий и ATS блокируют автоматические заявки и ставят капчи, а массовые низкокачественные отклики вредят доверию. Конкурентов много (LazyApply, Simplify, JobCopilot), платная реклама для соискателей дорогая.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/tsenta" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-01-29</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Jobright.ai</b> — $22 млн (оценка в раунде).
+      Jobright — B2C-подписка для соискателей с AI-агентом, который подбирает вакансии и подаёт заявки автоматически.<br>
+      Источник: <a href="https://www.premieralts.com/companies/jobright/valuation" rel="noopener noreferrer" target="_blank">Jobright valuation (Premier Alts)</a>, дата: не указана
+<br><span class="small muted">Проверка ссылки кодом: сайт не пускает робота (HTTP 403) — проверить вручную</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Чисто программный сервис без офлайн-персонала, лицензия для автоподачи заявок не нужна.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Модель построена на подписке, но использование эпизодическое: пока человек ищет работу, он платит, после найма уходит.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+<tr><td>5</td><td><span class="badge fail">✗</span></td><td>средняя</td><td>Крупнейшие найденные аналоги (Jobright ~$15–22 млн, Simplify, LazyApply, Final Round AI) стоят на порядки меньше $300 млн, а аналога такого масштаба с моделью массовой автоподачи заявок по подписке не нашлось.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Базовый MVP с LLM и браузерной автоматизацией собирается быстро, но стабильная подача на разные ATS требует заметной инженерной работы.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">4/5</td><td>Соискателей можно найти бесплатно в Reddit, на TikTok и в сообществах по поиску работы, а спрос стабильный.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">5/5</td><td>Пользователь покупает сам картой в тот же день.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Чек небольшой, платит сам пользователь, но готовность платить у безработных ограничена.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">4/5</td><td>Регуляторных барьеров почти нет, но нужно аккуратно обращаться с персональными данными резюме и соблюдать условия сайтов вакансий.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="unverified">
+    <summary>
+      <span class="place small">?5</span>
+      <span><span class="title">AI-автодополнение текста во всех приложениях с учётом контекста работы пользователя, подписка</span>
+        <span class="muted small"> · Opsis · не подтверждено</span>
+        <div class="badges">
+<span class="badge pass" title="Чисто программный продукт, лицензии и офлайн-операции не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="Инструмент ежедневного использования, естественная модель выручки — подписка, хотя из описания она напрямую не следует.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+<span class="badge unclear" title="Источник не открылся: не открылась (ReadTimeout). Grammarly с подпиской B2C на кросс-приложенческого AI-помощника по тексту оценивалась в $13 млрд (раунд 2021 г.), а в мае 2025 г. привлекла $1 млрд без новой оценки. Оценку в источнике я видел только в сводке поиска, и она старше трёх лет, поэтому уверенность средняя.">5 ? низкая</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Opsis · <a href="https://opsis.app" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Пользователи, предположительно, платят ежемесячную подписку за AI-автодополнение, которое знает контекст их работы. Описание скудное, цена не указана, модель выручки предположительная.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Индивидуальные профессионалы и работники умственного труда, платящие сами. (B2C)</dd>
+    <dt>Рынок</dt><dd>Глобально (США/ЕС), софт для личной продуктивности, кроссплатформенное автодополнение.</dd>
+    <dt>Где точка отказа</dt><dd>Конкуренция с платформами (Apple, Microsoft, Google, Grammarly, Raycast) и высокая себестоимость LLM-вызовов. Также слабое доверие к инструменту, который видит экран и ввод, и сложная интеграция в разные приложения.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/opsis" rel="noopener noreferrer" target="_blank">Y Combinator, Winter 2027</a>, 2026-11-21</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Grammarly (Superhuman)</b> — $13.0 млрд (оценка в раунде).
+      Grammarly продаёт частным пользователям и профессионалам подписку на AI-помощника по письму, работающего поверх всех приложений (браузер, десктоп), как и Opsis.<br>
+      Источник: <a href="https://www.businesswire.com/news/home/20250529436291/en/Grammarly-Announces-%241-Billion-Growth-Financing-With-General-Catalyst" rel="noopener noreferrer" target="_blank">Grammarly Announces $1 Billion Growth Financing With General Catalyst</a>, дата: 2025-05-29
+<br><span class="small muted">Проверка ссылки кодом: не открылась (ReadTimeout)</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Чисто программный продукт, лицензии и офлайн-операции не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Инструмент ежедневного использования, естественная модель выручки — подписка, хотя из описания она напрямую не следует.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+<tr><td>5</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Источник не открылся: не открылась (ReadTimeout). Grammarly с подпиской B2C на кросс-приложенческого AI-помощника по тексту оценивалась в $13 млрд (раунд 2021 г.), а в мае 2025 г. привлекла $1 млрд без новой оценки. Оценку в источнике я видел только в сводке поиска, и она старше трёх лет, поэтому уверенность средняя.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">3/5</td><td>Простой MVP (расширение браузера + LLM) делается за недели, но «везде» и с контекстом работы требует системных интеграций.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Есть Product Hunt, Reddit, X и магазины расширений, но рынок шумный и конкурентный.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">5/5</td><td>Self-serve подписка картой, покупка за минуты.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">4/5</td><td>Небольшой чек, платит сам пользователь, но готовность платить за ещё один AI-инструмент под вопросом.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Инструмент видит экран и ввод пользователя, поэтому нужны приватность и доверие, а в ЕС ещё и GDPR.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="unverified">
+    <summary>
+      <span class="place small">?2</span>
+      <span><span class="title">AI-голосовой агент карьерного профиля, доступный рекрутерам и AI-агентам, подписка за доступ</span>
+        <span class="muted small"> · Pluto · не подтверждено</span>
+        <div class="badges">
+<span class="badge pass" title="Это полностью онлайн-софт, лицензия для запуска не нужна.">1 ✓ высокая</span>
+<span class="badge unclear" title="В тексте нет данных о выручке: вероятна подписка рекрутеров, но возможна и оплата за найм, это не подтверждено.">2 ? низкая</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг и не государственный сервис.">4 ✓ высокая</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Pluto · <a href="https://talentpluto.com" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>В тексте модель выручки не указана. Вероятно, рекрутеры и работодатели платят за доступ к базе профилей или за поиск кандидатов (подписка или оплата за контакт); для кандидатов сервис, скорее всего, бесплатный.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Рекрутеры и работодатели, которые ищут кандидатов (предположение). Профессионалы пользуются бесплатно. (B2B)</dd>
+    <dt>Рынок</dt><dd>США и глобально, рекрутинг и подбор персонала (HR-tech).</dd>
+    <dt>Где точка отказа</dt><dd>Проблема курицы и яйца: без базы кандидатов нет ценности для рекрутеров, а без рекрутеров кандидаты не приходят. Новичку трудно набрать доверие и объём профилей. Конкуренция с LinkedIn и AI-сорсингом, плюс вопросы приватности данных.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/talentpluto" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-06-23</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это полностью онлайн-софт, лицензия для запуска не нужна.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>В тексте нет данных о выручке: вероятна подписка рекрутеров, но возможна и оплата за найм, это не подтверждено.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг и не государственный сервис.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">4/5</td><td>Голосовое интервью на готовых LLM и voice API плюс поиск по профилям собираются за несколько недель.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Нужны сразу две стороны рынка: кандидатов можно привлечь через сообщества, но рекрутеры придут только при достаточной базе.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">3/5</td><td>Небольшие агентства и независимые рекрутеры могут купить картой, но корпоративные HR-команды закупают дольше.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">3/5</td><td>Платит рекрутер, а не владелец профиля, и ценность проявляется только после накопления базы.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Персональные данные кандидатов и приватность (GDPR/CCPA), а также риски предвзятости в подборе требуют внимания до продаж.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="unverified">
+    <summary>
+      <span class="place small">?2</span>
+      <span><span class="title">AI-диагностика операционной эффективности портфельных компаний для PE-фондов, платный отчёт или подписка</span>
+        <span class="muted small"> · Snowstone · не подтверждено</span>
+        <div class="badges">
+<span class="badge pass" title="Это программный анализ данных клиента без лицензий и офлайн-персонала, но нужен доступ к внутренним данным портфельных компаний.">1 ✓ средняя</span>
+<span class="badge unclear" title="Из текста не видно, платят ли за разовый недельный отчёт или по подписке с повторными анализами; формат похож на проектную работу.">2 ? низкая</span>
+<span class="badge pass" title="Это аналитика и консалтинг, кредитного, страхового риска и хранения чужих денег нет.">3 ✓ высокая</span>
+<span class="badge pass" title="Заказчики — частные PE-фонды, а сервис не торгует активами и не управляет капиталом, он анализирует операции компаний.">4 ✓ средняя</span>
+</div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Snowstone · <a href="https://snowstone.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>PE-фонд платит за анализ каждой портфельной компании (недельный engagement на её данных). Схема оплаты (за проект или подписка) в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>другое</dd>
+    <dt>Кто клиент</dt><dd>Частные инвестиционные (private equity) фонды (B2B)</dd>
+    <dt>Рынок</dt><dd>США, private equity, операционное улучшение портфельных компаний</dd>
+    <dt>Где точка отказа</dt><dd>Доступ к внутренним данным портфельных компаний и доверие PE-фондов: новичку без репутации трудно пройти пилот и security review, а качество выводов должно конкурировать с консалтингом.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/snowstone" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-06-08</dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Это программный анализ данных клиента без лицензий и офлайн-персонала, но нужен доступ к внутренним данным портфельных компаний.</td></tr>
+    <tr><td>2</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Из текста не видно, платят ли за разовый недельный отчёт или по подписке с повторными анализами; формат похож на проектную работу.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это аналитика и консалтинг, кредитного, страхового риска и хранения чужих денег нет.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Заказчики — частные PE-фонды, а сервис не торгует активами и не управляет капиталом, он анализирует операции компаний.</td></tr>
+  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Нужны интеграции с разнородными корпоративными данными и анализ с привязкой к источникам, за 2 недели на LLM это не собрать.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">2/5</td><td>Список PE-фондов открыт, но на холодный outreach отвечают редко, продажи идут через связи и репутацию.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Нужны пилот, доступ к данным портфельной компании, согласование с менеджментом и security review.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">2/5</td><td>Чек крупный, платит фонд, а данные дают и используют портфельные компании, что тормозит согласование.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">3/5</td><td>Лицензий нет, но нужен доступ к конфиденциальным данным и персональным данным сотрудников, до первой продажи требуются NDA и доверие.</td></tr>
+  </table>
+</div>
+
+  </details>
+  <details class="card" data-tags="unverified">
+    <summary>
+      <span class="place small">?5</span>
+      <span><span class="title">AI-агенты для кастомизированных ERP средних компаний с автоматическим внедрением под клиента</span>
+        <span class="muted small"> · Trope · не подтверждено</span>
+        <div class="badges">
+<span class="badge pass" title="Это полностью онлайн-софт, лицензии до первого клиента не нужны.">1 ✓ высокая</span>
+<span class="badge pass" title="Агенты работают постоянно, поэтому подписка или плата за использование повторяются, хотя внедрение может оплачиваться отдельно.">2 ✓ средняя</span>
+<span class="badge pass" title="Кредитного и страхового риска нет, чужие деньги не хранятся.">3 ✓ высокая</span>
+<span class="badge pass" title="Это не трейдинг, а заказчики — частные компании, не государство.">4 ✓ высокая</span>
+<span class="badge unclear" title="Точных аналогов (AI-агенты поверх существующей кастомной ERP с автовнедрением) $300M+ не найдено; Rillet и DualEntry ($415M) совпадают лишь частично, так как заменяют ERP, а Trope оценён менее $1M.">5 ? низкая</span></div>
+</span>
+      <span></span>
+    </summary>
+    <div class="body">
+  <dl class="grid">
+    <dt>Пример компании</dt><dd>Trope · <a href="https://trope.ai" rel="noopener noreferrer" target="_blank">сайт</a></dd>
+    <dt>На чём зарабатывает</dt><dd>Средние компании регулярно платят за развёрнутых в их ERP AI-агентов, вероятно подпиской или платой за агента. Точная схема в тексте не указана.</dd>
+    <dt>Формат выручки</dt><dd>подписка</dd>
+    <dt>Кто клиент</dt><dd>Компании среднего сегмента (mid-market) с кастомизированными ERP (B2B)</dd>
+    <dt>Рынок</dt><dd>США, корпоративное ПО и автоматизация ERP для mid-market</dd>
+    <dt>Где точка отказа</dt><dd>Интеграции и доверие: каждая ERP кастомизирована, а доступ к ней и разрешение агентам писать в учётные данные получить трудно. Новичок рискует получить проектную работу с долгим внедрением и security review вместо софта.</dd>
+    <dt>Где найдено</dt><dd><a href="https://www.ycombinator.com/companies/trope" rel="noopener noreferrer" target="_blank">Y Combinator, Summer 2026</a>, 2026-07-07</dd>
+    <dt>Доказательство спроса (крит. 5)</dt><dd>
+      <b>Rillet (AI-native ERP для mid-market; ближайшие по модели — Tessera Labs, CoPlane, но их оценки мелкие или неизвестны)</b> — $1.0 млрд (оценка в раунде).
+      Rillet продаёт mid-market компаниям по подписке ERP/бухгалтерию с AI-агентами внутри, но заменяет ERP, а не внедряет агентов в кастомизированную ERP клиента.<br>
+      Источник: <a href="https://thenextweb.com/news/rillet-100m-series-c-1bn-accounting-ai" rel="noopener noreferrer" target="_blank">Rillet raises $100mn at a $1bn valuation to put AI agents inside the general ledger</a>, дата: 2026-08-19
+<br><span class="small muted">Проверка ссылки кодом: страница открылась, компания упомянута, дата на странице 2026-08-19</span>    </dd>
+  </dl>
+  <table class="crit">
+    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><td>1</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это полностью онлайн-софт, лицензии до первого клиента не нужны.</td></tr>
+    <tr><td>2</td><td><span class="badge pass">✓</span></td><td>средняя</td><td>Агенты работают постоянно, поэтому подписка или плата за использование повторяются, хотя внедрение может оплачиваться отдельно.</td></tr>
+    <tr><td>3</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Кредитного и страхового риска нет, чужие деньги не хранятся.</td></tr>
+    <tr><td>4</td><td><span class="badge pass">✓</span></td><td>высокая</td><td>Это не трейдинг, а заказчики — частные компании, не государство.</td></tr>
+<tr><td>5</td><td><span class="badge unclear">?</span></td><td>низкая</td><td>Точных аналогов (AI-агенты поверх существующей кастомной ERP с автовнедрением) $300M+ не найдено; Rillet и DualEntry ($415M) совпадают лишь частично, так как заменяют ERP, а Trope оценён менее $1M.</td></tr>  </table>
+  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  <table class="crit">
+    <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
+    <tr><td>время до MVP</td><td class="num">0.25</td><td class="num">2/5</td><td>Нужны коннекторы к разным ERP и агент, который сам разбирается в кастомизации. Демо собрать быстро, рабочий продукт нет.</td></tr>
+    <tr><td>канал к первым клиентам</td><td class="num">0.25</td><td class="num">3/5</td><td>Можно делать холодный outreach финансовым и ИТ-директорам mid-market и работать через ERP-консультантов, но доверие нарабатывается медленно.</td></tr>
+    <tr><td>цикл сделки</td><td class="num">0.2</td><td class="num">1/5</td><td>Доступ к ERP означает security review, пилоты и согласования с ИТ и финансами.</td></tr>
+    <tr><td>трение первой оплаты</td><td class="num">0.15</td><td class="num">2/5</td><td>Чек крупный, бюджет и решение у нескольких людей, платит не только пользователь.</td></tr>
+    <tr><td>регуляторика и доверие</td><td class="num">0.15</td><td class="num">2/5</td><td>Агенты работают с финансовыми и учётными данными, поэтому до первой продажи нужны проверки безопасности и доверия.</td></tr>
+  </table>
+</div>
+
+  </details>
+</section>
+
+<section data-panel="method" hidden>
+  <div class="method">
+    <h2 style="margin-top:0">Как это работает</h2>
+    <ol>
+      <li><b>Поиск.</b> Свежие партии каталога Y Combinator (только действующие компании, разные отрасли) и лента стартап-новостей TechCrunch.</li>
+      <li><b>Дешёвый отсев правилами</b> по категории каталога: производство и железо → критерий 1; страхование, кредиты, банкинг → 3; госсектор и управление активами → 4. Компании из СНГ исключаются.</li>
+      <li><b>Проход 1.</b> Языковая модель описывает бизнес-модель (а не компанию) и проверяет критерии 1–4, по каждому — ответ, уверенность и причина. Интернет ей не доступен.</li>
+      <li><b>Слияние повторов.</b> Одинаковые модели разных компаний становятся одной карточкой с несколькими примерами.</li>
+      <li><b>Проход 2.</b> Модель ищет в интернете крупнейший аналог с той же моделью и оценкой от $300 млн: оценка раунда, капитализация, цена поглощения или оценка в прессе — со ссылкой и датой.</li>
+      <li><b>Проверка ссылки кодом.</b> Открывается ли страница, упомянута ли на ней компания, какая дата в разметке. Нет ссылки, она мёртвая или на странице нет этой компании — критерий 5 «не подтверждён», а не «пройден». Если сайт не пускает робота или на странице нет даты, модель проходит с пониженной уверенностью и пометкой «⚠ проверить источник вручную».</li>
+      <li><b>Индекс готовности к тесту</b> 0–100 = взвешенная сумма пяти факторов (балл 1–5 от модели, веса заданы заранее):
+время до MVP 0.25, канал к первым клиентам 0.25, цикл сделки 0.2, трение первой оплаты 0.15, регуляторика и доверие 0.15.
+        Это не вероятность, а сравнительная оценка: откалибровать вероятность не на чем.
+        Допущение для оценки: команда из 2 человек, бюджет до $5k, рынок США/ЕС.</li>
+    </ol>
+    <p class="small muted">Статусы: «прошла» — все 5 критериев выполнены; «отсеяна» — хотя бы один точно не выполнен; «не подтверждено» — ничего не провалено, но что-то не удалось проверить, нужен человек.</p>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var tabs = document.querySelectorAll("[data-tab]");
+  tabs.forEach(function (t) {
+    t.onclick = function () {
+      tabs.forEach(function (x) { x.setAttribute("aria-selected", x === t); });
+      document.querySelectorAll("[data-panel]").forEach(function (p) {
+        p.hidden = p.dataset.panel !== t.dataset.tab;
+      });
+    };
+  });
+  var sorts = document.querySelectorAll("[data-sort]");
+  sorts.forEach(function (b) {
+    b.onclick = function () {
+      sorts.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      var list = document.getElementById("rating");
+      var cards = Array.prototype.slice.call(list.children);
+      var dir = b.dataset.sort === "best" ? 1 : -1;
+      cards.sort(function (a, c) { return dir * (a.dataset.rank - c.dataset.rank); });
+      cards.forEach(function (c) { list.appendChild(c); });
+    };
+  });
+  var filters = document.querySelectorAll("[data-filter]");
+  filters.forEach(function (b) {
+    b.onclick = function () {
+      filters.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      var f = b.dataset.filter;
+      document.querySelectorAll("[data-panel=others] .card").forEach(function (c) {
+        c.hidden = f !== "all" && (" " + c.dataset.tags + " ").indexOf(" " + f + " ") < 0;
+      });
+    };
+  });
+})();
+</script>
+</body>
+</html>

@@ -225,9 +225,9 @@ def recheck_sources(cfg: Config, st: Store, http: httpx.Client, log: Log) -> int
     for rec in st.records.values():
         if rec.evidence is None or rec.status == "duplicate":
             continue
-        before = (rec.status, rec.c5.confidence if rec.c5 else None)
+        before = (rec.status, rec.c5, rec.link)
         apply_c5(rec, http, cfg.min_valuation_usd)
-        if (rec.status, rec.c5.confidence if rec.c5 else None) != before:
+        if (rec.status, rec.c5, rec.link) != before:
             changed += 1
             note = rec.link.note if rec.link else ""
             log(f"  {rec.candidate.name[:60]}: {before[0]} → {rec.status} ({note})")
