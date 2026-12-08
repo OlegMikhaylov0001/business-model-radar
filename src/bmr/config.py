@@ -11,18 +11,22 @@ class YCConfig(BaseModel):
     sample: int = 30
 
 
-class TCConfig(BaseModel):
-    sample: int = 12
+class FeedConfig(BaseModel):
+    key: str     # id prefix: "<key>:<hash of the link>"; must not change once records exist
+    label: str   # shown on the card as "Где найдено"
+    url: str
+    sample: int = 4
 
 
 class Sources(BaseModel):
     yc: YCConfig = YCConfig()
-    techcrunch: TCConfig = TCConfig()
+    feeds: list[FeedConfig] = []
 
 
 class Config(BaseModel):
     model: str = "sonnet"
     timeout_s: float = 300
+    call_budget_usd: float = 0.30
     workers: int = 4
     min_valuation_usd: float = 300_000_000
     sources: Sources = Sources()

@@ -10,11 +10,14 @@ app = typer.Typer(add_completion=False, no_args_is_help=True)
 def run(
     limit: int | None = typer.Option(None, help="Не больше N кандидатов за прогон"),
     max_cost: float = typer.Option(10.0, help="Остановиться, когда расход превысит $N"),
+    model: str | None = typer.Option(None, help="Модель вместо указанной в config/radar.yaml"),
 ) -> None:
     """Найти кандидатов, проверить, ранжировать, пересобрать страницу."""
     import httpx
 
     cfg = config.load()
+    if model:
+        cfg = cfg.model_copy(update={"model": model})
     st = store.load()
     with httpx.Client() as http:
         info = pipeline.run(cfg, st, http=http, limit=limit, max_cost=max_cost, log=typer.echo)

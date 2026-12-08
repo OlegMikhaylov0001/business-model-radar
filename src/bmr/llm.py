@@ -47,7 +47,7 @@ def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
 
 
 def build_command(*, model: str, system_prompt: str, schema: dict[str, Any],
-                  tools: list[str]) -> list[str]:
+                  tools: list[str], budget_usd: float | None = None) -> list[str]:
     cmd = [
         "claude", "-p", "--output-format", "json", "--model", model,
         "--tools", ",".join(tools),
@@ -58,6 +58,8 @@ def build_command(*, model: str, system_prompt: str, schema: dict[str, Any],
     ]
     if tools:
         cmd += ["--allowedTools", ",".join(tools)]
+    if budget_usd:
+        cmd += ["--max-budget-usd", f"{budget_usd:g}"]
     return cmd
 
 
@@ -74,9 +76,10 @@ def _env() -> dict[str, str]:
 
 
 def ask(*, system_prompt: str, user_message: str, answer: type[BaseModel], model: str,
-        tools: list[str], timeout_s: float, runner: Runner = subprocess.run) -> LLMResult:
+        tools: list[str], timeout_s: float, budget_usd: float | None = None,
+        runner: Runner = subprocess.run) -> LLMResult:
     cmd = build_command(model=model, system_prompt=system_prompt,
-                        schema=strict_schema(answer), tools=tools)
+                        schema=strict_schema(answer), tools=tools, budget_usd=budget_usd)
     cost = 0.0
     last_error = "no attempt"
     for _ in range(2):  # one retry on a malformed answer

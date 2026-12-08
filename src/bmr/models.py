@@ -20,8 +20,8 @@ CRITERIA: dict[int, str] = {
 
 
 class Candidate(BaseModel):
-    id: str  # "yc:<slug>" or "tc:<hash>"
-    source: Literal["yc", "techcrunch"]
+    id: str  # "yc:<slug>" or "<feed key>:<hash of the link>"
+    source: str  # "yc" or the feed key ("tc", "ph", ...); old records say "techcrunch"
     source_label: str
     source_url: str
     source_date: str | None = None  # YYYY-MM-DD

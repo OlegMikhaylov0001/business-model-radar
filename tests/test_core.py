@@ -17,7 +17,7 @@ from bmr.models import (
     Screen,
     Store,
 )
-from bmr.sources import techcrunch, yc
+from bmr.sources import feeds, yc
 
 
 def crit(v="pass", c="high"):
@@ -179,15 +179,49 @@ def test_yc_select_latest_active_batches():
     assert {c.id for c in got} == {"yc:c0", "yc:c2"}
 
 
-def test_techcrunch_drops_fund_news():
+def test_rss_drops_fund_news_but_keeps_company_news_naming_a_fund():
     xml = """<rss><channel>
       <item><title>Acme raises $50M at $1B valuation</title><link>https://techcrunch.com/a</link>
         <pubDate>Fri, 04 Dec 2026 20:51:06 +0000</pubDate><description>&lt;p&gt;Hi&lt;/p&gt;</description></item>
       <item><title>Big VC firm closes new $200M fund</title><link>https://techcrunch.com/b</link></item>
+      <item><title>Gaidly raises pre-seed round led by Gama Fund</title><link>https://x.com/g</link></item>
     </channel></rss>"""
-    got = techcrunch.parse(xml, sample=10, skip=set())
-    assert [c.name for c in got] == ["Acme raises $50M at $1B valuation"]
+    got = feeds.parse(xml, key="tc", label="TechCrunch", sample=10, skip=set())
+    assert [c.name for c in got] == ["Acme raises $50M at $1B valuation",
+                                     "Gaidly raises pre-seed round led by Gama Fund"]
     assert got[0].source_date == "2026-12-04"
+    assert got[0].summary == "Acme raises $50M at $1B valuation. Hi"
+
+
+def test_atom_feed_product_hunt_shape():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <link rel="self" href="https://www.producthunt.com/feed"/>
+      <title>Product Hunt</title>
+      <entry>
+        <published>2026-12-07T20:56:14-08:00</published>
+        <link rel="alternate" type="text/html"
+              href="https://www.producthunt.com/products/x?utm_campaign=a&amp;utm_source=b"/>
+        <title>Exaflop</title>
+        <content type="html">&lt;p&gt;Launch a swarm of coding agents.&lt;/p&gt;
+          &lt;p&gt;&lt;a href="https://x"&gt;Discussion&lt;/a&gt; | &lt;a href="https://y"&gt;Link&lt;/a&gt;&lt;/p&gt;</content>
+      </entry>
+    </feed>"""
+    [c] = feeds.parse(xml, key="ph", label="Product Hunt", sample=10, skip=set())
+    assert c.source_url == "https://www.producthunt.com/products/x"
+    assert c.id.startswith("ph:") and c.source == "ph" and c.source_label == "Product Hunt"
+    assert c.source_date == "2026-12-07"
+    assert c.summary == "Exaflop. Launch a swarm of coding agents."
+    assert feeds.parse(xml, key="ph", label="PH", sample=10, skip={c.id}) == []
+
+
+def test_old_techcrunch_ids_stay_stable():
+    """Records from before the generic parser must still be skipped, not checked again."""
+    import hashlib
+    link = "https://techcrunch.com/2026/12/04/acme/"
+    xml = f"<rss><channel><item><title>Acme</title><link>{link}</link></item></channel></rss>"
+    [c] = feeds.parse(xml, key="tc", label="TechCrunch", sample=1, skip=set())
+    assert c.id == "tc:" + hashlib.sha1(link.encode()).hexdigest()[:12]
 
 
 # --- llm wrapper -------------------------------------------------------------------------
@@ -249,7 +283,8 @@ def mocked_web():
     ]
     with respx.mock(assert_all_called=False) as mock:
         mock.get(yc.URL).respond(json=yc_data)
-        mock.get(techcrunch.URL).respond(text="<rss><channel></channel></rss>")
+        for f in CFG.sources.feeds:
+            mock.get(f.url).respond(text="<rss><channel></channel></rss>")
         mock.get("https://news.example/acme").respond(
             text='<meta property="article:published_time" content="2025-02-03T00:00">Acme $1B')
         yield
@@ -346,3 +381,22 @@ def test_ask_retries_garbled_output_once():
     res = llm.ask(system_prompt="s", user_message="u", answer=Screen, model="m", tools=[],
                   timeout_s=1, runner=runner)
     assert res.error is None and res.data is not None
+
+
+# --- per-call budget ---------------------------------------------------------------------
+
+def test_budget_flag_reaches_cli():
+    cmd = llm.build_command(model="m", system_prompt="s", schema={}, tools=[], budget_usd=0.3)
+    assert cmd[cmd.index("--max-budget-usd") + 1] == "0.3"
+    assert "--max-budget-usd" not in llm.build_command(model="m", system_prompt="s",
+                                                       schema={}, tools=[])
+
+
+def test_budget_exhausted_search_is_not_retried():
+    rec = pipeline._record(
+        Candidate(id="yc:x", source="yc", source_label="YC", source_url="https://y/x",
+                  name="X", summary="s"),
+        status="unverified", unclear_on=[5], screen=screen())
+    assert pipeline.needs_retry(rec)  # criterion 5 never checked: try again
+    rec.error = "claude error: budget_exhausted"
+    assert not pipeline.needs_retry(rec)  # same ceiling would stop it again

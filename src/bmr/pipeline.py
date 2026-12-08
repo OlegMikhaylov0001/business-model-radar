@@ -10,7 +10,7 @@ import httpx
 from bmr import decide, linkcheck, llm, prefilter, rank, store
 from bmr.config import ROOT, Config
 from bmr.models import Candidate, Evidence, Record, RunInfo, Screen, Store
-from bmr.sources import techcrunch, yc
+from bmr.sources import feeds, yc
 
 Log = Callable[[str], None]
 Asker = Callable[..., llm.LLMResult]
@@ -28,9 +28,15 @@ def needs_retry(r: Record) -> bool:
     return r.status == "error" or awaits_c5(r)
 
 
+def budget_hit(r: Record) -> bool:
+    return "budget" in (r.error or "").lower()
+
+
 def awaits_c5(r: Record) -> bool:
     """Passed criteria 1–4, criterion 5 never checked (stopped by the cost limit or killed)."""
     if r.screen is None or r.evidence is not None or r.status != "unverified":
+        return False
+    if budget_hit(r):  # a retry would hit the same per-call ceiling again
         return False
     return r.unclear_on == [5] and decide.screen_outcome(r.screen) == ([], [])
 
@@ -46,11 +52,12 @@ def collect(cfg: Config, st: Store, http: httpx.Client, seed: str, log: Log) -> 
                                sample=cfg.sources.yc.sample, skip=skip, seed=seed))
     except (httpx.HTTPError, ValueError) as exc:
         log(f"YC: источник недоступен ({type(exc).__name__})")
-    try:
-        lists.append(techcrunch.parse(techcrunch.fetch(http),
-                                      sample=cfg.sources.techcrunch.sample, skip=skip))
-    except Exception as exc:  # noqa: BLE001 — a broken feed must not stop the run
-        log(f"TechCrunch: источник недоступен ({type(exc).__name__})")
+    for f in cfg.sources.feeds:
+        try:
+            lists.append(feeds.parse(feeds.fetch(http, f.url), key=f.key, label=f.label,
+                                     sample=f.sample, skip=skip))
+        except Exception as exc:  # noqa: BLE001 — a broken feed must not stop the run
+            log(f"{f.label}: источник недоступен ({type(exc).__name__})")
     # Interleave sources so that --limit takes from each of them.
     return retry + [c for group in zip_longest(*lists) for c in group if c is not None]
 
@@ -118,7 +125,8 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
                 break
             results = pool.map(lambda c: ask(
                 system_prompt=SCREEN_PROMPT, user_message=screen_message(c), answer=Screen,
-                model=cfg.model, tools=[], timeout_s=cfg.timeout_s), batch)
+                model=cfg.model, tools=[], timeout_s=cfg.timeout_s,
+                budget_usd=cfg.call_budget_usd), batch)
             for c, res in zip(batch, results, strict=True):
                 spend(res.cost_usd)
                 rec = _screened(c, res)
@@ -162,7 +170,8 @@ def run(cfg: Config, st: Store, *, http: httpx.Client, ask: Asker = llm.ask, lim
             results = pool.map(lambda r: ask(
                 system_prompt=VERIFY_PROMPT,
                 user_message=verify_message(r.candidate, r.screen), answer=Evidence,
-                model=cfg.model, tools=["WebSearch"], timeout_s=cfg.timeout_s), batch)
+                model=cfg.model, tools=["WebSearch"], timeout_s=cfg.timeout_s,
+                budget_usd=cfg.call_budget_usd), batch)
             for rec, res in zip(batch, results, strict=True):
                 spend(res.cost_usd)
                 rec.cost_usd = round(rec.cost_usd + res.cost_usd, 4)
@@ -198,7 +207,8 @@ def _verified(rec: Record, res: llm.LLMResult, http: httpx.Client, min_usd: floa
     rec.note = None
     if res.data is None:
         rec.status, rec.unclear_on, rec.error = "unverified", [5], res.error
-        rec.note = "критерий 5 не проверен: ошибка модели"
+        rec.note = ("критерий 5 не проверен: поиск упёрся в потолок расхода на одну проверку"
+                    if budget_hit(rec) else "критерий 5 не проверен: ошибка модели")
         return
     assert isinstance(res.data, Evidence)
     rec.evidence = res.data

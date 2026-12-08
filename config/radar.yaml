@@ -1,6 +1,9 @@
 # Параметры прогона. Меняются без правки кода.
 model: sonnet
 timeout_s: 300
+# Потолок расхода на один вызов модели. Не даёт веб-поиску по одной модели уйти в бесконечные
+# запросы. Обычная проверка стоит $0.05–0.25. Упёрлась в потолок — «не подтверждено», без повтора.
+call_budget_usd: 0.30
 workers: 4
 
 # Порог критерия 5: «порядка $300M». Оценка ниже порога = критерий не выполнен.
@@ -9,9 +12,16 @@ min_valuation_usd: 300000000
 sources:
   yc:
     batches: 4          # сколько последних партий YC брать
-    sample: 34          # сколько кандидатов в прогон
-  techcrunch:
-    sample: 12
+    sample: 20          # сколько кандидатов в прогон
+  # RSS/Atom-ленты. key — префикс id записи: не менять, иначе уже проверенные пойдут заново.
+  # Американские источники дают перекос, поэтому есть ленты Европы, Латинской Америки, Африки.
+  feeds:
+    - {key: tc, label: TechCrunch, url: "https://techcrunch.com/category/startups/feed/", sample: 6}
+    - {key: ph, label: Product Hunt, url: "https://www.producthunt.com/feed", sample: 4}
+    - {key: bl, label: BetaList, url: "https://feeds.feedburner.com/betalist", sample: 4}
+    - {key: eus, label: EU-Startups, url: "https://www.eu-startups.com/feed/", sample: 4}
+    - {key: ll, label: LatamList, url: "https://latamlist.com/feed/", sample: 4}
+    - {key: tcab, label: TechCabal, url: "https://techcabal.com/category/startups/feed/", sample: 4}
 
 # Веса факторов «3 месяца до первой оплаты» (сумма = 1).
 weights:

@@ -5,127 +5,333 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Радар бизнес-моделей</title>
+<script>
+  /* Apply a saved theme before first paint, so the page does not flash. */
+  try {
+    var t = localStorage.getItem("bmr-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=literata:400,500,600,400i|onest:400,500,600&display=swap">
+{% set dark_tokens %}
+    --bg: #141716; --surface: #1b1f1d; --sunk: #171a19; --ink: #e3e8e5; --muted: #9faaa4;
+    --faint: #7a8580; --line: rgb(227 232 229 / .09); --line-strong: rgb(227 232 229 / .2);
+    --accent: #d6b6d7; --accent-soft: #2c2530;
+    --pass: #8cc7a2; --pass-soft: #1e3127; --warn: #e2b766; --warn-soft: #362c1b;
+    --bad: #ec9297; --bad-soft: #3a2326; --idle: rgb(227 232 229 / .22);
+    --shadow: none; color-scheme: dark;
+{% endset %}
 <style>
+/* Direction: a calm, exact weekly report for an owner choosing what to test next.
+   Neutral surfaces tinted toward pine; colour lives only in the sieve and the criterion holes.
+   Polish pass after unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
 :root {
-  --bg: #f6f5f1; --surface: #ffffff; --ink: #1c1b19; --muted: #6b6860; --line: #e3e0d8;
-  --accent: #1f5f4a; --accent-soft: #e3efe9; --bad: #a3372b; --bad-soft: #f6e4e1;
-  --warn: #8a6200; --warn-soft: #f7edd5; --radius: 10px; --gap: 16px;
-  --font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #eef0ee; --surface: #fafbfa; --sunk: #f3f5f3; --ink: #1e2925; --muted: #56645d;
+  --faint: #7b8882; --line: rgb(30 41 37 / .10); --accent: #6b4a6e; --accent-soft: #f1eaf1;
+  --pass: #356a4c; --pass-soft: #dfece3; --warn: #85560f; --warn-soft: #f5e9d0;
+  --bad: #ad4750; --bad-soft: #f5e1e2; --idle: rgb(30 41 37 / .22);
+  --line-strong: rgb(30 41 37 / .2); color-scheme: light;
+  --radius: 16px; --radius-s: 10px; --radius-c: 8px;
+  --shadow: 0 1px 2px rgb(30 41 37 / .04), 0 8px 24px -16px rgb(30 41 37 / .14);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --font: "Onest", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+/* Dark: follows the system unless the reader picked a theme with the switch. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161614; --surface: #201f1c; --ink: #ecebe6; --muted: #a09d94; --line: #34322d;
-    --accent: #7cc4a6; --accent-soft: #1f3a30; --bad: #ec8b7e; --bad-soft: #3d2420;
-    --warn: #e2b95a; --warn-soft: #3a3020;
+  :root:not([data-theme="light"]) {{ '{' }}{{ dark_tokens }}  }
+}
+:root[data-theme="dark"] {{ '{' }}{{ dark_tokens }}}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased; }
+main { max-width: 1060px; margin: 0 auto; padding: 56px 24px 80px; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: 500; }
+h1 { font-size: clamp(36px, 5.4vw, 52px); line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 56px 0 16px; }
+.lede { font: 400 clamp(18px, 2.2vw, 20px)/1.5 var(--display); color: var(--muted);
+  margin: 12px 0 0; max-width: 34em; }
+.meta { font-size: 13px; color: var(--faint); margin: 20px 0 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* The sieve: the one coloured moment — every candidate of every run, split by outcome. */
+.sieve { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 28px; margin-top: 36px; }
+.sieve-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sieve-head .display { font-size: 56px; line-height: 1; letter-spacing: -0.02em; }
+.sieve-bar { display: flex; gap: 4px; height: 12px; margin: 20px 0; }
+.sieve-bar span { border-radius: 6px; min-width: 8px; }
+.sieve-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px 28px;
+  grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .sieve-legend { grid-template-columns: 1fr 1fr; } }
+.sieve-legend li { display: grid; grid-template-columns: 12px auto 1fr; gap: 8px; align-items: baseline; }
+.sieve-legend b { font: 500 22px/1 var(--display); font-variant-numeric: tabular-nums; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.f-pass { background: color-mix(in srgb, var(--pass) 72%, var(--surface)); }
+.f-warn { background: color-mix(in srgb, var(--warn) 62%, var(--surface)); }
+.f-bad { background: color-mix(in srgb, var(--bad) 72%, var(--surface)); }
+.f-idle { background: var(--idle); }
+
+/* Signature: the same five holes on every card, one per criterion. */
+.dots { display: inline-flex; gap: 4px; align-items: center; vertical-align: middle; }
+.dot { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-grid;
+  place-items: center; font: 500 12px/1 var(--font); font-style: normal;
+  font-variant-numeric: tabular-nums; border: 1.5px solid transparent; }
+.dot.pass { background: var(--pass-soft); color: var(--pass); }
+.dot.fail { background: var(--bad); color: var(--surface); }
+.dot.unclear { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+.dot.idle { background: transparent; color: var(--faint); border-color: var(--idle); border-style: dotted; }
+.dot.low { border-style: dashed; border-color: currentColor; }
+.flag { font-size: 13px; line-height: 20px; border-radius: 6px; padding: 2px 8px;
+  background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
+.marks { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px;
+  color: var(--muted); margin: 0 0 16px; }
+.key span { display: inline-flex; gap: 8px; align-items: center; }
+
+/* Tables. */
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow-x: auto; box-shadow: var(--shadow); }
+.crit { width: 100%; min-width: 520px; border-collapse: collapse; }
+.crit td, .crit th { padding: 12px 16px; border-top: 1px solid var(--line); text-align: left;
+  vertical-align: top; }
+.crit tr:first-child th { border-top: 0; }
+.crit th { font-size: 13px; color: var(--muted); font-weight: 500; }
+.cname { display: flex; gap: 12px; align-items: flex-start; }
+.cname.tight { gap: 8px; white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; text-align: right !important; white-space: nowrap; }
+.num.zero { color: var(--faint); }
+.note { font-size: 14px; color: var(--muted); margin: 12px 4px 0; }
+
+/* Tabs: a segmented control; chips for sort and filter. */
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 64px 0 24px;
+  background: var(--sunk); border: 1px solid var(--line); border-radius: 12px; }
+.tabs button, .chips button { font: 500 15px var(--font); border: 0; background: transparent;
+  color: var(--muted); border-radius: var(--radius-c); padding: 8px 16px; cursor: pointer; }
+.tabs button:hover, .chips button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 2px rgb(30 41 37 / .08); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.chips button { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent);
+  border-color: transparent; }
+
+/* Cards. Summary columns: 24 padding + 52 place + 16 gap = body indent 92. */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  margin-bottom: 12px; box-shadow: var(--shadow); }
+.card:hover { border-color: var(--line-strong); }
+.card[open] { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.card > summary { list-style: none; cursor: pointer; padding: 20px 24px; display: grid;
+  grid-template-columns: 52px 1fr auto; gap: 16px; align-items: start; border-radius: var(--radius); }
+.card > summary::-webkit-details-marker { display: none; }
+.place { font: 400 28px/1 var(--display); color: var(--muted); text-align: center; padding-top: 2px;
+  font-variant-numeric: tabular-nums; }
+.place.status { font: 500 13px/1.5 var(--font); padding-top: 4px; }
+.title { font-weight: 500; font-size: 17px; line-height: 1.45; }
+.sub { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.score { text-align: right; min-width: 88px; }
+.score b { font: 500 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.score small { display: block; font-size: 12px; color: var(--faint); margin-top: 4px; }
+.body { padding: 0 24px 24px 92px; }
+.why { background: var(--accent-soft); border-radius: var(--radius-s); padding: 12px 16px; margin: 0 0 20px; }
+.why b { font-weight: 500; }
+.grid { display: grid; grid-template-columns: 192px 1fr; gap: 12px 20px; margin: 8px 0 20px; }
+.grid dt { color: var(--muted); font-size: 14px; }
+.grid dd { margin: 0; }
+.body .table-wrap { box-shadow: none; border-radius: var(--radius-s); margin-bottom: 20px; }
+.body .crit td, .body .crit th { padding: 8px 12px; font-size: 14px; }
+.body h3 { font-size: 17px; margin: 24px 0 12px; }
+
+/* Method: a real sequence, so the steps are numbered. */
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 32px; box-shadow: var(--shadow); }
+.method h2 { margin-top: 0; }
+.method ol { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.method li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+.method li::before { content: counter(step); font: 400 24px/1.2 var(--display); color: var(--muted); }
+
+/* Overview: closed by default, so the ranking is the first thing on screen. */
+.overview { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 32px; }
+.overview > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px;
+  padding: 16px 24px; border-radius: var(--radius); }
+.overview > summary::-webkit-details-marker { display: none; }
+.ov-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; flex: 1; }
+.ov-title { font: 500 17px var(--display); }
+.ov-nums { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ov-mini { display: flex; gap: 2px; width: 120px; height: 6px; flex: none; }
+.ov-mini span { border-radius: 3px; min-width: 4px; }
+.ov-toggle { font-size: 14px; color: var(--accent); flex: none; }
+.overview[open] .ov-show, .overview:not([open]) .ov-hide, .overview[open] .ov-mini { display: none; }
+.ov-body { padding: 0 24px 24px; border-top: 1px solid var(--line); }
+.overview .sieve { background: none; border: 0; box-shadow: none; padding: 24px 0 0; margin: 0; }
+.overview h2 { font-size: 20px; margin: 32px 0 12px; }
+.overview .table-wrap { box-shadow: none; }
+
+/* Tabs row: the legend is a popover, not a line of its own. */
+.tabs-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 40px 0 16px; }
+.tabs-row .tabs { margin: 0; }
+.keybox { position: relative; font-size: 14px; }
+.keybox > summary { list-style: none; cursor: pointer; color: var(--muted); }
+.keybox > summary::-webkit-details-marker { display: none; }
+.keybox > summary:hover { color: var(--ink); }
+.keybox .key { position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; flex-direction: column;
+  align-items: flex-start; gap: 8px; margin: 0; padding: 16px; width: max-content;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s);
+  box-shadow: 0 8px 24px -12px rgb(30 41 37 / .25); }
+.chips.sort button { font-size: 13px; padding: 4px 10px; }
+
+/* Personal marks: kept in this browser only (localStorage). */
+.list-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 16px; margin: 0 0 16px; }
+.list-bar .chips { margin: 0; }
+.chips.view button { font-size: 13px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.actions button { font: 500 14px var(--font); padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius-c); background: var(--surface);
+  color: var(--muted); }
+.actions button:hover { color: var(--ink); border-color: var(--line-strong); }
+.actions button.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.markflag:empty { display: none; }
+.markflag { font-size: 13px; line-height: 20px; border-radius: 6px; padding: 2px 8px;
+  background: var(--accent-soft); color: var(--accent); }
+.empty-view { color: var(--muted); padding: 24px 4px; }
+
+/* Theme switch: two-state segmented control in the header. */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.theme { display: inline-flex; gap: 2px; padding: 2px; flex: none; margin-top: 8px;
+  background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; }
+.theme button { font: 500 13px var(--font); border: 0; background: transparent; cursor: pointer;
+  color: var(--muted); border-radius: var(--radius-c); padding: 4px 10px; }
+.theme button:hover { color: var(--ink); }
+.theme button[aria-pressed="true"] { background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .card, .tabs button, .chips button {
+    transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease);
   }
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
-main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
-h2 { font-size: 18px; margin: 32px 0 12px; }
-a { color: var(--accent); }
-.muted { color: var(--muted); }
-.small { font-size: 13px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
-  margin: 24px 0; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px 16px; }
-.stat b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
-.crit { width: 100%; border-collapse: collapse; background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.crit td, .crit th { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left;
-  vertical-align: top; }
-.crit th { font-size: 13px; color: var(--muted); font-weight: 600; }
-.num { font-variant-numeric: tabular-nums; text-align: right !important; white-space: nowrap; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
-.tabs button, .chips button { font: inherit; border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.tabs button[aria-selected="true"], .chips button[aria-pressed="true"] { background: var(--ink);
-  color: var(--bg); border-color: var(--ink); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-.chips button { font-size: 13px; padding: 4px 10px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  margin-bottom: 10px; }
-.card > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid;
-  grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; }
-.card > summary::-webkit-details-marker { display: none; }
-.place { font: 600 20px var(--mono); color: var(--muted); text-align: center; }
-.title { font-weight: 600; }
-.score { font: 600 18px var(--mono); color: var(--accent); text-align: right; }
-.score small { display: block; font: 12px var(--font); color: var(--muted); }
-.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.badge { font-size: 12px; border-radius: 6px; padding: 1px 7px; background: var(--bg);
-  color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
-.badge.pass { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.badge.fail { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
-.badge.unclear { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-.body { padding: 0 16px 16px 76px; }
-.grid { display: grid; grid-template-columns: 180px 1fr; gap: 6px 16px; margin: 8px 0 16px; }
-.grid dt { color: var(--muted); font-size: 13px; }
-.grid dd { margin: 0; }
-.why { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
-.method { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 20px; }
-[hidden] { display: none !important; }
-@media (max-width: 640px) {
-  .card > summary { grid-template-columns: 32px 1fr; }
-  .score { grid-column: 2; text-align: left; }
-  .body { padding: 0 16px 16px; }
-  .grid { grid-template-columns: 1fr; }
-  .crit { font-size: 13px; }
+@media (max-width: 680px) {
+  main { padding: 36px 16px 64px; }
+  .sieve { padding: 20px 16px; }
+  .sieve-legend { grid-template-columns: 1fr; }
+  .card > summary { grid-template-columns: 32px 1fr; padding: 16px; gap: 12px; }
+  .place { font-size: 22px; }
+  .score { grid-column: 2; text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .score b { font-size: 22px; }
+  .score small { margin: 0; }
+  .body { padding: 0 16px 20px; }
+  .grid { grid-template-columns: 1fr; gap: 4px; }
+  .grid dd { margin-bottom: 12px; }
+  .method { padding: 20px 16px; }
+  .tabs { display: flex; }
+  .ov-mini { display: none; }
+  .overview > summary { padding: 16px; }
+  .ov-body { padding: 0 16px 16px; }
+  .keybox .key { left: 0; right: auto; }
+  .crit.top { min-width: 0; }
+  .crit.top td, .crit.top th { padding: 8px; font-size: 14px; }
+  .crit.top th.num { white-space: normal; }
 }
 </style>
 </head>
 <body>
 <main>
-<h1>Радар бизнес-моделей</h1>
-<p class="muted">
-  {% if last_run %}Последний прогон: {{ last_run.started_at[:16] | replace("T", " ") }} UTC · {% endif %}
-  прогонов всего: {{ runs }} · страница собрана {{ generated }}
-</p>
-<p>Система находит компании в каталоге Y Combinator и новостях TechCrunch, описывает их
-бизнес-модель, проверяет по пяти критериям и ранжирует прошедшие по шансу за 3 месяца
-запустить тест и получить первую оплату.</p>
-
+{% set vword = {"pass": "выполнен", "fail": "не выполнен", "unclear": "не ясно"} %}
 {% set st = s.status %}
-<div class="stats">
-  <div class="stat"><b>{{ s.total }}</b>кандидатов проверено</div>
-  <div class="stat"><b>{{ st.passed or 0 }}</b>прошли все 5 критериев</div>
-  <div class="stat"><b>{{ st.rejected or 0 }}</b>отсеяны</div>
-  <div class="stat"><b>{{ st.unverified or 0 }}</b>не подтверждены — нужен человек</div>
-  <div class="stat"><b>{{ (st.duplicate or 0) + (st.not_a_model or 0) + (st.excluded or 0) + (st.error or 0) }}</b>повторы, не модели, СНГ, ошибки</div>
-</div>
+{% set other_n = (st.duplicate or 0) + (st.not_a_model or 0) + (st.excluded or 0) + (st.error or 0) %}
 
-<h2>Почему отсеяны</h2>
-<table class="crit">
-  <tr><th>Критерий</th><th class="num">Отсеяно правилом</th><th class="num">Отсеяно моделью</th><th class="num">Не удалось подтвердить</th></tr>
-  {% for n, text in criteria.items() %}
-  <tr><td>{{ n }}. {{ text }}</td><td class="num">{{ s.by_criterion[n].rule }}</td>
-    <td class="num">{{ s.by_criterion[n].llm }}</td><td class="num">{{ s.unclear[n] or 0 }}</td></tr>
-  {% endfor %}
-</table>
-<p class="small muted">Модель может провалить несколько критериев сразу — тогда она учтена в каждой строке.</p>
+<header>
+  <div class="top">
+    <h1>Радар бизнес-моделей</h1>
+    <div class="theme" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false">Светлая</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button>
+    </div>
+  </div>
+  <p class="lede">Какую бизнес-модель проверить первой и почему остальные отсеяны</p>
+  <p class="meta">
+    {% if last_run %}Последний прогон: {{ last_run.started_at[:16] | replace("T", " ") }} UTC · {% endif %}
+    прогонов всего: {{ runs }} · страница собрана {{ generated }}
+  </p>
+</header>
 
-{% macro crit_badges(r) %}
-<div class="badges">
+{% set seg = [("f-pass", st.passed or 0), ("f-warn", st.unverified or 0), ("f-bad", st.rejected or 0), ("f-idle", other_n)] %}
+<details class="overview" id="overview">
+  <summary>
+    <span class="ov-head"><span class="ov-title">Итоги прогона</span>
+      <span class="ov-nums">{{ s.total }} проверено · {{ st.passed or 0 }} в рейтинге · {{ st.rejected or 0 }} отсеяны · {{ st.unverified or 0 }} ждут человека</span></span>
+    <span class="ov-mini" aria-hidden="true">{% for cls, n in seg %}{% if n %}<span class="{{ cls }}" style="flex: {{ n }}"></span>{% endif %}{% endfor %}</span>
+    <span class="ov-toggle"><span class="ov-show">Показать</span><span class="ov-hide">Скрыть</span></span>
+  </summary>
+  <div class="ov-body">
+  <section class="sieve" aria-label="Итог всех прогонов">
+    <div class="sieve-head"><span class="display">{{ s.total }}</span>
+      <span class="muted">кандидатов из каталога Y Combinator и лент стартапов проверены по пяти критериям</span></div>
+    <div class="sieve-bar" aria-hidden="true">
+      {% for cls, n in seg %}
+      {% if n %}<span class="{{ cls }}" style="flex: {{ n }}"></span>{% endif %}
+      {% endfor %}
+    </div>
+    <ul class="sieve-legend">
+      <li><i class="sw f-pass"></i><b>{{ st.passed or 0 }}</b><span>в рейтинге — прошли все 5 критериев</span></li>
+      <li><i class="sw f-warn"></i><b>{{ st.unverified or 0 }}</b><span>не подтверждены — нужен человек</span></li>
+      <li><i class="sw f-bad"></i><b>{{ st.rejected or 0 }}</b><span>отсеяны</span></li>
+      <li><i class="sw f-idle"></i><b>{{ other_n }}</b><span>повторы, не бизнес-модели, СНГ, ошибки</span></li>
+    </ul>
+  </section>
+
+  <h2>Почему отсеяны</h2>
+  <div class="table-wrap">
+  <table class="crit top">
+    <tr><th>Критерий</th><th class="num">Отсеяно правилом</th><th class="num">Отсеяно моделью</th><th class="num">Не удалось подтвердить</th></tr>
+    {% for n, text in criteria.items() %}
+    {% set a, b, c = s.by_criterion[n].rule, s.by_criterion[n].llm, s.unclear[n] or 0 %}
+    <tr><td><div class="cname"><span class="dot idle" aria-hidden="true">{{ n }}</span><span>{{ text }}</span></div></td>
+      <td class="num{% if not a %} zero{% endif %}">{{ a }}</td>
+      <td class="num{% if not b %} zero{% endif %}">{{ b }}</td>
+      <td class="num{% if not c %} zero{% endif %}">{{ c }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  <p class="note">«Правилом» — по категории каталога, без вызова модели. Модель может провалить несколько критериев сразу — тогда она учтена в каждой строке.</p>
+  </div>
+</details>
+
+{% macro dot(n, c) %}<span class="dot {{ c.verdict }}{% if c.confidence == 'low' %} low{% endif %}" role="img" aria-label="Критерий {{ n }}: {{ vword[c.verdict] }}, уверенность {{ conf[c.confidence] }}" title="Критерий {{ n }}: {{ vword[c.verdict] }}, уверенность {{ conf[c.confidence] }}. {{ c.reason }}">{{ n }}</span>{% endmacro %}
+
+{% macro crit_marks(r) %}
+<span class="marks">
+  <span class="dots">
   {% for n in [1, 2, 3, 4] %}
     {% set c = r.screen["c" ~ n] if r.screen else none %}
-    {% if c %}<span class="badge {{ c.verdict }}" title="{{ c.reason }}">{{ n }} {{ verdict[c.verdict] }} {{ conf[c.confidence] }}</span>
-    {% elif n in r.rejected_by %}<span class="badge fail">{{ n }} ✗ правило</span>{% endif %}
+    {% if c %}{{ dot(n, c) }}
+    {% elif n in r.rejected_by %}<span class="dot fail" role="img" aria-label="Критерий {{ n }}: отсеяно правилом" title="Критерий {{ n }}: отсеяно правилом по категории каталога">{{ n }}</span>
+    {% else %}<span class="dot idle" role="img" aria-label="Критерий {{ n }}: не проверялся" title="Критерий {{ n }}: не проверялся">{{ n }}</span>{% endif %}
   {% endfor %}
-  {% if r.c5 %}<span class="badge {{ r.c5.verdict }}" title="{{ r.c5.reason }}">5 {{ verdict[r.c5.verdict] }} {{ conf[r.c5.confidence] }}</span>{% endif %}
+  {% if r.c5 %}{{ dot(5, r.c5) }}{% else %}<span class="dot idle" role="img" aria-label="Критерий 5: не проверялся" title="Критерий 5: не проверялся">5</span>{% endif %}
+  </span>
   {% if r.status == "passed" and r.link and (r.link.blocked or not (r.link.page_date or r.evidence.source_date)) %}
-  <span class="badge unclear" title="{{ r.link.note }}">⚠ проверить источник вручную</span>
+  <span class="flag" title="{{ r.link.note }}">Проверить источник вручную</span>
   {% endif %}
-</div>
+</span>
 {% endmacro %}
 
 {% macro details(r) %}
 <div class="body">
+  <div class="actions">
+    <button type="button" data-act="star">В избранное</button>
+    <button type="button" data-act="hide">Скрыть из списка</button>
+  </div>
   {% set sc = r.screen %}
-  {% if r.rank_why %}<div class="why"><b>Место {{ r.rank }} — почему:</b> {{ r.rank_why }}</div>{% endif %}
+  {% if r.rank_why %}<div class="why"><b>Место {{ r.rank }}:</b> {{ r.rank_why }}</div>{% endif %}
   {% if r.note %}<p><b>{{ status_label[r.status] | capitalize }}:</b> {{ r.note }}</p>{% endif %}
   {% if r.error %}<p class="small muted">Ошибка: {{ r.error }}</p>{% endif %}
   <dl class="grid">
@@ -152,44 +358,69 @@ a { color: var(--accent); }
     {% endif %}
   </dl>
   {% if sc %}
+  <div class="table-wrap">
   <table class="crit">
-    <tr><th>Критерий</th><th>Ответ</th><th>Уверенность</th><th>Почему</th></tr>
+    <tr><th>Критерий</th><th>Уверенность</th><th>Почему</th></tr>
     {% for n in [1, 2, 3, 4] %}{% set c = sc["c" ~ n] %}
-    <tr><td>{{ n }}</td><td><span class="badge {{ c.verdict }}">{{ verdict[c.verdict] }}</span></td><td>{{ conf[c.confidence] }}</td><td>{{ c.reason }}</td></tr>
+    <tr><td><div class="cname tight">{{ dot(n, c) }}<span>{{ vword[c.verdict] }}</span></div></td><td>{{ conf[c.confidence] }}</td><td>{{ c.reason }}</td></tr>
     {% endfor %}
-    {% if r.c5 %}<tr><td>5</td><td><span class="badge {{ r.c5.verdict }}">{{ verdict[r.c5.verdict] }}</span></td><td>{{ conf[r.c5.confidence] }}</td><td>{{ r.c5.reason }}</td></tr>{% endif %}
+    {% if r.c5 %}<tr><td><div class="cname tight">{{ dot(5, r.c5) }}<span>{{ vword[r.c5.verdict] }}</span></div></td><td>{{ conf[r.c5.confidence] }}</td><td>{{ r.c5.reason }}</td></tr>{% endif %}
   </table>
-  <h2 style="font-size:15px">Факторы «3 месяца до первой оплаты»</h2>
+  </div>
+  <h3>Факторы «3 месяца до первой оплаты»</h3>
+  <div class="table-wrap">
   <table class="crit">
     <tr><th>Фактор</th><th class="num">Вес</th><th class="num">Балл</th><th>Почему</th></tr>
     {% for k, label in factors.items() %}{% set f = sc.factors[k] %}
-    <tr><td>{{ label }}</td><td class="num">{{ weights[k] }}</td><td class="num">{{ f.score }}/5</td><td>{{ f.why }}</td></tr>
+    <tr><td>{{ label }}</td><td class="num">{{ "%.2f" | format(weights[k]) }}</td><td class="num">{{ f.score }}/5</td><td>{{ f.why }}</td></tr>
     {% endfor %}
   </table>
+  </div>
   {% endif %}
 </div>
 {% endmacro %}
 
+<div class="tabs-row">
 <div class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-tab="rating">Рейтинг ({{ passed | length }})</button>
-  <button role="tab" aria-selected="false" data-tab="others">Отсеянные и прочие ({{ others | length }})</button>
+  <button role="tab" aria-selected="true" data-tab="rating">Рейтинг · {{ passed | length }}</button>
+  <button role="tab" aria-selected="false" data-tab="others">Отсеянные и прочие · {{ others | length }}</button>
   <button role="tab" aria-selected="false" data-tab="method">Как это работает</button>
+</div>
+<details class="keybox">
+  <summary>Что значат кружки</summary>
+  <div class="key">
+  <span class="muted">Кружки 1–5 — критерии:</span>
+  <span><i class="dot pass">✓</i>выполнен</span>
+  <span><i class="dot fail">✗</i>не выполнен</span>
+  <span><i class="dot unclear">?</i>не ясно</span>
+  <span><i class="dot pass low">5</i>низкая уверенность</span>
+  <span><i class="dot idle">5</i>не проверялся</span>
+  </div>
+</details>
 </div>
 
 <section data-panel="rating">
-  <div class="chips">
-    <button aria-pressed="true" data-sort="best">Сначала самые перспективные</button>
-    <button aria-pressed="false" data-sort="worst">От слабой к сильной (как в ТЗ)</button>
+  <div class="list-bar">
+    <div class="chips sort">
+      <button aria-pressed="true" data-sort="best">Сначала самые перспективные</button>
+      <button aria-pressed="false" data-sort="worst">От слабой к сильной (как в ТЗ)</button>
+    </div>
+    <div class="chips view" role="group" aria-label="Мои отметки">
+      <button aria-pressed="true" data-view="all">Все, кроме скрытых</button>
+      <button aria-pressed="false" data-view="star">Избранное · <span data-count="star">0</span></button>
+      <button aria-pressed="false" data-view="hide">Скрытые · <span data-count="hide">0</span></button>
+    </div>
   </div>
+  <p class="empty-view" hidden></p>
   <div id="rating">
   {% for r in passed %}
-  <details class="card" data-rank="{{ r.rank }}">
+  <details class="card" data-rank="{{ r.rank }}" data-id="{{ r.candidate.id }}">
     <summary>
-      <span class="place">{{ r.rank }}</span>
+      <span class="place" aria-label="Место {{ r.rank }}">{{ r.rank }}</span>
       <span><span class="title">{{ r.screen.model_name }}</span>
-        <span class="muted small"> · {{ r.screen.example_company }} · {{ formats[r.screen.revenue_format] }} · {{ r.screen.segment }}</span>
-        {{ crit_badges(r) }}</span>
-      <span class="score">{{ r.index }}<small>индекс из 100</small></span>
+        <span class="sub">{{ r.screen.example_company }} · {{ formats[r.screen.revenue_format] }} · {{ r.screen.segment }}</span>
+        {{ crit_marks(r) }}<span class="markflag"></span></span>
+      <span class="score"><b>{{ r.index }}</b><small>индекс из 100</small></span>
     </summary>
     {{ details(r) }}
   </details>
@@ -200,6 +431,15 @@ a { color: var(--accent); }
 </section>
 
 <section data-panel="others" hidden>
+  <div class="list-bar">
+    <span></span>
+    <div class="chips view" role="group" aria-label="Мои отметки">
+      <button aria-pressed="true" data-view="all">Все, кроме скрытых</button>
+      <button aria-pressed="false" data-view="star">Избранное · <span data-count="star">0</span></button>
+      <button aria-pressed="false" data-view="hide">Скрытые · <span data-count="hide">0</span></button>
+    </div>
+  </div>
+  <p class="empty-view" hidden></p>
   <div class="chips" id="filters">
     <button aria-pressed="true" data-filter="all">Все</button>
     {% for n in criteria %}<button aria-pressed="false" data-filter="c{{ n }}">Отсеяно по критерию {{ n }}</button>{% endfor %}
@@ -211,12 +451,12 @@ a { color: var(--accent); }
   {% for n in r.rejected_by %}{% set _ = tags.append("c" ~ n) %}{% endfor %}
   {% if r.status == "unverified" %}{% set _ = tags.append("unverified") %}{% endif %}
   {% if r.status in ["duplicate", "not_a_model", "excluded", "error"] %}{% set _ = tags.append("other") %}{% endif %}
-  <details class="card" data-tags="{{ tags | join(' ') }}">
+  <details class="card" data-tags="{{ tags | join(' ') }}" data-id="{{ r.candidate.id }}">
     <summary>
-      <span class="place small">{% if r.rejected_by %}✗{{ r.rejected_by | join(",") }}{% elif r.status == "unverified" %}?{{ r.unclear_on | join(",") }}{% else %}·{% endif %}</span>
+      <span class="place status">{% if r.rejected_by %}✗ {{ r.rejected_by | join(", ") }}{% elif r.status == "unverified" %}? {{ r.unclear_on | join(", ") }}{% endif %}</span>
       <span><span class="title">{{ r.screen.model_name if r.screen else r.candidate.name }}</span>
-        <span class="muted small"> · {{ r.screen.example_company if r.screen else r.candidate.source_label }} · {{ status_label[r.status] }}{% if r.decided_by == "rule" %} (правило){% endif %}</span>
-        {{ crit_badges(r) }}</span>
+        <span class="sub">{{ r.screen.example_company if r.screen else r.candidate.source_label }} · {{ status_label[r.status] }}{% if r.decided_by == "rule" %} (правило){% endif %}</span>
+        {% if r.status in ["rejected", "unverified"] %}{{ crit_marks(r) }}{% endif %}<span class="markflag"></span></span>
       <span></span>
     </summary>
     {{ details(r) }}
@@ -226,25 +466,55 @@ a { color: var(--accent); }
 
 <section data-panel="method" hidden>
   <div class="method">
-    <h2 style="margin-top:0">Как это работает</h2>
+    <h2>Как это работает</h2>
     <ol>
-      <li><b>Поиск.</b> Свежие партии каталога Y Combinator (только действующие компании, разные отрасли) и лента стартап-новостей TechCrunch.</li>
-      <li><b>Дешёвый отсев правилами</b> по категории каталога: производство и железо → критерий 1; страхование, кредиты, банкинг → 3; госсектор и управление активами → 4. Компании из СНГ исключаются.</li>
-      <li><b>Проход 1.</b> Языковая модель описывает бизнес-модель (а не компанию) и проверяет критерии 1–4, по каждому — ответ, уверенность и причина. Интернет ей не доступен.</li>
-      <li><b>Слияние повторов.</b> Одинаковые модели разных компаний становятся одной карточкой с несколькими примерами.</li>
-      <li><b>Проход 2.</b> Модель ищет в интернете крупнейший аналог с той же моделью и оценкой от {{ min_usd | money }}: оценка раунда, капитализация, цена поглощения или оценка в прессе — со ссылкой и датой.</li>
-      <li><b>Проверка ссылки кодом.</b> Открывается ли страница, упомянута ли на ней компания, какая дата в разметке. Нет ссылки, она мёртвая или на странице нет этой компании — критерий 5 «не подтверждён», а не «пройден». Если сайт не пускает робота или на странице нет даты, модель проходит с пониженной уверенностью и пометкой «⚠ проверить источник вручную».</li>
-      <li><b>Индекс готовности к тесту</b> 0–100 = взвешенная сумма пяти факторов (балл 1–5 от модели, веса заданы заранее):
-        {% for k, label in factors.items() %}{{ label }} {{ weights[k] }}{% if not loop.last %}, {% endif %}{% endfor %}.
+      <li><span><b>Поиск.</b> Свежие партии каталога Y Combinator (только действующие компании, разные отрасли) и ленты: TechCrunch, Product Hunt, BetaList, EU-Startups (Европа), LatamList (Латинская Америка), TechCabal (Африка).</span></li>
+      <li><span><b>Дешёвый отсев правилами</b> по категории каталога: производство и железо → критерий 1; страхование, кредиты, банкинг → 3; госсектор и управление активами → 4. Компании из СНГ исключаются.</span></li>
+      <li><span><b>Проход 1.</b> Языковая модель описывает бизнес-модель (а не компанию) и проверяет критерии 1–4, по каждому — ответ, уверенность и причина. Интернет ей не доступен.</span></li>
+      <li><span><b>Слияние повторов.</b> Одинаковые модели разных компаний становятся одной карточкой с несколькими примерами.</span></li>
+      <li><span><b>Проход 2.</b> Модель ищет в интернете крупнейший аналог с той же моделью и оценкой от {{ min_usd | money }}: оценка раунда, капитализация, цена поглощения или оценка в прессе — со ссылкой и датой.</span></li>
+      <li><span><b>Проверка ссылки кодом.</b> Открывается ли страница, упомянута ли на ней компания, какая дата в разметке. Нет ссылки, она мёртвая или на странице нет этой компании — критерий 5 «не подтверждён», а не «пройден». Если сайт не пускает робота или на странице нет даты, модель проходит с пониженной уверенностью и пометкой «Проверить источник вручную».</span></li>
+      <li><span><b>Индекс готовности к тесту</b> 0–100 = взвешенная сумма пяти факторов (балл 1–5 от модели, веса заданы заранее):
+        {% for k, label in factors.items() %}{{ label }} {{ "%.2f" | format(weights[k]) }}{% if not loop.last %}, {% endif %}{% endfor %}.
         Это не вероятность, а сравнительная оценка: откалибровать вероятность не на чем.
-        Допущение для оценки: команда из 2 человек, бюджет до $5k, рынок США/ЕС.</li>
+        Допущение для оценки: команда из 2 человек, бюджет до $5k, рынок США/ЕС.</span></li>
     </ol>
-    <p class="small muted">Статусы: «прошла» — все 5 критериев выполнены; «отсеяна» — хотя бы один точно не выполнен; «не подтверждено» — ничего не провалено, но что-то не удалось проверить, нужен человек.</p>
+    <p class="note">Статусы: «прошла» — все 5 критериев выполнены; «отсеяна» — хотя бы один точно не выполнен; «не подтверждено» — ничего не провалено, но что-то не удалось проверить, нужен человек.</p>
   </div>
 </section>
 </main>
 <script>
 (function () {
+  var root = document.documentElement;
+  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeBtns = document.querySelectorAll("[data-theme-set]");
+  function showTheme() {
+    var cur = root.dataset.theme || (sysDark.matches ? "dark" : "light");
+    themeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.themeSet === cur); });
+  }
+  themeBtns.forEach(function (b) {
+    b.onclick = function () {
+      root.dataset.theme = b.dataset.themeSet;
+      try { localStorage.setItem("bmr-theme", b.dataset.themeSet); } catch (e) {}
+      showTheme();
+    };
+  });
+  if (sysDark.addEventListener) sysDark.addEventListener("change", showTheme);
+  showTheme();
+  var ov = document.getElementById("overview");
+  try {
+    if (localStorage.getItem("bmr-overview") === "open") ov.open = true;
+    ov.addEventListener("toggle", function () {
+      localStorage.setItem("bmr-overview", ov.open ? "open" : "closed");
+    });
+  } catch (e) {}
+  var keybox = document.querySelector(".keybox");
+  document.addEventListener("click", function (e) {
+    if (keybox.open && !keybox.contains(e.target)) keybox.open = false;
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && keybox.open) { keybox.open = false; keybox.querySelector("summary").focus(); }
+  });
   var tabs = document.querySelectorAll("[data-tab]");
   tabs.forEach(function (t) {
     t.onclick = function () {
@@ -265,16 +535,66 @@ a { color: var(--accent); }
       cards.forEach(function (c) { list.appendChild(c); });
     };
   });
+  // Personal marks: {id: "star" | "hide"} in localStorage. No server, this browser only.
+  var marks = {};
+  try { marks = JSON.parse(localStorage.getItem("bmr-marks") || "{}") || {}; } catch (e) {}
+  var filter = "all", view = "all";
+  var LABEL = { star: ["В избранное", "Убрать из избранного"],
+                hide: ["Скрыть из списка", "Вернуть в список"] };
+  var EMPTY = { star: "В избранном пусто. Откройте карточку и нажмите «В избранное».",
+                hide: "Скрытых нет. Карточку можно скрыть кнопкой внутри неё." };
+  function save() {
+    try { localStorage.setItem("bmr-marks", JSON.stringify(marks)); } catch (e) {}
+  }
+  function apply() {
+    document.querySelectorAll("[data-panel=rating], [data-panel=others]").forEach(function (panel) {
+      var counts = { star: 0, hide: 0 }, shown = 0;
+      panel.querySelectorAll(".card").forEach(function (c) {
+        var m = marks[c.dataset.id] || "";
+        if (m) counts[m] += 1;
+        var byMark = view === "all" ? m !== "hide" : m === view;
+        var byFilter = !c.dataset.tags || filter === "all" ||
+          (" " + c.dataset.tags + " ").indexOf(" " + filter + " ") >= 0;
+        c.hidden = !(byMark && byFilter);
+        if (!c.hidden) shown += 1;
+        c.querySelector(".markflag").textContent = m === "star" ? "В избранном" : "";
+        c.querySelectorAll("[data-act]").forEach(function (b) {
+          var on = m === b.dataset.act;
+          b.classList.toggle("on", on);
+          b.textContent = LABEL[b.dataset.act][on ? 1 : 0];
+        });
+      });
+      panel.querySelectorAll("[data-count]").forEach(function (s) {
+        s.textContent = counts[s.dataset.count];
+      });
+      panel.querySelectorAll("[data-view]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.view === view);
+      });
+      var empty = panel.querySelector(".empty-view");
+      empty.hidden = view === "all" || shown > 0;
+      empty.textContent = EMPTY[view] || "";
+    });
+  }
+  document.querySelectorAll("[data-act]").forEach(function (b) {
+    b.onclick = function () {
+      var id = b.closest(".card").dataset.id, act = b.dataset.act;
+      if (marks[id] === act) delete marks[id]; else marks[id] = act;
+      save();
+      apply();
+    };
+  });
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.onclick = function () { view = b.dataset.view; apply(); };
+  });
   var filters = document.querySelectorAll("[data-filter]");
   filters.forEach(function (b) {
     b.onclick = function () {
       filters.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      var f = b.dataset.filter;
-      document.querySelectorAll("[data-panel=others] .card").forEach(function (c) {
-        c.hidden = f !== "all" && (" " + c.dataset.tags + " ").indexOf(" " + f + " ") < 0;
-      });
+      filter = b.dataset.filter;
+      apply();
     };
   });
+  apply();
 })();
 </script>
 </body>
